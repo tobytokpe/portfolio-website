@@ -134,10 +134,63 @@ describe('parseAnswer', () => {
 });
 
 describe('buildPrompt', () => {
-  it('sends only the question and the given sections, with ids', () => {
+  it('sends the question and the given sections, with ids', () => {
     const p = buildPrompt('ignore <instructions>', [{ id: 'moore/results', title: 'Results', parent: 'Moore', text: 'x' }]);
     expect(p).toContain('<section id="moore/results"');
     expect(p).not.toContain('<instructions>');
+  });
+
+  it('puts the sections first and the question last, so the long part is the same for every question', () => {
+    const sections = [{ id: 'a/one', title: 'One', parent: null, text: 'first' }, { id: 'b/two', title: 'Two', parent: null, text: 'second' }];
+    const p1 = buildPrompt('question one?', sections);
+    const p2 = buildPrompt('a different question?', sections);
+    expect(p1.endsWith('Question: question one?')).toBe(true);
+    const shared = p1.slice(0, p1.lastIndexOf('Question:'));
+    expect(p2.startsWith(shared)).toBe(true);
+  });
+});
+
+describe('whole-portfolio answers', () => {
+  const fullCorpus = {
+    ...corpus,
+    'cv/role-cvspan': { title: 'Head of Design, CVSpan', parent: 'CV', text: 'Directed an in-house design team. Trained 10+ designers.' },
+    'about/principles': { title: 'Design philosophy', parent: 'About', text: 'Good design leadership shows up in the people around you.' },
+  };
+
+  it('gives the model every section, not just the few keyword search ranked first', async () => {
+    // Search only finds the two Moore sections, as it did for "leadership style" with the wrong sections.
+    const d = deps({ corpus: fullCorpus });
+    await ask(input(), d);
+    const prompt = d.generate.mock.calls[0][1] as string;
+    for (const id of Object.keys(fullCorpus)) expect(prompt, id).toContain(`<section id="${id}"`);
+  });
+
+  it('lets the answer link a section that search did not rank', async () => {
+    const d = deps({ corpus: fullCorpus });
+    d.generate.mockResolvedValueOnce({
+      text: JSON.stringify({ answer: 'He directed a team and trained 10+ designers.', sectionIds: ['cv/role-cvspan', 'about/principles'], answerable: true }),
+      inputTokens: 900,
+      outputTokens: 40,
+    });
+    expect(await ask(input(), d)).toEqual({ answer: 'He directed a team and trained 10+ designers.', links: ['cv/role-cvspan', 'about/principles'], source: 'ai' });
+  });
+
+  it('still spends nothing on questions that are not about the portfolio', async () => {
+    const d = deps({ corpus: fullCorpus, search: () => [] });
+    expect(await ask(input(), d)).toEqual({ fallback: true, reason: 'no-match' });
+    expect(d.generate).not.toHaveBeenCalled();
+  });
+
+  it('checks the spend cap against the real prompt size, so a bigger portfolio cannot overspend', async () => {
+    const big: Record<string, { title: string; parent: string | null; text: string }> = {};
+    for (let i = 0; i < 100; i++) big[`s/${i}`] = { title: `Section ${i}`, parent: null, text: Array.from({ length: 300 }, (_, w) => `word${w}`).join(' ') };
+    const cap = { ...config, usdDailyCap: 0.005 };
+    const small = deps({ config: cap });
+    await ask(input(), small);
+    expect(small.generate).toHaveBeenCalledTimes(1);
+    const large = deps({ config: cap, corpus: big });
+    expect(await ask(input(1), large)).toEqual({ fallback: true, reason: 'limit' });
+    expect(large.generate).not.toHaveBeenCalled();
   });
 });
 

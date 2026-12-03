@@ -97,6 +97,21 @@ describe('SearchPanel', () => {
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
+  it("does not repeat the answer's own sections in the list underneath", async () => {
+    fetchMock.mockResolvedValue(new Response(JSON.stringify({ answer: 'He cut drop-off from 48% to 14%.', links: ['moore/onboarding'], source: 'ai' })));
+    renderPanel();
+    fireEvent.change(input(), { target: { value: 'How did he reduce onboarding drop-off at Moore?' } });
+    fireEvent.keyDown(input(), { key: 'Enter' });
+    await waitFor(() => expect(screen.getByText('AI answer')).toBeTruthy());
+    // The section the answer came from is offered once, as a "Jump to section" link...
+    expect(screen.getByText('Jump to section')).toBeTruthy();
+    expect(screen.getAllByRole('button', { name: /Optimizing Onboarding/ })).toHaveLength(1);
+    // ...and the list underneath shows only the other matches.
+    expect(screen.getByText('More matches')).toBeTruthy();
+    expect(screen.queryByRole('option', { name: /Optimizing Onboarding/ })).toBeNull();
+    expect(screen.getAllByRole('option').length).toBeGreaterThan(0);
+  });
+
   it('explains a server fallback instead of going quiet', async () => {
     fetchMock.mockResolvedValue(new Response(JSON.stringify({ fallback: true, reason: 'limit' })));
     renderPanel();

@@ -12,7 +12,7 @@ import MiniSearch from 'minisearch';
 import { PREWRITTEN_ANSWERS, STARTER_CHIPS } from '../src/app/data/prewrittenAnswers.ts';
 import { SOURCES, LIVE_SLUGS } from '../src/app/search/sources.ts';
 import { buildDocs, validateDocs } from '../src/app/search/buildDocs.ts';
-import { INDEX_OPTIONS } from '../src/app/search/indexConfig.ts';
+import { INDEX_OPTIONS, PIPELINE_VERSION } from '../src/app/search/indexConfig.ts';
 import type { DocMeta } from '../src/app/search/types.ts';
 
 const docs = buildDocs(SOURCES);
@@ -28,7 +28,7 @@ index.addAll(docs);
 const snippet = (text: string) => (text.length > 220 ? text.slice(0, 217).replace(/\s+\S*$/, '') + '…' : text);
 const meta: DocMeta[] = docs.map(({ text, ...rest }) => ({ ...rest, snippet: snippet(text) }));
 const corpus = Object.fromEntries(docs.map((d) => [d.id, { title: d.title, parent: d.parent ?? null, text: d.text }]));
-const version = createHash('sha256').update(JSON.stringify(docs)).digest('hex').slice(0, 10);
+const version = createHash('sha256').update(PIPELINE_VERSION + JSON.stringify(docs)).digest('hex').slice(0, 10);
 
 const out = new URL('../src/generated/', import.meta.url);
 mkdirSync(out, { recursive: true });

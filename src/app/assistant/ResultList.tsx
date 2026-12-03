@@ -60,13 +60,17 @@ export function ResultList({
   results,
   activeId,
   onPick,
+  heading,
 }: {
   results: Result[];
   activeId: string | null;
   onPick: (r: Result) => void;
+  /** Shown above the groups, e.g. "More matches" when an answer's own sections are listed above. */
+  heading?: string;
 }) {
   return (
     <div id="search-results" className="space-y-3" role="listbox" aria-label="Search results">
+      {heading && <p className="px-3 text-xs font-semibold text-ink-500">{heading}</p>}
       {orderedGroups(results).map(({ label, rows }) => {
         return (
           <div key={label}>

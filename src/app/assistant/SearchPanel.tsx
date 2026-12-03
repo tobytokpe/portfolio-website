@@ -8,6 +8,7 @@ import { clampToViewport, saveDragPosition, savedDragPosition, useFloatingFrame,
 import { DOCS, CONTENT_VERSION, findPrewritten, prewrittenById, search, type Result } from '../search/engine';
 import { STARTER_CHIPS } from '../data/prewrittenAnswers';
 import { needsAi } from '../search/answerGate';
+import { baseId } from '../search/query';
 import { answerKey } from '../search/normalise';
 import { getSavedAnswer, saveAnswer } from '../search/answerCache';
 import { askServer } from '../search/askClient';
@@ -132,8 +133,10 @@ export default function SearchPanel() {
   useEffect(() => setActiveId(null), [submitted]);
 
   const showAnswer = answer && answer.query === text.trim() ? answer : null;
-  // Results appear with the answer, after send, and go away as soon as the question is edited.
-  const results = showAnswer && !thinking && submitted === text.trim() ? sentResults : [];
+  // The answer card already links the sections it was written from, so the list underneath leaves those out and
+  // shows only the other matches. Results appear with the answer, after send, and go away as soon as the question is edited.
+  const answerSections = new Set((showAnswer?.links ?? []).map(baseId));
+  const results = showAnswer && !thinking && submitted === text.trim() ? sentResults.filter((r) => !answerSections.has(baseId(r.id))) : [];
   // The welcome screen stays while typing; it only gives way once a question is sent.
   const showStart = !showAnswer && !thinking;
   const linkDocs = (ids: string[]) => ids.map((id) => DOCS.get(id)).filter((d): d is DocMeta => Boolean(d));
@@ -209,7 +212,7 @@ export default function SearchPanel() {
 
     // 5. Ask the server (it checks its own saved answers before Gemini). The request starts now; the steps play meanwhile.
     const pending = askServer(q);
-    tick(`Reading ${Math.min(hits.length, 4)} relevant section${hits.length === 1 ? '' : 's'}`);
+    tick('Reading the whole portfolio');
     await sleep(TIMING.step);
     if (!live()) return;
     tick('Writing an answer');
@@ -354,7 +357,12 @@ export default function SearchPanel() {
           />
         )}
         {results.length > 0 && (
-          <ResultList results={results} activeId={activeId} onPick={(r: Result) => go(r.doc)} />
+          <ResultList
+            results={results}
+            activeId={activeId}
+            onPick={(r: Result) => go(r.doc)}
+            heading={showAnswer && showAnswer.links.length > 0 ? 'More matches' : undefined}
+          />
         )}
       </div>
 

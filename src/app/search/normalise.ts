@@ -23,6 +23,9 @@ const SYNONYM_GROUPS: string[][] = [
   ['token', 'variable'],
   ['cv', 'resume'],
   ['teach', 'teaching', 'mentor', 'mentoring', 'course'],
+  // The CV says "led" and "Head of Design" where visitors say "leadership". "Manage" is left out on purpose: it would
+  // pull in unrelated product copy such as Qore's "Management Layer".
+  ['leadership', 'leader', 'leaders', 'lead', 'leading', 'led', 'head'],
 ];
 
 const CANONICAL = new Map<string, string>();

@@ -76,6 +76,12 @@ describe('prewritten answers', () => {
     expect(findPrewritten('What is Hydra?')?.id).toBe('pa/hydra');
   });
 
+  it('answers leadership-style questions from the leadership answer', () => {
+    for (const q of ["what is Tobi's leadership style", 'How does he lead a team?', 'what is his management style', 'How does he manage a team']) {
+      expect(findPrewritten(q)?.id, q).toBe('pa/leadership');
+    }
+  });
+
   it('lets specific questions fall through', () => {
     expect(findPrewritten('How did he reduce onboarding drop-off at Moore?')).toBeNull();
     expect(findPrewritten('what colours did the UNDP app use for Benue')).toBeNull();
@@ -83,6 +89,22 @@ describe('prewritten answers', () => {
 
   it('stays within 80 words', () => {
     for (const a of PREWRITTEN_ANSWERS) expect(a.answer.split(/\s+/).length, a.id).toBeLessThanOrEqual(80);
+  });
+});
+
+describe('finding leadership evidence', () => {
+  it('treats leadership, lead and led as the same idea', () => {
+    expect(expandQuery('leadership').split(' ')).toEqual(expect.arrayContaining(['lead', 'led', 'head']));
+  });
+
+  it('surfaces the CV roles and summary for a leadership question', () => {
+    const top = search("what is Tobi's leadership style").slice(0, 4).map((r) => r.id);
+    expect(top).toContain('cv/role-cvspan');
+    expect(top).toContain('cv/summary');
+  });
+
+  it('does not treat "manage" as leadership, which would pull in product copy', () => {
+    expect(expandQuery('leadership')).not.toContain('manage');
   });
 });
 

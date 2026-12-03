@@ -166,10 +166,22 @@ export const PREWRITTEN_ANSWERS: PrewrittenAnswer[] = [
   },
   {
     id: 'pa/leadership',
-    questions: ['leadership', 'does he manage designers', 'team lead', 'managing a team', 'design leadership', 'mentoring designers'],
+    questions: [
+      'leadership',
+      'leadership style',
+      'management style',
+      'how does he lead',
+      'how does he lead a team',
+      'how does he manage a team',
+      'does he manage designers',
+      'team lead',
+      'managing a team',
+      'design leadership',
+      'mentoring designers',
+    ],
     answer:
-      'He was Head of Design at CVSpan, directing an in-house team across client work, and has coached 10+ designers into leadership roles. On MAMVest he led three designers and ran a 5-day alignment sprint with the executives. At Moore he introduced Design Gates so junior designers had a clear standard.',
-    links: ['cv/role-cvspan', 'mamvest/legacy-institution', 'moore/results'],
+      'His leadership rests on clear standards and teaching. As Head of Design at CVSpan he directed an in-house team and has coached 10+ designers into leadership roles. On MAMVest he led three designers through a 5-day alignment sprint with the executives, and at Moore he introduced Design Gates so junior designers had a clear standard. At Wood Mackenzie he ran design clinics and gave developers hands-on support. In his words, good design leadership shows up in the people around you.',
+    links: ['cv/role-cvspan', 'moore/results', 'about/principles'],
   },
   {
     id: 'pa/teaching',
