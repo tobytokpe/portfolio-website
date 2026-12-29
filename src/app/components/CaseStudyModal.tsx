@@ -63,7 +63,7 @@ export function CaseStudyModal({
           className="fixed inset-0 z-[60] flex items-center justify-center p-8 pointer-events-none"
         >
           <div
-            className="w-[90vw] h-[90vh] bg-white rounded-2xl border border-[#E5E5E5] shadow-[0px_20px_60px_rgba(0,0,0,0.08)] overflow-hidden flex pointer-events-auto"
+            className="w-[90vw] h-[90vh] bg-white rounded-2xl border border-gray-200 shadow-[0px_20px_60px_rgba(0,0,0,0.08)] overflow-hidden flex pointer-events-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <Sidebar

@@ -14,7 +14,7 @@ export function ContentPanel({ projectTitle, iframeUrl, onClose }: ContentPanelP
       <div className="h-14 px-6 flex items-center justify-between border-b border-[#F0F0F0]">
         <div className="flex items-center gap-3">
           <h2 className="font-medium text-gray-900 font-['Syne']">{projectTitle}</h2>
-          <span className="text-xs text-gray-400">Case Study</span>
+          <span className="text-xs text-gray-500">Case Study</span>
         </div>
         
         <button

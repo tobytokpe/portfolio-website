@@ -12,9 +12,9 @@ export function CareerRail() {
               {e.company}
             </p>
             <p className="text-xs text-gray-500">{e.role}</p>
-            <p className="text-xs text-gray-400 mt-0.5 sm:hidden">{e.years}</p>
+            <p className="text-xs text-gray-500 mt-0.5 sm:hidden">{e.years}</p>
           </div>
-          <span className="hidden sm:inline text-xs text-gray-400 whitespace-nowrap">{e.years}</span>
+          <span className="hidden sm:inline text-xs text-gray-500 whitespace-nowrap">{e.years}</span>
         </div>
       ))}
     </div>

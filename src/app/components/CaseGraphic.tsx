@@ -63,7 +63,7 @@ export function CaseGraphic({ item }: { item: any }) {
             {item.steps.map((s: any, i: number) => (
               <div key={i} className="contents">
                 <div className="flex-1 bg-white rounded-xl border border-gray-200 p-4">
-                  <div className="text-[11px] font-semibold text-gray-400 mb-1">{String(i + 1).padStart(2, '0')}</div>
+                  <div className="text-[11px] font-semibold text-gray-500 mb-1">{String(i + 1).padStart(2, '0')}</div>
                   <div className="font-semibold text-gray-900 text-[15px]">{s.title}</div>
                   {s.text && <div className="text-[13px] text-gray-600 mt-1 leading-relaxed">{s.text}</div>}
                 </div>

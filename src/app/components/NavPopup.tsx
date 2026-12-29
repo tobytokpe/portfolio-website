@@ -74,7 +74,7 @@ export function NavPopup({ type, items, onNavigateToSection, onItemClick, onClos
     >
       {/* Section header */}
       <div className="px-[18px] pt-[16px] pb-[4px]">
-        <p className="text-[#667085] text-[12px] leading-[20px] font-medium" style={{ fontFamily: 'Gilmer, sans-serif' }}>
+        <p className="text-gray-600 text-[12px] leading-[20px] font-medium">
           {meta.header}
         </p>
       </div>
@@ -94,7 +94,7 @@ export function NavPopup({ type, items, onNavigateToSection, onItemClick, onClos
         <div className="shrink-0 size-[18px]">
           {type === 'work' ? <WorkIcon size={18} /> : <LeadershipIcon size={18} />}
         </div>
-        <span className="text-[#101828] text-[14px] leading-[20px]" style={{ fontFamily: 'Gilmer, sans-serif' }}>
+        <span className="text-[#101828] text-[14px] leading-[20px]">
           {meta.allLabel}
         </span>
       </a>
@@ -148,7 +148,6 @@ export function NavPopup({ type, items, onNavigateToSection, onItemClick, onClos
                   className={`text-[14px] leading-[20px] truncate flex-1 min-w-0 font-medium ${
                     isActive ? 'text-blue-600 font-semibold' : 'text-inherit'
                   }`}
-                  style={{ fontFamily: 'Gilmer, sans-serif' }}
                 >
                   {item.title}
                 </span>

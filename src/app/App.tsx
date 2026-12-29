@@ -498,7 +498,7 @@ function FigmaCanvas() {
               {/* Text on the left */}
               <div className="flex-1">
                 <motion.p
-                  className="text-xs font-bold text-gray-500 mb-4 uppercase tracking-widest"
+                  className="text-xs font-bold text-gray-600 mb-4 uppercase tracking-widest"
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.3 }}
@@ -513,7 +513,7 @@ function FigmaCanvas() {
                 >{HERO_HEADLINE}</motion.h1>
 
                 <motion.p
-                  className="text-gray-500 max-w-md font-[Architects_Daughter]"
+                  className="text-gray-600 max-w-md leading-relaxed"
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.5 }}
@@ -621,7 +621,7 @@ function FigmaCanvas() {
                 }}
               />
               <div className="mt-12 pt-12 border-t border-gray-200" data-search-id="leadership/recognition">
-                <h3 className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4">Recognition</h3>
+                <h3 className="text-xs font-bold text-gray-600 uppercase tracking-widest mb-4">Recognition</h3>
                 <AchievementBadges />
               </div>
             </div>
@@ -670,7 +670,7 @@ function FigmaCanvas() {
                         }
                         document.body.removeChild(textarea);
                       }}
-                      className="px-4 py-3 border border-gray-300 rounded-lg hover:border-gray-400 transition-colors flex items-center justify-center"
+                      className="px-4 py-3 border border-gray-900 text-gray-900 rounded-lg hover:bg-gray-900 hover:text-white transition-colors flex items-center justify-center"
                       onMouseEnter={() => setHoveredCopyButton(true)}
                       onMouseLeave={() => setHoveredCopyButton(false)}
                     >
@@ -689,7 +689,7 @@ function FigmaCanvas() {
                   data-search-id="contact/linkedin"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 w-full px-4 py-3 border border-gray-300 rounded-lg hover:border-gray-400 transition-colors"
+                  className="flex items-center justify-center gap-2 w-full px-4 py-3 border border-gray-900 text-gray-900 rounded-lg hover:bg-gray-900 hover:text-white transition-colors"
                 >
                   <Linkedin size={20} />
                   <span>LinkedIn</span>
@@ -698,7 +698,7 @@ function FigmaCanvas() {
                   href={RESUME_URL}
                   download
                   data-search-id="contact/cv"
-                  className="flex items-center justify-center gap-2 w-full px-4 py-3 border border-gray-300 rounded-lg hover:border-gray-400 transition-colors"
+                  className="flex items-center justify-center gap-2 w-full px-4 py-3 border border-gray-900 text-gray-900 rounded-lg hover:bg-gray-900 hover:text-white transition-colors"
                 >
                   <Download size={20} />
                   <span>Download CV</span>
@@ -709,7 +709,7 @@ function FigmaCanvas() {
                     data-search-id="contact/webbie"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 flex items-center justify-center gap-2 px-4 py-3 border border-gray-300 rounded-lg hover:border-gray-400 transition-colors"
+                    className="flex-1 flex items-center justify-center gap-2 px-4 py-3 border border-gray-900 text-gray-900 rounded-lg hover:bg-gray-900 hover:text-white transition-colors"
                   >
                     <svg width="20" height="20" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
                       <path d="M30 0L40 9.99V40H30V0Z" fill="currentColor"/>
@@ -725,7 +725,7 @@ function FigmaCanvas() {
                     data-search-id="contact/behance"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 flex items-center justify-center gap-2 px-4 py-3 border border-gray-300 rounded-lg hover:border-gray-400 transition-colors"
+                    className="flex-1 flex items-center justify-center gap-2 px-4 py-3 border border-gray-900 text-gray-900 rounded-lg hover:bg-gray-900 hover:text-white transition-colors"
                   >
                     {/* Behance icon */}
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
@@ -836,7 +836,7 @@ function ProjectPage() {
         <div className="flex justify-center mb-8">
           <button
             onClick={() => navigate('/')}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#2F3853] bg-white px-5 py-2.5 rounded-full shadow-[0px_4px_16px_rgba(0,0,0,0.06)] border border-[#E5E5E5] hover:shadow-[0px_6px_20px_rgba(0,0,0,0.1)] hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-gray-900 bg-white px-5 py-2.5 rounded-full shadow-[0px_4px_16px_rgba(0,0,0,0.06)] border border-gray-200 hover:shadow-[0px_6px_20px_rgba(0,0,0,0.1)] hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
           >
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
               <line x1="19" y1="12" x2="5" y2="12"></line>
@@ -855,18 +855,18 @@ function ProjectPage() {
             {data.title}
           </h1>
           {project.description && (
-            <p className="text-[#5D6C7C] text-[16px] max-w-2xl mx-auto mb-8 leading-relaxed font-['Poppins']">
+            <p className="text-gray-600 text-[16px] max-w-2xl mx-auto mb-8 leading-relaxed font-['Poppins']">
               {project.description}
             </p>
           )}
         </div>
 
         {/* Metadata Details Table */}
-        <div className="bg-white rounded-3xl shadow-[0px_8px_30px_rgba(0,0,0,0.04)] border border-[#E5E5E5] p-8 md:p-10 mb-16">
+        <div className="bg-white rounded-3xl shadow-[0px_8px_30px_rgba(0,0,0,0.04)] border border-gray-200 p-8 md:p-10 mb-16">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {Object.entries(data.metadata).map(([key, val]: any) => (
               <div key={key} className="space-y-1">
-                <span className="text-xs font-bold text-gray-400 uppercase tracking-wider font-['Syne']">{key}</span>
+                <span className="text-xs font-bold text-gray-500 uppercase tracking-wider font-['Syne']">{key}</span>
                 <p className="text-[15px] font-semibold text-gray-800 leading-snug">{val}</p>
               </div>
             ))}
@@ -878,21 +878,21 @@ function ProjectPage() {
         {(data.problem || data.solution) && (
           <div className="grid md:grid-cols-2 gap-6 mb-16">
             {data.problem && (
-              <div className="bg-white rounded-3xl p-8 border border-[#E5E5E5] shadow-[0px_8px_30px_rgba(0,0,0,0.02)]">
+              <div className="bg-white rounded-3xl p-8 border border-gray-200 shadow-[0px_8px_30px_rgba(0,0,0,0.02)]">
                 <h3 className="text-xl font-bold text-gray-900 mb-4" style={{ fontFamily: 'Syne, sans-serif' }}>
                   {data.problemLabel || 'The Challenge'}
                 </h3>
-                <p className="text-[#4A5568] text-[15px] leading-[1.7] whitespace-pre-line">
+                <p className="text-gray-600 text-[15px] leading-[1.7] whitespace-pre-line">
                   {data.problem}
                 </p>
               </div>
             )}
             {data.solution && (
-              <div className="bg-white rounded-3xl p-8 border border-[#E5E5E5] shadow-[0px_8px_30px_rgba(0,0,0,0.02)]">
+              <div className="bg-white rounded-3xl p-8 border border-gray-200 shadow-[0px_8px_30px_rgba(0,0,0,0.02)]">
                 <h3 className="text-xl font-bold text-gray-900 mb-4" style={{ fontFamily: 'Syne, sans-serif' }}>
                   The Solution
                 </h3>
-                <p className="text-[#4A5568] text-[15px] leading-[1.7] whitespace-pre-line">
+                <p className="text-gray-600 text-[15px] leading-[1.7] whitespace-pre-line">
                   {data.solution}
                 </p>
               </div>
@@ -908,7 +908,7 @@ function ProjectPage() {
                 src={data.heroImage}
                 webm={data.heroWebm}
                 label={`${data.title} preview`}
-                className="w-full h-auto rounded-[32px] shadow-[0px_16px_40px_rgba(0,0,0,0.06)] border border-[#E5E5E5] block"
+                className="w-full h-auto rounded-[32px] shadow-[0px_16px_40px_rgba(0,0,0,0.06)] border border-gray-200 block"
               />
             ) : data.heroImage.endsWith('.mp4') ? (
               <div style={{ display: 'flex', justifyContent: 'center', margin: '2rem 0' }}>
@@ -926,7 +926,7 @@ function ProjectPage() {
               <img
                 src={data.heroImage}
                 alt={`${data.title} Hero mockup`}
-                className="w-full h-auto rounded-[32px] shadow-[0px_16px_40px_rgba(0,0,0,0.06)] border border-[#E5E5E5] object-contain"
+                className="w-full h-auto rounded-[32px] shadow-[0px_16px_40px_rgba(0,0,0,0.06)] border border-gray-200 object-contain"
               />
             )}
           </div>
@@ -960,14 +960,14 @@ function ProjectPage() {
                       });
                     };
                     return (
-                      <p key={itemIdx} className="text-[#4A5568] text-[15px] leading-[1.7] w-full whitespace-pre-line">
+                      <p key={itemIdx} className="text-gray-600 text-[15px] leading-[1.7] w-full whitespace-pre-line">
                         {renderFormattedText(item.text)}
                       </p>
                     );
                   }
                   if (item.type === 'subheading') {
                     return (
-                      <h4 key={itemIdx} className="text-lg font-bold text-[#1A202C] pt-3" style={{ fontFamily: 'Syne, sans-serif' }}>
+                      <h4 key={itemIdx} className="text-lg font-bold text-gray-900 pt-3" style={{ fontFamily: 'Syne, sans-serif' }}>
                         {item.text}
                       </h4>
                     );
@@ -1080,8 +1080,8 @@ function ProjectPage() {
                 onClick={() => navigate(`/works/${prevProject.slug}`)}
                 className="flex flex-col items-start gap-1 group text-left cursor-pointer border-0 bg-transparent p-0"
               >
-                <span className="text-xs text-gray-400 font-bold uppercase tracking-wider font-['Syne']">Previous Project</span>
-                <span className="text-[15px] font-bold text-[#2F3853] group-hover:text-blue-600 transition-colors flex items-center gap-1">
+                <span className="text-xs text-gray-600 font-bold uppercase tracking-wider font-['Syne']">Previous Project</span>
+                <span className="text-[15px] font-bold text-gray-900 group-hover:text-blue-600 transition-colors flex items-center gap-1">
                   &larr; {prevProject.title}
                 </span>
               </button>
@@ -1092,8 +1092,8 @@ function ProjectPage() {
                 onClick={() => navigate(`/works/${nextProject.slug}`)}
                 className="flex flex-col items-end gap-1 group text-right cursor-pointer border-0 bg-transparent p-0"
               >
-                <span className="text-xs text-gray-400 font-bold uppercase tracking-wider font-['Syne']">Next Project</span>
-                <span className="text-[15px] font-bold text-[#2F3853] group-hover:text-blue-600 transition-colors flex items-center gap-1">
+                <span className="text-xs text-gray-600 font-bold uppercase tracking-wider font-['Syne']">Next Project</span>
+                <span className="text-[15px] font-bold text-gray-900 group-hover:text-blue-600 transition-colors flex items-center gap-1">
                   {nextProject.title} &rarr;
                 </span>
               </button>

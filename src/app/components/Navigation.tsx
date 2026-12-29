@@ -132,12 +132,12 @@ export function Navigation({
                 src={imgProfile}
               />
             </div>
-            <div className="hidden sm:flex bg-white items-center justify-center pl-[6px] pr-[8px] py-[3px] rounded-[8px] shrink-0 border border-[#d0d5dd]">
+            <div className="hidden sm:flex bg-white items-center justify-center pl-[6px] pr-[8px] py-[3px] rounded-[8px] shrink-0 border border-gray-200">
               <div className="flex gap-[4px] items-center">
                 <svg width="8" height="8" viewBox="0 0 8 8" fill="none">
                   <circle cx="3" cy="3" r="3" fill="#12B76A" />
                 </svg>
-                <p className="font-['Gilmer',sans-serif] leading-[18px] text-[#344054] text-[12px] text-center whitespace-nowrap">
+                <p className="leading-[18px] text-gray-900 text-[12px] text-center whitespace-nowrap">
                   Portfolio
                 </p>
               </div>
@@ -166,6 +166,8 @@ export function Navigation({
               <div key={icon.id} className="relative flex items-center">
                 <a
                   href={href}
+                  aria-label={icon.label}
+                  aria-expanded={icon.popup ? isActive : undefined}
                   onClick={(e) => {
                     if (!icon.popup && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
                       e.preventDefault();

@@ -8,7 +8,7 @@ export function AchievementBadges() {
         <div key={a.id} className="bg-white border border-gray-200 rounded-2xl p-5 flex flex-col gap-4">
           <LogoTile logoKey={a.logoKey} name={a.title} size={56} />
           <div>
-            <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">{a.year}</p>
+            <p className="text-[10px] font-bold text-gray-500 uppercase tracking-widest">{a.year}</p>
             <p className="text-lg font-bold text-gray-900 mt-1 leading-tight" style={{ fontFamily: 'Syne, sans-serif' }}>
               {a.title}
             </p>

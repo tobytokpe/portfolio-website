@@ -12,7 +12,7 @@ function StatBody({ stat }: { stat: Stat }) {
         {stat.slug && <ArrowUpRight size={16} className="text-gray-300 group-hover:text-gray-900 transition-colors flex-shrink-0 mt-1" />}
       </div>
       <p className="text-xs text-gray-500 leading-snug mt-2 flex-1">{stat.label}</p>
-      <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mt-4">{stat.category}</p>
+      <p className="text-[10px] font-bold text-gray-500 uppercase tracking-widest mt-4">{stat.category}</p>
     </>
   );
 }

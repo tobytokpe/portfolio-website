@@ -8,7 +8,7 @@ export { RESUME_URL };
 
 function SubHeading({ children }: { children: React.ReactNode }) {
   return (
-    <h3 className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4">{children}</h3>
+    <h3 className="text-xs font-bold text-gray-600 uppercase tracking-widest mb-4">{children}</h3>
   );
 }
 
@@ -16,7 +16,7 @@ export function AboutContent() {
   return (
     <div className="space-y-12">
       <div className="space-y-6" data-search-id="about/bio">
-        <p className="text-gray-600 leading-relaxed font-[Architects_Daughter]">
+        <p className="text-gray-600 leading-relaxed">
           {ABOUT_BIO}
         </p>
         <blockquote className="border-l-4 border-gray-900 pl-5">

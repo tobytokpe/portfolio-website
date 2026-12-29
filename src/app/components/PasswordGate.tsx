@@ -148,7 +148,7 @@ export function PasswordGate({ storageKey, passwordHash, encryptedId, sections, 
             <button type="button" onClick={onBack} className="w-full mt-2 px-5 py-3 text-sm text-gray-500 hover:text-gray-900 cursor-pointer">
               Back to home
             </button>
-            <p className="text-xs text-gray-400 mt-4">
+            <p className="text-xs text-gray-500 mt-4">
               Need access? <a href="mailto:oluwatobi.olowu@outlook.com" className="underline">Email me</a>
             </p>
           </form>

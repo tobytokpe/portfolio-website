@@ -34,12 +34,12 @@ function ProjectCard({ title, description, imageSrc, imageWebm, isProtected, onC
       {/* Content */}
       <div className="p-6 space-y-2 flex-grow flex flex-col" {...(isProtected ? { 'data-nosnippet': '' } : {})}>
         <h3
-          className="text-[18px] font-bold text-[#16171B] leading-tight group-hover:text-blue-600 transition-colors"
+          className="text-[18px] font-bold text-gray-900 leading-tight group-hover:text-blue-600 transition-colors"
           style={{ fontFamily: 'Syne, sans-serif' }}
         >
           {title}
         </h3>
-        <p className="text-[#5D6C7C] text-[12px] leading-relaxed">
+        <p className="text-gray-600 text-[14px] sm:text-[12px] leading-relaxed">
           {description}
         </p>
       </div>
@@ -61,7 +61,7 @@ interface ProjectGridProps {
 
 export function ProjectGrid({ projects, onProjectClick }: ProjectGridProps) {
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-[29px]">
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
       {projects.map((project) => (
         <ProjectCard
           key={project.id}

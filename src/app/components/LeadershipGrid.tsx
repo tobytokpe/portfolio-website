@@ -34,12 +34,12 @@ function LeadershipCard({ title, description, imageSrc, onClick, searchId }: Lea
       {/* Content */}
       <div className="p-6 space-y-3">
         <h3
-          className="text-[18px] font-bold text-[#16171B] leading-tight"
+          className="text-[18px] font-bold text-gray-900 leading-tight"
           style={{ fontFamily: 'Syne, sans-serif' }}
         >
           {title}
         </h3>
-        <p className="text-[#5D6C7C] text-[12px] leading-relaxed">
+        <p className="text-gray-600 text-[14px] sm:text-[12px] leading-relaxed">
           {description}
         </p>
       </div>
@@ -60,7 +60,7 @@ interface LeadershipGridProps {
 
 export function LeadershipGrid({ leaders, onLeadershipClick }: LeadershipGridProps) {
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-[29px]">
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
       {leaders.map((leader) => (
         <LeadershipCard
           key={leader.id}
