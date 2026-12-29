@@ -113,7 +113,7 @@ export const PREWRITTEN_ANSWERS: PrewrittenAnswer[] = [
     id: 'pa/qore',
     questions: ['what is qore', 'qore', 'qore project', 'white label banking', 'white-label platform'],
     answer:
-      'Qore lets African microfinance banks launch a branded banking app without months of code. He led design of a no-code setup wizard inside a locked-down token system, plus a 2-minute customer onboarding. Launch time went from 4 months to an afternoon, onboarding failure from 45% to under 8%, across 500+ banks.',
+      'Qore lets African microfinance banks launch a branded banking app without months of code. He led design of a no-code setup wizard inside a locked-down token system, plus a 2-minute customer onboarding. Launch time went from 4 months to one day, onboarding failure from 45% to under 8%, across 500+ banks.',
     links: ['qore/overview', 'qore/management-layer', 'qore/results'],
   },
   {
@@ -161,7 +161,7 @@ export const PREWRITTEN_ANSWERS: PrewrittenAnswer[] = [
     id: 'pa/impact',
     questions: ['biggest impact', 'results', 'metrics', 'achievements', 'outcomes', 'business impact'],
     answer:
-      'Highlights: 500+ banks on Qore, with launch time cut from 4 months to an afternoon. Moore\'s drop-off from 48% to 14% and 8,000+ organic downloads. UNDP report time from 95 seconds to 4. Hydra\'s ₦60M+ processed. And InvestNow from 11th to 3rd in its market in three months.',
+      'Highlights: 500+ banks on Qore, with launch time cut from 4 months to one day. Moore\'s drop-off from 48% to 14% and 8,000+ organic downloads. UNDP report time from 95 seconds to 4. Hydra\'s ₦60M+ processed. And InvestNow from 11th to 3rd in its market in three months.',
     links: ['about/impact', 'qore/results', 'moore/results'],
   },
   {

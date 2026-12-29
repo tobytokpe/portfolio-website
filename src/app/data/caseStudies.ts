@@ -780,7 +780,7 @@ export const CASE_STUDIES: Record<string, any> = {
 
   "project2": {
     "id": "project2",
-    "title": "Qore: 500 Banks, One Afternoon Each",
+    "title": "Qore: 500 Banks, One Day Each",
     "metadata": {
       "Client": "Qore Technologies",
       "Role": "Lead Product Designer",
@@ -1013,7 +1013,7 @@ export const CASE_STUDIES: Record<string, any> = {
             "graphic": "stats",
             "items": [
               {
-                "value": "4 mo → 1 afternoon",
+                "value": "4 mo → 1 day",
                 "label": "to launch a bank's app"
               },
               {
