@@ -162,13 +162,13 @@ export function buildDocs(src: DocSources): SearchDoc[] {
   );
 
   for (const l of src.leadership) {
-    push({ id: l.searchId, kind: 'leadership', title: l.title, parent: 'Leadership', text: l.description, keywords: l.keywords, target: { type: 'frame', frame: 'leadership', anchor: l.searchId }, url: l.iframeUrl });
+    push({ id: l.searchId, kind: 'leadership', title: l.title, parent: 'Talks and writing', text: l.description, keywords: l.keywords, target: { type: 'frame', frame: 'leadership', anchor: l.searchId }, url: l.iframeUrl });
   }
   push({
     id: 'leadership/recognition',
     kind: 'leadership',
     title: 'Recognition',
-    parent: 'Leadership',
+    parent: 'Talks and writing',
     text: src.achievements.map((a) => `${a.title}: ${a.detail} (${a.year}).`).join(' '),
     keywords: ['awards', 'Global Talent', 'Tech Nation', 'visa', 'UK', 'speaker', 'Young CISO', 'endorsement', 'exceptional talent'],
     target: { type: 'frame', frame: 'leadership', anchor: 'leadership/recognition' },

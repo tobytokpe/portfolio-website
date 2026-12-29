@@ -149,6 +149,14 @@ export const LEADERSHIP: SiteLeadership[] = [
     keywords: ['writing', 'medium', 'Wood Mackenzie', 'enterprise', 'data tables', 'AG Grid'],
   },
   {
+    id: 'leader6',
+    searchId: 'leadership/qore-design-thinking',
+    title: 'Article: Design Thinking in Fintech, Crafting User-Centric Experiences (Qore)',
+    description: 'Published on the Qore blog: how systems-level design thinking turned traditional banking processes into digital experiences people actually trust.',
+    iframeUrl: 'https://qore.inc/design-thinking-in-crafting-user-centric-experiences/',
+    keywords: ['writing', 'article', 'fintech', 'design thinking', 'banking'],
+  },
+  {
     id: 'leader4',
     searchId: 'leadership/cvspan-course',
     title: 'CVSpan Product Design Learning Course',
@@ -164,20 +172,13 @@ export const LEADERSHIP: SiteLeadership[] = [
     iframeUrl: 'https://community.cvspan.com/designjam-2025/',
     keywords: ['community', 'competition', 'design sprint', 'hackathon', 'organising'],
   },
-  {
-    id: 'leader6',
-    searchId: 'leadership/qore-design-thinking',
-    title: 'Article: Design Thinking in Fintech, Crafting User-Centric Experiences (Qore)',
-    description: 'Published on the Qore blog: how systems-level design thinking turned traditional banking processes into digital experiences people actually trust.',
-    iframeUrl: 'https://qore.inc/design-thinking-in-crafting-user-centric-experiences/',
-    keywords: ['writing', 'article', 'fintech', 'design thinking', 'banking'],
-  },
 ];
 
 export const HERO_TAGLINE = 'Tobi Olowu · Product Design Lead, London';
 export const HERO_HEADLINE = 'I make complicated things usable.';
 export const HERO_INTRO =
-  'Core banking for 500+ microfinance banks, a crisis alert system for the UN, and now AI and analytics tools at Wood Mackenzie.';
+  'Core banking for 500+ microfinance banks, onboarding that people actually finish, and now AI and analytics tools at Wood Mackenzie.';
+export const HERO_FOCUS = 'Fintech, AI, energy and finance';
 
 export const ABOUT_BIO =
   "A decade into product design, the thread running through my work isn't one industry or one kind of interface. It's a habit of taking something genuinely complicated and making it usable without flattening the complexity that actually matters.";

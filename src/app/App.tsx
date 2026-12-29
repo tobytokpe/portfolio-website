@@ -9,6 +9,7 @@ import {
   HERO_TAGLINE,
   HERO_HEADLINE,
   HERO_INTRO,
+  HERO_FOCUS,
   CONTACT,
   CONTACT_INTRO,
 } from './data/site';
@@ -25,6 +26,7 @@ import { MobileView } from './components/MobileView';
 import { Mail, Linkedin, Copy, Check, Download } from 'lucide-react';
 import { InteractiveGridBackground } from './components/ui/InteractiveGridBackground';
 import { AboutContent, RESUME_URL } from './components/AboutContent';
+import { LatestStrip } from './components/LatestStrip';
 import { AchievementBadges } from './components/AchievementBadges';
 import { MaybePasswordGate } from './components/PasswordGate';
 import { CaseGraphic } from './components/CaseGraphic';
@@ -99,14 +101,24 @@ const LEADERSHIP = SITE_LEADERSHIP.map((l) => ({ ...l, imageSrc: LEADERSHIP_IMAG
 const SearchPanel = lazy(() => import('./assistant/SearchPanel'));
 
 const FRAMES: Record<FrameId, { x: number; y: number; width: number; height: number }> = {
-  hero: { x: 50, y: 200, width: 800, height: 580 },
-  about: { x: 950, y: 200, width: 800, height: 900 },
+  hero: { x: 50, y: 200, width: 800, height: 540 },
+  leadership: { x: 950, y: 200, width: 800, height: 1600 }, // shown as "Talks and writing"; the id stays so old links work
   work: { x: 1850, y: 200, width: 800, height: 1600 },
-  leadership: { x: 2750, y: 200, width: 800, height: 1600 },
+  about: { x: 2750, y: 200, width: 800, height: 900 },
   contact: { x: 3650, y: 200, width: 800, height: 560 },
 };
 const FRAME_IDS = Object.keys(FRAMES) as FrameId[];
 const NAV_SCALE = 1.56;
+/** Room kept under the hero for the floating nav bar, in screen pixels. */
+const NAV_CLEARANCE = 100;
+
+/** The hero always fits above the nav bar, so it shrinks a little on short or narrow windows. */
+function getHeroTransform(area = { centerX: window.innerWidth / 2, width: window.innerWidth }) {
+  const { x, y, width, height } = FRAMES.hero;
+  const space = window.innerHeight - NAV_CLEARANCE;
+  const scale = Math.max(MIN_ZOOM, Math.min(NAV_SCALE, space / height, (area.width - 48) / width));
+  return { x: area.centerX - (x + width / 2) * scale, y: space / 2 - (y + height / 2) * scale, scale };
+}
 
 /** "#about/experience" -> frame "about", anchor "about/experience". Anchors always start with their frame. */
 function parseCanvasHash(hash: string): { frame: FrameId; anchor?: string } | null {
@@ -170,20 +182,7 @@ function FigmaCanvas() {
   const [emailCopied, setEmailCopied] = useState(false);
   const [hoveredCopyButton, setHoveredCopyButton] = useState(false);
   
-  // Calculate initial transform to match hero navigation
-  const getInitialTransform = () => {
-    const frame = { x: 50, y: 200, width: 800, height: 580 };
-    const frameCenterX = frame.x + frame.width / 2;
-    const frameCenterY = frame.y + frame.height / 2;
-    const viewportCenterX = typeof window !== 'undefined' ? window.innerWidth / 2 : 960;
-    const viewportCenterY = typeof window !== 'undefined' ? window.innerHeight / 2 : 540;
-    const scale = 1.56;
-    const x = viewportCenterX - frameCenterX * scale;
-    const y = viewportCenterY - frameCenterY * scale;
-    return { x, y, scale };
-  };
-  
-  const [transform, setTransform] = useState(getInitialTransform());
+  const [transform, setTransform] = useState(() => getHeroTransform());
   
   const [isDragging, setIsDragging] = useState(false);
   const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
@@ -371,6 +370,11 @@ function FigmaCanvas() {
       return;
     }
 
+    if (id === 'hero') {
+      setTransform(getHeroTransform(area));
+      return;
+    }
+
     if (id === 'about' || id === 'work' || id === 'leadership') {
       // For the about, work and leadership sections, align to top instead of centering
       const topPadding = 100; // pixels from top of viewport
@@ -404,16 +408,7 @@ function FigmaCanvas() {
   }, []);
 
   const handleReset = useCallback(() => {
-    // Use same centering logic as navigation for Hero card
-    const frame = { x: 50, y: 200, width: 800, height: 580 };
-    const frameCenterX = frame.x + frame.width / 2;
-    const frameCenterY = frame.y + frame.height / 2;
-    const viewportCenterX = window.innerWidth / 2;
-    const viewportCenterY = window.innerHeight / 2;
-    const scale = 1.56;
-    const x = viewportCenterX - frameCenterX * scale;
-    const y = viewportCenterY - frameCenterY * scale;
-    setTransform({ x, y, scale });
+    setTransform(getHeroTransform());
   }, []);
 
   const handleMinimapNavigate = useCallback((x: number, y: number) => {
@@ -422,9 +417,9 @@ function FigmaCanvas() {
 
   const sections = [
     { id: 'hero', name: 'Hero' },
-    { id: 'about', name: 'About' },
+    { id: 'leadership', name: 'Talks and writing' },
     { id: 'work', name: 'Work' },
-    { id: 'leadership', name: 'Leadership' },
+    { id: 'about', name: 'About' },
     { id: 'contact', name: 'Contact' },
   ];
 
@@ -463,10 +458,10 @@ function FigmaCanvas() {
         <InteractiveGridBackground
           transform={transform}
           cards={[
-            { x: 50, y: 200, width: 800, height: 580 },
-            { x: 950, y: 200, width: 800, height: 900 },
+            { x: 50, y: 200, width: 800, height: 540 },
+            { x: 950, y: 200, width: 800, height: 1600 },
             { x: 1850, y: 200, width: 800, height: 1600 },
-            { x: 2750, y: 200, width: 800, height: 1600 },
+            { x: 2750, y: 200, width: 800, height: 900 },
             { x: 3650, y: 200, width: 800, height: 560 },
           ]}
         />
@@ -492,20 +487,21 @@ function FigmaCanvas() {
             x={50}
             y={200}
             width={800}
-            height={580}
+            height={540}
           >
-            <div className="h-full flex items-center justify-between px-12 gap-8 relative">
+            <div className="h-full flex flex-col justify-center gap-5 px-12">
+            <div className="flex items-center justify-between gap-8 relative">
               {/* Text on the left */}
               <div className="flex-1">
                 <motion.p
-                  className="text-xs font-bold text-gray-600 mb-4 uppercase tracking-widest"
+                  className="text-xs font-bold text-gray-600 mb-3 uppercase tracking-widest"
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.3 }}
                 >{HERO_TAGLINE}</motion.p>
 
                 <motion.h1
-                  className="font-bold text-gray-900 mb-5 text-[48px] leading-[1.05] tracking-tight"
+                  className="font-bold text-gray-900 mb-4 text-[42px] leading-[1.05] tracking-tight"
                   style={{ fontFamily: 'Syne, sans-serif' }}
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -519,22 +515,40 @@ function FigmaCanvas() {
                   transition={{ delay: 0.5 }}
                 >{HERO_INTRO}</motion.p>
 
-                <motion.a
-                  href={RESUME_URL}
-                  download
-                  className="inline-flex items-center gap-2 mt-5 px-5 py-2.5 border border-gray-900 text-gray-900 rounded-lg hover:bg-gray-900 hover:text-white transition-colors text-sm font-medium"
+                <motion.p
+                  className="text-sm font-medium text-gray-900 mt-3"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.55 }}
+                >{HERO_FOCUS}</motion.p>
+
+                <motion.div
+                  className="flex items-center gap-3 mt-5"
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.6 }}
                 >
-                  <Download size={16} />
-                  Download CV
-                </motion.a>
+                  <button
+                    type="button"
+                    onClick={() => handleNavigate('work')}
+                    className="px-5 py-2.5 border border-gray-900 bg-gray-900 text-white rounded-lg hover:bg-gray-800 transition-colors text-sm font-medium cursor-pointer"
+                  >
+                    View work
+                  </button>
+                  <a
+                    href={RESUME_URL}
+                    download
+                    className="inline-flex items-center gap-2 px-5 py-2.5 border border-gray-900 text-gray-900 rounded-lg hover:bg-gray-900 hover:text-white transition-colors text-sm font-medium"
+                  >
+                    <Download size={16} />
+                    Download CV
+                  </a>
+                </motion.div>
               </div>
 
               {/* Image on the right */}
               <motion.div
-                className="w-[280px] h-[400px] overflow-hidden flex-shrink-0 relative"
+                className="w-[190px] h-[280px] overflow-hidden flex-shrink-0 relative"
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.4 }}
@@ -549,29 +563,47 @@ function FigmaCanvas() {
               {/* Interactive Stickers */}
               <Sticker
                 src={starSticker}
-                className="absolute w-[45px] h-[45px] right-[15px] bottom-[150px]"
+                className="absolute w-[45px] h-[45px] right-[-12px] bottom-[60px]"
                 alt="Star sticker"
               />
               <Sticker
                 src={plus1Sticker}
-                className="absolute w-[45px] h-[45px] right-[10px] top-[140px]"
+                className="absolute w-[45px] h-[45px] right-[-12px] top-[40px]"
                 alt="+1 sticker"
               />
             </div>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.7 }}
+            >
+              <LatestStrip />
+            </motion.div>
+            </div>
           </Frame>
 
-          {/* About Frame */}
+          {/* Talks and writing Frame */}
           <Frame
-            id="about"
-            title="About"
+            id="leadership"
+            title="Talks and writing"
             x={950}
             y={200}
             width={800}
-            height={aboutFrameHeight}
+            height={leadershipFrameHeight}
           >
-            <div ref={aboutContentRef} className="w-full p-12">
-              <h2 className="text-3xl font-bold text-gray-900 mb-6" style={{ fontFamily: 'Syne, sans-serif' }}>About Me</h2>
-              <AboutContent />
+            <div ref={leadershipContentRef} className="w-full p-12">
+              <h2 className="text-3xl font-bold text-gray-900 mb-8" style={{ fontFamily: 'Syne, sans-serif' }}>Talks and writing</h2>
+              <LeadershipGrid
+                leaders={LEADERSHIP}
+                onLeadershipClick={(leadershipId) => {
+                  const leader = LEADERSHIP.find(l => l.id === leadershipId);
+                  if (leader) window.open(leader.iframeUrl, '_blank');
+                }}
+              />
+              <div className="mt-12 pt-12 border-t border-gray-200" data-search-id="leadership/recognition">
+                <h3 className="text-xs font-bold text-gray-600 uppercase tracking-widest mb-4">Recognition</h3>
+                <AchievementBadges />
+              </div>
             </div>
           </Frame>
 
@@ -602,28 +634,18 @@ function FigmaCanvas() {
             </div>
           </Frame>
 
-          {/* Leadership Frame */}
+          {/* About Frame */}
           <Frame
-            id="leadership"
-            title="Leadership"
+            id="about"
+            title="About"
             x={2750}
             y={200}
             width={800}
-            height={leadershipFrameHeight}
+            height={aboutFrameHeight}
           >
-            <div ref={leadershipContentRef} className="w-full p-12">
-              <h2 className="text-3xl font-bold text-gray-900 mb-8" style={{ fontFamily: 'Syne, sans-serif' }}>Leadership</h2>
-              <LeadershipGrid
-                leaders={LEADERSHIP}
-                onLeadershipClick={(leadershipId) => {
-                  const leader = LEADERSHIP.find(l => l.id === leadershipId);
-                  if (leader) window.open(leader.iframeUrl, '_blank');
-                }}
-              />
-              <div className="mt-12 pt-12 border-t border-gray-200" data-search-id="leadership/recognition">
-                <h3 className="text-xs font-bold text-gray-600 uppercase tracking-widest mb-4">Recognition</h3>
-                <AchievementBadges />
-              </div>
+            <div ref={aboutContentRef} className="w-full p-12">
+              <h2 className="text-3xl font-bold text-gray-900 mb-6" style={{ fontFamily: 'Syne, sans-serif' }}>About Me</h2>
+              <AboutContent />
             </div>
           </Frame>
 
@@ -1108,7 +1130,7 @@ function ProjectPage() {
           { id: 'hero', name: 'Hero' },
           { id: 'about', name: 'About' },
           { id: 'work', name: 'Work' },
-          { id: 'leadership', name: 'Leadership' },
+          { id: 'leadership', name: 'Talks and writing' },
           { id: 'contact', name: 'Contact' },
         ]}
         onNavigate={(sectionId) => {

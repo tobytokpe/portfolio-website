@@ -64,9 +64,9 @@ interface NavigationProps {
 
 const ICON_BUTTONS = [
   { id: 'hero',       label: 'Home',       popup: null        },
-  { id: 'about',      label: 'About',      popup: null        },
+  { id: 'leadership', label: 'Talks and writing', popup: 'leadership'},
   { id: 'work',       label: 'Work',       popup: 'work'      },
-  { id: 'leadership', label: 'Leadership', popup: 'leadership'},
+  { id: 'about',      label: 'About',      popup: null        },
   { id: 'contact',    label: 'Contact',    popup: null        },
 ] as const;
 

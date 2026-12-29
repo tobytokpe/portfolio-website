@@ -38,8 +38,8 @@ const SECTION_META = {
     allLabel: 'All recent showcase work',
   },
   leadership: {
-    header: 'Leadership',
-    allLabel: 'All leadership',
+    header: 'Talks and writing',
+    allLabel: 'All talks and writing',
   },
 };
 

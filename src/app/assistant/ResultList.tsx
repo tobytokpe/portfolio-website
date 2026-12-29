@@ -7,7 +7,7 @@ const GROUPS: Array<{ label: string; kinds: DocKind[] }> = [
   { label: 'Case studies', kinds: ['case-study', 'section'] },
   { label: 'About', kinds: ['about'] },
   { label: 'CV', kinds: ['cv'] },
-  { label: 'Leadership', kinds: ['leadership'] },
+  { label: 'Talks and writing', kinds: ['leadership'] },
   { label: 'Contact', kinds: ['contact'] },
 ];
 
