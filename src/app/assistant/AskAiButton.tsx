@@ -44,7 +44,7 @@ export function AskAiButton() {
         aria-label={LABEL}
         aria-pressed={open}
         aria-keyshortcuts="/ Meta+K Control+K"
-        className={`h-8 w-8 rounded-full flex items-center justify-center transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-800 focus-visible:ring-offset-2 ${
+        className={`relative after:absolute after:-inset-1.5 after:content-[''] h-8 w-8 rounded-full flex items-center justify-center transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-800 focus-visible:ring-offset-2 ${
           open ? 'ring-2 ring-ink-800 ring-offset-2' : 'hover:shadow-md'
         }`}
       >

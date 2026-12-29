@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useLocation, useParams } from 'react-router';
-import { WorkIcon, LeadershipIcon } from './Navigation';
+import { WorkIcon, LeadershipIcon } from './NavIcons';
 
 interface PopupItem {
   id: string;
