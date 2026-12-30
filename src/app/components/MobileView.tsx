@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Mail, Linkedin, Check, Copy, Download } from 'lucide-react';
-import { ImageWithFallback } from './figma/ImageWithFallback';
+import { HeroCharacter } from './HeroCharacter';
 import { Navigation } from './Navigation';
 import { ProjectGrid } from './ProjectGrid';
 import { LeadershipGrid } from './LeadershipGrid';
@@ -26,7 +26,6 @@ interface Project {
 interface MobileViewProps {
   projects: Project[];
   leadership: Project[];
-  heroImage: string;
 }
 
 function scrollTo(id: string) {
@@ -47,7 +46,7 @@ function SectionCard({ id, children }: { id: string; children: React.ReactNode }
   );
 }
 
-export function MobileView({ projects, leadership, heroImage }: MobileViewProps) {
+export function MobileView({ projects, leadership }: MobileViewProps) {
   const navigate = useNavigate();
   const [emailCopied, setEmailCopied] = useState(false);
   const { setOpen } = useAssistantPanel();
@@ -131,21 +130,9 @@ export function MobileView({ projects, leadership, heroImage }: MobileViewProps)
       <div className="pb-28">
         <SectionCard id="hero">
           <div className="flex flex-col items-center justify-between gap-3">
-            <div className="relative w-[130px] h-[165px] flex-shrink-0">
+            <div className="relative w-[170px] h-[165px] flex-shrink-0">
               <div className="w-full h-full overflow-hidden">
-                {heroImage.endsWith('.gif') || heroImage.endsWith('.webp') ? (
-                  <img
-                    src={heroImage}
-                    alt="Tobi Olowu"
-                    className="w-full h-full object-contain pointer-events-none"
-                  />
-                ) : (
-                  <ImageWithFallback
-                    src={heroImage}
-                    alt="Tobi Olowu"
-                    className="w-full h-full object-contain"
-                  />
-                )}
+                <HeroCharacter className="w-full h-full object-contain pointer-events-none" />
               </div>
               {/* Mobile stickers beside the avatar */}
               <Sticker

@@ -222,3 +222,6 @@
 @media (prefers-reduced-motion: reduce) {
   .search-hit { transition: none; }
 }
+
+/* iOS draws a play button over videos it won't autoplay (Low Power Mode); the hero shows its still picture instead. */
+.hero-character::-webkit-media-controls-start-playback-button { display: none; }
