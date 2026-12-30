@@ -799,7 +799,7 @@ function ProjectPage() {
 
   if (!project || !data) {
     return (
-      <div className="fixed inset-0 flex items-center justify-center bg-[#f5f5f5] text-gray-900 font-['Poppins']">
+      <div className="fixed inset-0 flex items-center justify-center bg-[#f5f5f5] text-gray-900 font-['Instrument_Sans','Public_Sans',sans-serif]">
         <div className="text-center">
           <p className="mb-4">Project not found.</p>
           <button onClick={() => navigate('/')} className="underline text-blue-600 font-semibold">Go Home</button>

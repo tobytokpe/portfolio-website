@@ -282,7 +282,7 @@ export default function SearchPanel() {
       aria-label="Search the portfolio"
       data-search-panel
       style={dragged ? { left: dragged.pos.left, top: dragged.pos.top, width: dragged.width, height: dragged.height } : frame}
-      className="fixed z-[45] flex flex-col overflow-hidden rounded-2xl border border-ink-200 bg-white shadow-xl font-['Poppins']"
+      className="fixed z-[45] flex flex-col overflow-hidden rounded-2xl border border-ink-200 bg-white shadow-xl font-['Instrument_Sans','Public_Sans',sans-serif]"
       onMouseDown={(e) => e.stopPropagation()}
       onWheel={(e) => e.stopPropagation()}
     >
