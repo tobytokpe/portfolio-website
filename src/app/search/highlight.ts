@@ -17,15 +17,3 @@ export function highlight(el: HTMLElement): void {
   window.setTimeout(() => el.classList.add('search-hit-fade'), 2200);
   window.setTimeout(() => el.classList.remove('search-hit', 'search-hit-fade'), 2900);
 }
-
-/** Scrolls an element into view inside its scroll container, then highlights it. Retries once for late-loading images. */
-export function scrollToAndHighlight(id: string, block: ScrollLogicalPosition = 'start'): boolean {
-  const el = findAnchor(id) ?? document.getElementById(id);
-  if (!el) return false;
-  const behavior: ScrollBehavior = prefersReducedMotion() ? 'auto' : 'smooth';
-  el.scrollIntoView({ behavior, block });
-  // Images above the target can still change height; settle on the final position.
-  window.setTimeout(() => el.scrollIntoView({ behavior, block }), 450);
-  window.setTimeout(() => highlight(el), 500);
-  return true;
-}

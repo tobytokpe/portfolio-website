@@ -66,6 +66,11 @@ import video_project3_onboarding from '../../assets/case-studies/project3/mamves
 import project4_hero from '../../assets/case-studies/project4/moore-hero.svg';
 import img_project4_hero from '../../assets/case-studies/project4/moore-hero.svg';
 import img_project4_onboarding from '../../assets/case-studies/project4/moore-onboarding.svg';
+import img_project4_signup1 from '../../assets/case-studies/project4/moore-signup-1.webp';
+import img_project4_signup2 from '../../assets/case-studies/project4/moore-signup-2.webp';
+import img_project4_signup3 from '../../assets/case-studies/project4/moore-signup-3.webp';
+import img_project4_signup4 from '../../assets/case-studies/project4/moore-signup-4.webp';
+import img_project4_signup5 from '../../assets/case-studies/project4/moore-signup-5.webp';
 import img_project4_website from '../../assets/case-studies/project4/moore-website.png';
 import img_project4_design_system from '../../assets/case-studies/project4/moore-design-system.png';
 import video_project4_preview from '../../assets/case-studies/project4/moore-preview.mp4';
@@ -81,12 +86,13 @@ export const CASE_STUDIES: Record<string, any> = {
       "Project Type": "Web & Mobile",
       "Timeline": "5 Months"
     },
-    "problem": "Moore's onboarding had eight stages, its web and mobile screens didn't look like the same product, and every time the network dropped mid-transaction, users assumed the app had crashed and them lost their money.",
-    "solution": "We cut onboarding to three validated steps, aligned the web and mobile layouts to one set of rules, and built a payment progress engine people could actually trust. That combination took Moore to 8,000+ organic downloads and a Friends & Family seed round.",
+    "problem": "Moore's onboarding had eight stages, its web and mobile screens didn't look like the same product, and every time the network dropped mid-transaction, users assumed the app had crashed and lost their money.",
+    "solution": "We cut onboarding to five validated steps, aligned the web and mobile layouts to one set of rules, and built a payment progress engine people could actually trust. That combination took Moore to 8,000+ organic downloads and a Friends & Family seed round.",
     "heroImage": project4_hero,
     "sections": [
       {
         "id": "moore/visual-flow",
+        "short": "My role",
         "title": "Establishing the End-to-End Visual & Interaction Flow",
         "type": "section",
         "items": [
@@ -112,6 +118,7 @@ export const CASE_STUDIES: Record<string, any> = {
       },
       {
         "id": "moore/onboarding",
+        "short": "Shorter sign-up",
         "title": "Optimizing Onboarding: Redesigning Sign-Up Friction",
         "type": "section",
         "items": [
@@ -146,7 +153,14 @@ export const CASE_STUDIES: Record<string, any> = {
           {
             "type": "image",
             "src": img_project4_onboarding,
-            "alt": "Moore 5-step onboarding screens showing BVN/NIN verification, OTP, passcode and transaction PIN setup"
+            "alt": "Moore 5-step onboarding screens showing BVN/NIN verification, OTP, passcode and transaction PIN setup",
+            "screens": [
+              { "src": img_project4_signup1, "caption": "Email and phone" },
+              { "src": img_project4_signup2, "caption": "Choose BVN or NIN" },
+              { "src": img_project4_signup3, "caption": "Enter the code" },
+              { "src": img_project4_signup4, "caption": "Set a passcode" },
+              { "src": img_project4_signup5, "caption": "Set a transaction PIN" },
+            ]
           },
           {
             "type": "paragraph",
@@ -161,6 +175,7 @@ export const CASE_STUDIES: Record<string, any> = {
       },
       {
         "id": "moore/payment-experience",
+        "short": "Calmer payments",
         "title": "Removing Fear: Designing a Stress-Free Payment Experience",
         "type": "section",
         "items": [
@@ -200,6 +215,7 @@ export const CASE_STUDIES: Record<string, any> = {
       },
       {
         "id": "moore/tokenized-system",
+        "short": "The design system",
         "title": "Tokenizing the Visual System: Aligning Cross-Platform Layouts",
         "type": "section",
         "items": [
@@ -244,6 +260,7 @@ export const CASE_STUDIES: Record<string, any> = {
       },
       {
         "id": "moore/results",
+        "short": "Results",
         "title": "Proven Growth & Performance Results",
         "type": "section",
         "items": [
@@ -306,6 +323,7 @@ export const CASE_STUDIES: Record<string, any> = {
     "sections": [
       {
         "id": "undp/digital-lifelines",
+        "short": "The project",
         "title": "Digital Lifelines: Rethinking Crisis Response for the United Nations",
         "type": "section",
         "items": [
@@ -330,6 +348,7 @@ export const CASE_STUDIES: Record<string, any> = {
       },
       {
         "id": "undp/trust-disconnected",
+        "short": "Trust and bad signal",
         "title": "Designing for Trust Across Disconnected Areas",
         "type": "section",
         "items": [
@@ -400,6 +419,7 @@ export const CASE_STUDIES: Record<string, any> = {
       },
       {
         "id": "undp/panic-button",
+        "short": "The panic button",
         "title": "Designing a Stress-Free Panic Button",
         "type": "section",
         "items": [
@@ -485,6 +505,7 @@ export const CASE_STUDIES: Record<string, any> = {
       },
       {
         "id": "undp/built-to-last",
+        "short": "Results and rollout",
         "title": "Built to Last and Expand",
         "type": "section",
         "items": [
@@ -552,6 +573,7 @@ export const CASE_STUDIES: Record<string, any> = {
     "sections": [
       {
         "id": "hydra/control-center",
+        "short": "The project",
         "title": "The Control Center for Connected Finance",
         "type": "section",
         "items": [
@@ -590,6 +612,7 @@ export const CASE_STUDIES: Record<string, any> = {
       },
       {
         "id": "hydra/sorting-the-mess",
+        "short": "Sorting the mess",
         "title": "Sorting the Mess: Organizing Scattered Bank Tools",
         "type": "section",
         "items": [
@@ -658,6 +681,7 @@ export const CASE_STUDIES: Record<string, any> = {
       },
       {
         "id": "hydra/dashboards-code-lookups",
+        "short": "Dashboards and code",
         "title": "Redesigning Dashboards and Code Lookups",
         "type": "section",
         "items": [
@@ -744,6 +768,7 @@ export const CASE_STUDIES: Record<string, any> = {
       },
       {
         "id": "hydra/results",
+        "short": "Results",
         "title": "From Fragmented APIs to ₦60M+ in Processed Transactions",
         "type": "section",
         "items": [
@@ -793,6 +818,7 @@ export const CASE_STUDIES: Record<string, any> = {
     "sections": [
       {
         "id": "qore/zero-to-deploy",
+        "short": "The project",
         "title": "Banking Apps for Africa: The Zero-to-Deploy Playbook",
         "type": "section",
         "items": [
@@ -832,6 +858,7 @@ export const CASE_STUDIES: Record<string, any> = {
       },
       {
         "id": "qore/white-label-engine",
+        "short": "Splitting the system",
         "title": "Untangling Legacy Code into a Core White-Label Engine",
         "type": "section",
         "items": [
@@ -870,6 +897,7 @@ export const CASE_STUDIES: Record<string, any> = {
       },
       {
         "id": "qore/management-layer",
+        "short": "The admin dashboard",
         "title": "The Management Layer: Configuration and Customization Dashboard",
         "type": "section",
         "items": [
@@ -890,6 +918,7 @@ export const CASE_STUDIES: Record<string, any> = {
       },
       {
         "id": "qore/customer-app-core",
+        "short": "The customer app",
         "title": "The Customer Application Core: Optimizing White-Label Onboarding",
         "type": "section",
         "items": [
@@ -914,6 +943,7 @@ export const CASE_STUDIES: Record<string, any> = {
       },
       {
         "id": "qore/token-blueprint",
+        "short": "Shared tokens",
         "title": "Aligning the Team & The Token Blueprint",
         "type": "section",
         "items": [
@@ -977,6 +1007,7 @@ export const CASE_STUDIES: Record<string, any> = {
       },
       {
         "id": "qore/color-problem",
+        "short": "The colour problem",
         "title": "The Color Problem: Protecting Readability in a White-Labeled World",
         "type": "section",
         "items": [
@@ -1001,6 +1032,7 @@ export const CASE_STUDIES: Record<string, any> = {
       },
       {
         "id": "qore/results",
+        "short": "Results",
         "title": "Shifting from Months of Code to Instant Scaling",
         "type": "section",
         "items": [
@@ -1049,6 +1081,7 @@ export const CASE_STUDIES: Record<string, any> = {
     "sections": [
       {
         "id": "mamvest/legacy-institution",
+        "short": "The project and my role",
         "title": "Re-Engineering a Legacy Institution: Designing the First Digital Wealth Platform",
         "type": "section",
         "items": [
@@ -1103,6 +1136,7 @@ export const CASE_STUDIES: Record<string, any> = {
       },
       {
         "id": "mamvest/service-blueprint",
+        "short": "From paper to pixels",
         "title": "From Paper to Pixels: Service Blueprinting & Cross-Functional Alignment",
         "type": "section",
         "items": [
@@ -1165,6 +1199,7 @@ export const CASE_STUDIES: Record<string, any> = {
       },
       {
         "id": "mamvest/design-system",
+        "short": "The design system",
         "title": "The 3-Tier Design System & Token Architecture",
         "type": "section",
         "items": [
@@ -1212,6 +1247,7 @@ export const CASE_STUDIES: Record<string, any> = {
       },
       {
         "id": "mamvest/stress-testing",
+        "short": "Stress testing",
         "title": "High-Density Stress Testing & Real-World Layout Scaling",
         "type": "section",
         "items": [
@@ -1227,6 +1263,7 @@ export const CASE_STUDIES: Record<string, any> = {
       },
       {
         "id": "mamvest/results",
+        "short": "Results",
         "title": "Business Performance & Systemic Transformation Impact",
         "type": "section",
         "items": [
@@ -1339,6 +1376,7 @@ export const CASE_STUDIES: Record<string, any> = {
     "sections": [
       {
         "id": "bespoka/no-software-category",
+        "short": "The gap",
         "title": "Designing for a Trade With No Software Category",
         "type": "section",
         "items": [
@@ -1359,6 +1397,7 @@ export const CASE_STUDIES: Record<string, any> = {
       },
       {
         "id": "bespoka/two-sided-problem",
+        "short": "Two sides, one product",
         "title": "The Two-Sided Problem: Trust on One Side, Depth on the Other",
         "type": "section",
         "items": [
@@ -1398,6 +1437,7 @@ export const CASE_STUDIES: Record<string, any> = {
       },
       {
         "id": "bespoka/order-pipeline",
+        "short": "The order tracker",
         "title": "The Order Pipeline as the Spine of the Product",
         "type": "section",
         "items": [
@@ -1444,6 +1484,7 @@ export const CASE_STUDIES: Record<string, any> = {
       },
       {
         "id": "bespoka/building-solo",
+        "short": "Building it solo",
         "title": "Building It Solo, End to End",
         "type": "section",
         "items": [
@@ -1476,6 +1517,7 @@ export const CASE_STUDIES: Record<string, any> = {
       },
       {
         "id": "bespoka/where-it-stands",
+        "short": "Where it stands",
         "title": "Where It Stands",
         "type": "section",
         "items": [

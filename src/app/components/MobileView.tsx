@@ -9,7 +9,6 @@ import starSticker from '../../assets/stickers/star.png';
 import plus1Sticker from '../../assets/stickers/plus1.png';
 import { Sticker } from './Sticker';
 import { AboutContent, RESUME_URL } from './AboutContent';
-import { LatestStrip } from './LatestStrip';
 import { AchievementBadges } from './AchievementBadges';
 import { useAssistantPanel, useJumpHandler } from '../assistant/AssistantContext';
 import { findAnchor, highlight, prefersReducedMotion } from '../search/highlight';
@@ -190,9 +189,6 @@ export function MobileView({ projects, leadership, heroImage }: MobileViewProps)
                 <Download size={16} />
                 CV
               </a>
-            </div>
-            <div className="w-full mt-4">
-              <LatestStrip />
             </div>
           </div>
         </SectionCard>

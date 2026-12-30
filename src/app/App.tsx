@@ -14,7 +14,7 @@ import {
   CONTACT_INTRO,
 } from './data/site';
 import { AssistantProvider, useAssistantPanel, useJumpHandler } from './assistant/AssistantContext';
-import { findAnchor, highlight, prefersReducedMotion, scrollToAndHighlight } from './search/highlight';
+import { findAnchor, highlight, prefersReducedMotion } from './search/highlight';
 import type { FrameId } from './search/types';
 import { Navigation } from './components/Navigation';
 import { MiniMap } from './components/MiniMap';
@@ -26,11 +26,8 @@ import { MobileView } from './components/MobileView';
 import { Mail, Linkedin, Copy, Check, Download } from 'lucide-react';
 import { InteractiveGridBackground } from './components/ui/InteractiveGridBackground';
 import { AboutContent, RESUME_URL } from './components/AboutContent';
-import { LatestStrip } from './components/LatestStrip';
 import { AchievementBadges } from './components/AchievementBadges';
-import { MaybePasswordGate } from './components/PasswordGate';
-import { CaseGraphic } from './components/CaseGraphic';
-import { AutoplayVideo } from './components/AutoplayVideo';
+import { CaseStudy, useCaseCanvas } from './case/CaseStudy';
 
 // Project images
 import projectImg1 from 'figma:asset/947a82d5fe77e989a24f0980b7accca6b672e014.png';
@@ -101,7 +98,7 @@ const LEADERSHIP = SITE_LEADERSHIP.map((l) => ({ ...l, imageSrc: LEADERSHIP_IMAG
 const SearchPanel = lazy(() => import('./assistant/SearchPanel'));
 
 const FRAMES: Record<FrameId, { x: number; y: number; width: number; height: number }> = {
-  hero: { x: 50, y: 200, width: 800, height: 540 },
+  hero: { x: 50, y: 200, width: 800, height: 420 },
   leadership: { x: 950, y: 200, width: 800, height: 1600 }, // shown as "Talks and writing"; the id stays so old links work
   work: { x: 1850, y: 200, width: 800, height: 1600 },
   about: { x: 2750, y: 200, width: 800, height: 900 },
@@ -458,7 +455,7 @@ function FigmaCanvas() {
         <InteractiveGridBackground
           transform={transform}
           cards={[
-            { x: 50, y: 200, width: 800, height: 540 },
+            { x: 50, y: 200, width: 800, height: 420 },
             { x: 950, y: 200, width: 800, height: 1600 },
             { x: 1850, y: 200, width: 800, height: 1600 },
             { x: 2750, y: 200, width: 800, height: 900 },
@@ -487,7 +484,7 @@ function FigmaCanvas() {
             x={50}
             y={200}
             width={800}
-            height={540}
+            height={420}
           >
             <div className="h-full flex flex-col justify-center gap-5 px-12">
             <div className="flex items-center justify-between gap-8 relative">
@@ -572,13 +569,6 @@ function FigmaCanvas() {
                 alt="+1 sticker"
               />
             </div>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.7 }}
-            >
-              <LatestStrip />
-            </motion.div>
             </div>
           </Frame>
 
@@ -768,8 +758,7 @@ function FigmaCanvas() {
 function ProjectPage() {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
-  const location = useLocation();
-  const containerRef = useRef<HTMLDivElement>(null);
+  const canvas = useCaseCanvas();
 
   const project = PROJECTS.find((p) => p.slug === slug);
   const data = project ? CASE_STUDIES[project.id] : null;
@@ -779,36 +768,6 @@ function ProjectPage() {
       window.location.replace(project.iframeUrl);
     }
   }, [project]);
-
-  // Scroll to top when project ID changes
-  useEffect(() => {
-    if (containerRef.current) {
-      containerRef.current.scrollTop = 0;
-    }
-  }, [slug]);
-
-  // Scroll to the section in the hash (from search or a shared link), e.g. /works/Hydra#hydra/sorting-the-mess.
-  useEffect(() => {
-    const anchor = decodeURIComponent(location.hash.replace(/^#/, ''));
-    if (!anchor) return;
-    // Wait two frames so the sections have rendered before measuring.
-    let id = requestAnimationFrame(() => {
-      id = requestAnimationFrame(() => scrollToAndHighlight(anchor));
-    });
-    return () => cancelAnimationFrame(id);
-  }, [slug, location.hash]);
-
-  // A search jump to a section of this same case study: update the hash (the effect above scrolls), or rescroll if it's already there.
-  useJumpHandler((target) => {
-    if (target.type !== 'case-study' || target.slug !== slug) return false;
-    if (target.anchor) {
-      if (decodeURIComponent(location.hash.replace(/^#/, '')) === target.anchor) scrollToAndHighlight(target.anchor);
-      else navigate(`/works/${target.slug}#${target.anchor}`, { replace: true });
-    } else {
-      containerRef.current?.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
-    }
-    return true;
-  });
 
   useEffect(() => {
     if (data) {
@@ -848,284 +807,25 @@ function ProjectPage() {
     );
   }
 
+  const pages = PROJECTS.filter((p) => p.id !== 'project6');
+  const at = pages.findIndex((p) => p.id === project.id);
+  const beside = (step: number) => pages[(at + step + pages.length) % pages.length];
+
   return (
-    <div ref={containerRef} className="fixed inset-0 bg-[#f5f5f5] overflow-y-auto flex flex-col font-['Poppins']">
-      <InteractiveGridBackground />
+    <>
+      <CaseStudy
+        key={slug}
+        project={project}
+        data={data}
+        prev={beside(-1)}
+        next={beside(1)}
+        canvas={canvas}
+        onHome={() => navigate('/')}
+        onOpen={(to) => navigate(`/works/${to}`)}
+      />
 
-      {/* Main Content Area */}
-      <div className="relative z-10 w-full max-w-[1000px] mx-auto px-6 pt-16 pb-32">
-        {/* Back Button (Centralized) */}
-        <div className="flex justify-center mb-8">
-          <button
-            onClick={() => navigate('/')}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-gray-900 bg-white px-5 py-2.5 rounded-full shadow-[0px_4px_16px_rgba(0,0,0,0.06)] border border-gray-200 hover:shadow-[0px_6px_20px_rgba(0,0,0,0.1)] hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
-          >
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <line x1="19" y1="12" x2="5" y2="12"></line>
-              <polyline points="12 19 5 12 12 5"></polyline>
-            </svg>
-            Back to home
-          </button>
-        </div>
-
-        {/* Hero Section */}
-        <div className="text-center mb-12">
-          <h1
-            className="text-[40px] md:text-[54px] font-bold text-gray-900 leading-tight tracking-tight mb-4"
-            style={{ fontFamily: 'Syne, sans-serif' }}
-          >
-            {data.title}
-          </h1>
-          {project.description && (
-            <p className="text-gray-600 text-[16px] max-w-2xl mx-auto mb-8 leading-relaxed font-['Poppins']">
-              {project.description}
-            </p>
-          )}
-        </div>
-
-        {/* Metadata Details Table */}
-        <div className="bg-white rounded-3xl shadow-[0px_8px_30px_rgba(0,0,0,0.04)] border border-gray-200 p-8 md:p-10 mb-16">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {Object.entries(data.metadata).map(([key, val]: any) => (
-              <div key={key} className="space-y-1">
-                <span className="text-xs font-bold text-gray-500 uppercase tracking-wider font-['Syne']">{key}</span>
-                <p className="text-[15px] font-semibold text-gray-800 leading-snug">{val}</p>
-              </div>
-            ))}
-
-          </div>
-        </div>
-
-        {/* Challenge & Solution Cards */}
-        {(data.problem || data.solution) && (
-          <div className="grid md:grid-cols-2 gap-6 mb-16">
-            {data.problem && (
-              <div className="bg-white rounded-3xl p-8 border border-gray-200 shadow-[0px_8px_30px_rgba(0,0,0,0.02)]">
-                <h3 className="text-xl font-bold text-gray-900 mb-4" style={{ fontFamily: 'Syne, sans-serif' }}>
-                  {data.problemLabel || 'The Challenge'}
-                </h3>
-                <p className="text-gray-600 text-[15px] leading-[1.7] whitespace-pre-line">
-                  {data.problem}
-                </p>
-              </div>
-            )}
-            {data.solution && (
-              <div className="bg-white rounded-3xl p-8 border border-gray-200 shadow-[0px_8px_30px_rgba(0,0,0,0.02)]">
-                <h3 className="text-xl font-bold text-gray-900 mb-4" style={{ fontFamily: 'Syne, sans-serif' }}>
-                  The Solution
-                </h3>
-                <p className="text-gray-600 text-[15px] leading-[1.7] whitespace-pre-line">
-                  {data.solution}
-                </p>
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* Hero Image / Header Display */}
-        {data.heroImage && (
-          <div className="mb-16">
-            {data.heroImage.endsWith('.mp4') && data.heroWide ? (
-              <AutoplayVideo
-                src={data.heroImage}
-                webm={data.heroWebm}
-                label={`${data.title} preview`}
-                className="w-full h-auto rounded-[32px] shadow-[0px_16px_40px_rgba(0,0,0,0.06)] border border-gray-200 block"
-              />
-            ) : data.heroImage.endsWith('.mp4') ? (
-              <div style={{ display: 'flex', justifyContent: 'center', margin: '2rem 0' }}>
-                <video
-                  src={data.heroImage}
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  preload="auto"
-                  style={{ width: '400px', borderRadius: '58px', display: 'block', background: 'transparent', pointerEvents: 'none' }}
-                />
-              </div>
-            ) : (
-              <img
-                src={data.heroImage}
-                alt={`${data.title} Hero mockup`}
-                className="w-full h-auto rounded-[32px] shadow-[0px_16px_40px_rgba(0,0,0,0.06)] border border-gray-200 object-contain"
-              />
-            )}
-          </div>
-        )}
-
-        {/* Custom Dynamic Sections */}
-        <MaybePasswordGate key={slug} storageKey={slug!} passwordHash={data.passwordHash} encryptedId={data.encrypted} sections={data.sections} onBack={() => navigate('/')}>
-        {(sections: any[]) => (
-        <div className="space-y-16">
-          {sections.map((section: any, idx: number) => (
-            <section key={section.id ?? idx} id={section.id} data-search-id={section.id} className="space-y-6 scroll-mt-10">
-              {section.title && (
-                <h2
-                  className="text-2xl md:text-3xl font-bold text-gray-900 border-b border-gray-200 pb-3"
-                  style={{ fontFamily: 'Syne, sans-serif' }}
-                >
-                  {section.title}
-                </h2>
-              )}
-              <div className="space-y-4">
-                {section.items.map((item: any, itemIdx: number) => {
-                  if (item.type === 'paragraph') {
-                    const renderFormattedText = (text: string) => {
-                      if (!text) return null;
-                      const parts = text.split('**');
-                      return parts.map((part, index) => {
-                        if (index % 2 === 1) {
-                          return <strong key={index} className="font-bold text-gray-900">{part}</strong>;
-                        }
-                        return part;
-                      });
-                    };
-                    return (
-                      <p key={itemIdx} className="text-gray-600 text-[15px] leading-[1.7] w-full whitespace-pre-line">
-                        {renderFormattedText(item.text)}
-                      </p>
-                    );
-                  }
-                  if (item.type === 'subheading') {
-                    return (
-                      <h4 key={itemIdx} className="text-lg font-bold text-gray-900 pt-3" style={{ fontFamily: 'Syne, sans-serif' }}>
-                        {item.text}
-                      </h4>
-                    );
-                  }
-                  if (item.type === 'cta') {
-                    return (
-                      <div key={itemIdx} className="my-8 p-6 bg-gradient-to-br from-gray-50 to-gray-100 rounded-2xl border border-gray-200 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-sm hover:shadow-md transition-shadow">
-                        <div className="space-y-1">
-                          <span className="text-[10px] font-bold text-blue-600 uppercase tracking-widest font-['Syne']">Figma &amp; Design Systems</span>
-                          <p className="text-[15px] font-semibold text-gray-800 leading-normal">
-                            {item.text}
-                          </p>
-                        </div>
-                        <a
-                          href={item.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="px-5 py-2.5 bg-gray-900 text-white text-xs font-bold rounded-lg hover:bg-gray-800 transition-colors whitespace-nowrap"
-                        >
-                          View Presentation &rarr;
-                        </a>
-                      </div>
-                    );
-                  }
-                  if (item.type === 'video') {
-                    if (item.controls) {
-                      return (
-                        <div key={itemIdx} style={{ margin: '2rem 0' }}>
-                          <video src={item.src} controls playsInline preload="metadata" aria-label={item.alt} style={{ width: '100%', borderRadius: '24px', display: 'block', background: '#000' }} />
-                        </div>
-                      );
-                    }
-                    if (item.fullWidth) {
-                      return (
-                        <div key={itemIdx} style={{ margin: '2rem 0' }}>
-                          <video
-                            src={item.src}
-                            autoPlay
-                            loop
-                            muted
-                            playsInline
-                            preload="auto"
-                            style={{ width: '100%', borderRadius: '24px', display: 'block', background: 'transparent' }}
-                          />
-                        </div>
-                      );
-                    }
-                    return (
-                      <div key={itemIdx} style={{ display: 'flex', justifyContent: 'center', margin: '2rem 0' }}>
-                        <video
-                          src={item.src}
-                          autoPlay
-                          loop
-                          muted
-                          playsInline
-                          preload="auto"
-                          style={{ width: '400px', borderRadius: '58px', display: 'block', background: 'transparent', pointerEvents: 'none' }}
-                        />
-                      </div>
-                    );
-                  }
-                  if (item.type === 'youtube') {
-                    return (
-                      <div key={itemIdx} className="my-8 w-full aspect-video rounded-2xl overflow-hidden bg-black">
-                        <iframe
-                          src={`https://www.youtube-nocookie.com/embed/${item.id}?rel=0`}
-                          title={item.alt}
-                          className="w-full h-full"
-                          loading="lazy"
-                          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-                          allowFullScreen
-                        />
-                      </div>
-                    );
-                  }
-                  if (item.type === 'graphic') {
-                    return <CaseGraphic key={itemIdx} item={item} />;
-                  }
-                  if (item.type === 'image') {
-                    return (
-                      <img
-                        key={itemIdx}
-                        src={item.src}
-                        alt={item.alt || section.title}
-                        className="w-full h-auto rounded-2xl object-contain my-8"
-                      />
-                    );
-                  }
-                  return null;
-                })}
-              </div>
-            </section>
-          ))}
-        </div>
-        )}
-        </MaybePasswordGate>
-
-        {/* Project Pagination (Prev / Next) */}
-        {(() => {
-          const localPages = PROJECTS.filter((p) => p.id !== 'project6');
-          const currentIndex = localPages.findIndex((p) => p.slug === slug);
-          if (currentIndex === -1) return null;
-
-          const prevProject = localPages[(currentIndex - 1 + localPages.length) % localPages.length];
-          const nextProject = localPages[(currentIndex + 1) % localPages.length];
-
-          return (
-            <div className="flex justify-between items-center border-t border-gray-200 pt-8 mt-16 w-full mx-auto">
-              <button
-                onClick={() => navigate(`/works/${prevProject.slug}`)}
-                className="flex flex-col items-start gap-1 group text-left cursor-pointer border-0 bg-transparent p-0"
-              >
-                <span className="text-xs text-gray-600 font-bold uppercase tracking-wider font-['Syne']">Previous Project</span>
-                <span className="text-[15px] font-bold text-gray-900 group-hover:text-blue-600 transition-colors flex items-center gap-1">
-                  &larr; {prevProject.title}
-                </span>
-              </button>
-
-              <div className="w-[1px] h-8 bg-gray-200" />
-
-              <button
-                onClick={() => navigate(`/works/${nextProject.slug}`)}
-                className="flex flex-col items-end gap-1 group text-right cursor-pointer border-0 bg-transparent p-0"
-              >
-                <span className="text-xs text-gray-600 font-bold uppercase tracking-wider font-['Syne']">Next Project</span>
-                <span className="text-[15px] font-bold text-gray-900 group-hover:text-blue-600 transition-colors flex items-center gap-1">
-                  {nextProject.title} &rarr;
-                </span>
-              </button>
-            </div>
-          );
-        })()}
-      </div>
-
-      {/* Navigation */}
-      <Navigation
+      {/* Phones get the case study's own bar instead, so there's only ever one. */}
+      {canvas && <Navigation
         sections={[
           { id: 'hero', name: 'Hero' },
           { id: 'about', name: 'About' },
@@ -1155,8 +855,8 @@ function ProjectPage() {
           const leader = LEADERSHIP.find(l => l.id === leadId);
           if (leader) window.open(leader.iframeUrl, '_blank');
         }}
-      />
-    </div>
+      />}
+    </>
   );
 }
 

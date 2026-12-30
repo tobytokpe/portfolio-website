@@ -1,170 +1,121 @@
-import { ArrowRight, ArrowDown } from 'lucide-react';
+// Infographics for case studies, so key ideas scan without reading paragraphs. Sizes are in em, so they follow the
+// frame they sit in (case.css): larger on the canvas, smaller on phones.
 
-// Lightweight infographics for case studies, so key ideas scan without reading paragraphs.
-
-const TAGS: Record<string, string> = {
-  adapt: 'bg-amber-50 text-amber-800 border-amber-200',
-  new: 'bg-blue-50 text-blue-800 border-blue-200',
-  decide: 'bg-purple-50 text-purple-800 border-purple-200',
-  accent: 'bg-emerald-50 text-emerald-800 border-emerald-200',
-  neutral: 'bg-gray-50 text-gray-700 border-gray-200',
-};
-
-const Tag = ({ tone, children }: { tone: string; children: React.ReactNode }) => (
-  <span className={`inline-block text-[11px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded-full border ${TAGS[tone] || TAGS.neutral}`}>
-    {children}
-  </span>
+const Tag = ({ tone, children }: { tone?: string; children: React.ReactNode }) => (
+  <span className="cg-tag" data-tone={tone ?? 'neutral'}>{children}</span>
 );
 
-const Caption = ({ text }: { text?: string }) =>
-  text ? <p className="text-xs text-gray-500 mt-3">{text}</p> : null;
-
-const Box = ({ children }: { children: React.ReactNode }) => (
-  <div className="my-8 rounded-2xl border border-gray-200 bg-[#FAFAFA] p-4 md:p-6">{children}</div>
-);
-
-export function CaseGraphic({ item }: { item: any }) {
+function Body({ item }: { item: any }) {
   switch (item.graphic) {
     case 'stats':
       return (
-        <Box>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-gray-200 rounded-xl overflow-hidden border border-gray-200">
-            {item.items.map((s: any, i: number) => (
-              <div key={i} className="bg-white p-4">
-                <div className="text-3xl font-bold text-gray-900" style={{ fontFamily: 'Syne, sans-serif' }}>{s.value}</div>
-                <div className="text-xs text-gray-500 mt-2 leading-snug">{s.label}</div>
-              </div>
-            ))}
-          </div>
-          <Caption text={item.caption} />
-        </Box>
+        <div className="cg-grid" data-cols={item.items.length}>
+          {item.items.map((s: any, i: number) => (
+            <div key={i} className="cg-card">
+              <p className="cg-value">{s.value}</p>
+              <p>{s.label}</p>
+            </div>
+          ))}
+        </div>
       );
 
     case 'cards':
       return (
-        <Box>
-          <div className={`grid gap-3 grid-cols-1 sm:grid-cols-2 ${item.columns === 3 ? 'lg:grid-cols-3' : item.columns === 4 ? 'lg:grid-cols-4' : ''}`}>
-            {item.items.map((c: any, i: number) => (
-              <div key={i} className="bg-white rounded-xl border border-gray-200 p-4">
-                {c.tag && <div className="mb-2"><Tag tone={c.tone || 'neutral'}>{c.tag}</Tag></div>}
-                <div className="font-semibold text-gray-900 text-[15px]">{c.title}</div>
-                {c.text && <div className="text-[13px] text-gray-600 mt-1 leading-relaxed">{c.text}</div>}
-              </div>
-            ))}
-          </div>
-          <Caption text={item.caption} />
-        </Box>
+        <div className="cg-grid" data-cols={item.columns ?? 2}>
+          {item.items.map((c: any, i: number) => (
+            <div key={i} className="cg-card">
+              {c.tag && <Tag tone={c.tone}>{c.tag}</Tag>}
+              <h3>{c.title}</h3>
+              {c.text && <p>{c.text}</p>}
+            </div>
+          ))}
+        </div>
       );
 
     case 'flow':
       return (
-        <Box>
-          <div className="flex flex-col md:flex-row md:items-stretch gap-2">
-            {item.steps.map((s: any, i: number) => (
-              <div key={i} className="contents">
-                <div className="flex-1 bg-white rounded-xl border border-gray-200 p-4">
-                  <div className="text-[11px] font-semibold text-gray-500 mb-1">{String(i + 1).padStart(2, '0')}</div>
-                  <div className="font-semibold text-gray-900 text-[15px]">{s.title}</div>
-                  {s.text && <div className="text-[13px] text-gray-600 mt-1 leading-relaxed">{s.text}</div>}
-                </div>
-                {i < item.steps.length - 1 && (
-                  <div className="flex items-center justify-center text-gray-400">
-                    <ArrowRight size={18} className="hidden md:block" />
-                    <ArrowDown size={18} className="md:hidden" />
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-          <Caption text={item.caption} />
-        </Box>
+        <ol className="cg-grid cg-flow" data-cols={item.steps.length}>
+          {item.steps.map((s: any, i: number) => (
+            <li key={i} className="cg-card">
+              <span className="cg-step" aria-hidden="true">{i + 1}</span>
+              <h3>{s.title}</h3>
+              {s.text && <p>{s.text}</p>}
+            </li>
+          ))}
+        </ol>
       );
 
     case 'compare':
       return (
-        <Box>
-          <div className="grid grid-cols-[1fr_1fr] gap-px bg-gray-200 rounded-xl overflow-hidden border border-gray-200 text-[13px]">
-            <div className="bg-gray-100 px-4 py-2 font-semibold text-gray-900">{item.left}</div>
-            <div className="bg-gray-100 px-4 py-2 font-semibold text-gray-900">{item.right}</div>
+        <table className="cg-compare">
+          <thead>
+            <tr><th scope="col">{item.left}</th><th scope="col">{item.right}</th></tr>
+          </thead>
+          <tbody>
             {item.rows.map((r: string[], i: number) => (
-              <div key={i} className="contents">
-                <div className="bg-white px-4 py-3 text-gray-700">{r[0]}</div>
-                <div className="bg-white px-4 py-3 text-gray-700">{r[1]}</div>
-              </div>
+              <tr key={i}><td>{r[0]}</td><td>{r[1]}</td></tr>
             ))}
-          </div>
-          <Caption text={item.caption} />
-        </Box>
+          </tbody>
+        </table>
       );
 
     case 'mapping':
       return (
-        <Box>
-          <div className="space-y-2">
+        <>
+          <ul className="cg-map">
             {item.rows.map((r: any, i: number) => (
-              <div key={i} className="grid grid-cols-[1fr_72px_1fr] items-center gap-2 md:gap-4">
-                <div className="bg-white rounded-lg border border-gray-200 px-3 py-2 text-[13px] font-medium text-gray-900">{r.from}</div>
-                <div className="flex flex-col items-center gap-1">
-                  <Tag tone={r.tone}>{r.tag}</Tag>
-                  <ArrowRight size={14} className="text-gray-400" />
-                </div>
-                <div className={`rounded-lg px-3 py-2 text-[13px] font-medium ${r.pending ? 'border border-dashed border-gray-300 text-gray-500' : 'bg-white border border-gray-200 text-gray-900'}`}>{r.to}</div>
-              </div>
+              <li key={i}>
+                <span className="cg-chip">{r.from}</span>
+                <Tag tone={r.tone}>{r.tag}</Tag>
+                <span className="cg-chip" data-pending={r.pending || undefined}>{r.to}</span>
+              </li>
             ))}
-          </div>
+          </ul>
           {item.legend && (
-            <div className="flex flex-wrap gap-x-4 gap-y-2 mt-4 text-xs text-gray-600">
-              {item.legend.map((l: any, i: number) => (
-                <span key={i} className="flex items-center gap-2"><Tag tone={l.tone}>{l.tag}</Tag>{l.text}</span>
-              ))}
-            </div>
+            <p className="cg-legend">
+              {item.legend.map((l: any, i: number) => <span key={i}><Tag tone={l.tone}>{l.tag}</Tag> {l.text}</span>)}
+            </p>
           )}
-          <Caption text={item.caption} />
-        </Box>
+        </>
       );
 
     case 'chips':
       return (
-        <Box>
-          {item.title && <div className="font-semibold text-gray-900 text-[15px] mb-3">{item.title}</div>}
-          <div className="flex flex-wrap gap-2">
-            {item.chips.map((c: string, i: number) => (
-              <span key={i} className="bg-white border border-gray-200 rounded-full px-3 py-1.5 text-[13px] text-gray-800">{c}</span>
-            ))}
-          </div>
-          <Caption text={item.caption} />
-        </Box>
+        <>
+          {item.title && <h3>{item.title}</h3>}
+          <ul className="cg-chips">
+            {item.chips.map((c: string, i: number) => <li key={i} className="cg-chip">{c}</li>)}
+          </ul>
+        </>
       );
 
     case 'branch':
       return (
-        <Box>
-          <div className="flex flex-col md:flex-row items-stretch md:items-center gap-3">
-            <div className="bg-white rounded-xl border border-gray-200 p-4 md:w-40 text-center">
-              <div className="font-semibold text-gray-900 text-[14px]">{item.start}</div>
-            </div>
-            <ArrowRight size={18} className="hidden md:block text-gray-400 shrink-0" />
-            <div className="bg-white rounded-xl border-2 border-gray-900 p-4 md:w-52 text-center">
-              <div className="font-semibold text-gray-900 text-[14px]">{item.question}</div>
-            </div>
-            <ArrowRight size={18} className="hidden md:block text-gray-400 shrink-0" />
-            <div className="flex-1 grid gap-2">
-              {item.outcomes.map((o: any, i: number) => (
-                <div key={i} className="bg-white rounded-xl border border-gray-200 p-3 flex items-start gap-3">
-                  <Tag tone={o.tone || 'neutral'}>{o.label}</Tag>
-                  <div>
-                    <div className="font-semibold text-gray-900 text-[14px]">{o.title}</div>
-                    {o.text && <div className="text-[13px] text-gray-600">{o.text}</div>}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-          <Caption text={item.caption} />
-        </Box>
+        <div className="cg-branch">
+          <div className="cg-card"><h3>{item.start}</h3></div>
+          <div className="cg-card cg-question"><h3>{item.question}</h3></div>
+          <ul>
+            {item.outcomes.map((o: any, i: number) => (
+              <li key={i} className="cg-card">
+                <Tag tone={o.tone}>{o.label}</Tag>
+                <h3>{o.title}</h3>
+                {o.text && <p>{o.text}</p>}
+              </li>
+            ))}
+          </ul>
+        </div>
       );
 
     default:
       return null;
   }
+}
+
+export function CaseGraphic({ item }: { item: any }) {
+  return (
+    <div className="cg">
+      <Body item={item} />
+      {item.caption && <p className="cg-caption">{item.caption}</p>}
+    </div>
+  );
 }
