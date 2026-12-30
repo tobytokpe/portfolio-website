@@ -126,7 +126,7 @@
 
   body {
     @apply bg-background text-foreground;
-    font-family: 'Archivo', sans-serif;
+    font-family: 'Sora', 'Public Sans', sans-serif;
   }
 
   /* No single words left on a paragraph's last line. Narrow columns come out ragged, so not on phones */

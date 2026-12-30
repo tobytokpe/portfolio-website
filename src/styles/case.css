@@ -4,7 +4,7 @@
   --ink: #101828; --body: #4a5565; --line: #e5e7eb; --soft: #f9fafb;
   --deep: #024493; --blue: #1e93ff; --pale: #c4e6ff; --paler: #eaf6ff;
   color: var(--ink);
-  font-family: Archivo, sans-serif;
+  font-family: Sora, 'Public Sans', sans-serif;
 }
 .cc-stage :focus-visible, .cp-page :focus-visible { outline: 2px solid var(--deep); outline-offset: 2px; }
 
@@ -45,7 +45,7 @@
 .cf-prev { border: 1px solid var(--line); }
 .cf-next :is(img, video), .cf-prev :is(img, video) { width: 100%; object-fit: cover; }
 .cf-next span, .cf-prev span { padding: 1.1em 1.3em 1.3em; font: 700 1.25em/1.2 Syne, sans-serif; text-wrap: balance; }
-.cf-next small, .cf-prev small { display: block; margin-bottom: .5em; font: 500 14px/1.4 Archivo, sans-serif; }
+.cf-next small, .cf-prev small { display: block; margin-bottom: .5em; font: 500 14px/1.4 Sora, 'Public Sans', sans-serif; }
 .cf-prev small { color: var(--body); }
 
 /* A jump from search marks the whole frame; keep it solid so the path stays behind it */
@@ -63,7 +63,7 @@
 .cf .cg-card p { font-size: .95em; line-height: 1.55; }
 .cg-on { background: var(--pale); border-color: var(--pale); }
 .cf .cg-on p { color: var(--ink); }
-.cf .cg-card .cg-value { font: 700 1.6em/1.15 Syne, Archivo, sans-serif; letter-spacing: -0.03em; color: var(--deep); text-wrap: balance; }
+.cf .cg-card .cg-value { font: 700 1.6em/1.15 Syne, 'Public Sans', sans-serif; letter-spacing: -0.03em; color: var(--deep); text-wrap: balance; }
 .cg-step { width: 2em; height: 2em; border-radius: 50%; background: var(--pale); color: var(--deep); display: grid; place-items: center; font: 700 .95em Syne, sans-serif; margin-bottom: .3em; }
 .cg-tag { display: inline-block; padding: .1em .7em; border-radius: 99px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: .8em; font-weight: 500; }
 .cg-tag[data-tone="new"] { background: var(--pale); border-color: var(--pale); }
@@ -105,7 +105,7 @@
 .cf .cg-screens h3 { font-size: .95em; }
 .cf .cg-screens p { font-size: .85em; line-height: 1.45; }
 .cg-waists { display: grid; gap: 1.5em; align-items: center; }
-.cg-waists svg { width: 100%; max-width: 17em; margin: 0 auto; font-family: Archivo, sans-serif; }
+.cg-waists svg { width: 100%; max-width: 17em; margin: 0 auto; font-family: Sora, 'Public Sans', sans-serif; }
 .cg-waists ul { display: grid; gap: .9em; margin: 1.2em 0 .9em; }
 .cg-waists li { display: grid; grid-template-columns: 1fr auto; gap: .3em 1em; }
 .cg-waists i { grid-column: 1 / -1; position: relative; height: .8em; border-radius: 4px; background: #f3f4f6; }
