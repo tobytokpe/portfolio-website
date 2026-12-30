@@ -43,9 +43,11 @@ function scrollsItself(target: EventTarget | null, dy: number): boolean {
   return false;
 }
 
+const inDialog = (el: EventTarget | null) => !!(el as HTMLElement | null)?.closest?.('dialog');
+
 /** Desktop: a case study laid out as frames on a canvas, shown one at a time. */
 export function CaseCanvas(props: CaseViewProps) {
-  const { frames, chapters, project, onHome } = props;
+  const { frames, chapters, project } = props;
   const [index, setIndex] = useState(() => Math.max(0, frameAt(frames, window.location.hash)));
   const [overview, setOverview] = useState(false);
   const [zoomed, setZoomed] = useState<HTMLElement | null>(null);
@@ -130,7 +132,8 @@ export function CaseCanvas(props: CaseViewProps) {
     const onKey = (e: KeyboardEvent) => {
       if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || typing(e.target)) return;
       const inStage = e.target === document.body || stageRef.current?.contains(e.target as Node);
-      if (!inStage) return;
+      // The chapter list handles its own keys, Escape included.
+      if (!inStage || inDialog(e.target)) return;
       const onControl = (e.target as HTMLElement).closest?.('a, button, video, [role="region"]');
       if (e.key === 'Escape') {
         if (zoomed) setZoomed(null);
@@ -149,7 +152,7 @@ export function CaseCanvas(props: CaseViewProps) {
   // One flick of a wheel or trackpad moves one frame, however long its momentum runs on.
   const wheel = useRef({ last: 0, step: 0, size: 0 });
   function onWheel(e: React.WheelEvent) {
-    if (e.ctrlKey || overview || scrollsItself(e.target, e.deltaY)) return;
+    if (e.ctrlKey || overview || inDialog(e.target) || scrollsItself(e.target, e.deltaY)) return;
     const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
     const w = wheel.current;
     const now = e.timeStamp;
@@ -213,7 +216,7 @@ export function CaseCanvas(props: CaseViewProps) {
       data-overview={overview || undefined}
       onWheel={onWheel}
       onScroll={(e) => { if (e.target === e.currentTarget) e.currentTarget.scrollTo(0, 0); }}
-      onTouchStart={(e) => { touch.current = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null; }}
+      onTouchStart={(e) => { touch.current = e.touches.length === 1 && !inDialog(e.target) ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null; }}
       onTouchEnd={(e) => {
         const from = touch.current;
         touch.current = null;
@@ -242,7 +245,6 @@ export function CaseCanvas(props: CaseViewProps) {
 
       <div data-app-nav className="cc-controls">
         <div className="cc-bar">
-          <button type="button" onClick={onHome} aria-label="Back to home"><ArrowLeft size={18} aria-hidden="true" /><span className="cc-wide">Home</span></button>
           <ChapterButton title={props.data.title} chapters={chapters} current={frame.chapter} onPick={(c) => go(chapters[c].frame)}>
             {frame.name}
           </ChapterButton>
