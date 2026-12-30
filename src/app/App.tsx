@@ -22,6 +22,7 @@ import { ProjectGrid } from './components/ProjectGrid';
 import { LeadershipGrid } from './components/LeadershipGrid';
 import { ImageWithFallback } from './components/figma/ImageWithFallback';
 import { MobileView } from './components/MobileView';
+import { HeroCharacter } from './components/HeroCharacter';
 import { Mail, Linkedin, Copy, Check, Download } from 'lucide-react';
 import { InteractiveGridBackground } from './components/ui/InteractiveGridBackground';
 import { AboutContent, RESUME_URL } from './components/AboutContent';
@@ -50,9 +51,6 @@ import leadershipImg3 from 'figma:asset/ee3c15704633974bba90f26e3e6336a63e8d0d1e
 import leadershipImg4 from 'figma:asset/e1e3356660b323b0ab3e389e8d0faa92aa74992b.png';
 import leadershipImg5 from 'figma:asset/30b8b64f96a5c24586ebb4bfd106e35cb3241c25.png';
 import leadershipImg6 from 'figma:asset/b1106f77731fd77fc20c20de852879d67213bf40.png';
-
-// Hero image
-import tobiAnimation from '../assets/tobi-pencil.webp';
 
 // Stickers
 import starSticker from '../assets/stickers/star.png';
@@ -540,16 +538,12 @@ function FigmaCanvas() {
 
               {/* Image on the right */}
               <motion.div
-                className="w-[190px] h-[280px] overflow-hidden flex-shrink-0 relative"
+                className="w-[250px] h-[250px] overflow-hidden flex-shrink-0 relative"
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.4 }}
               >
-                <img
-                  src={tobiAnimation}
-                  alt="Tobi Olowu"
-                  className="w-full h-full object-contain pointer-events-none"
-                />
+                <HeroCharacter className="w-full h-full object-contain pointer-events-none" />
               </motion.div>
 
               {/* Interactive Stickers */}
@@ -880,7 +874,6 @@ function Home() {
       <MobileView
         projects={PROJECTS}
         leadership={LEADERSHIP}
-        heroImage={tobiAnimation}
       />
     );
   }
