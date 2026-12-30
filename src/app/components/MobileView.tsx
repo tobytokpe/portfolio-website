@@ -159,8 +159,8 @@ export function MobileView({ projects, leadership, heroImage }: MobileViewProps)
                 alt="+1 sticker"
               />
             </div>
-            <div className="text-center relative px-6">
-              <p className="text-[10px] font-bold text-gray-600 mb-3 uppercase tracking-widest">
+            <div className="text-center relative px-4">
+              <p className="-mx-4 text-[10px] font-bold text-gray-600 mb-3 uppercase tracking-wider">
                 {HERO_TAGLINE}
               </p>
               <h1

@@ -126,12 +126,14 @@
 
   body {
     @apply bg-background text-foreground;
-    font-family: 'Instrument Sans', 'Public Sans', sans-serif;
+    font-family: 'Archivo', sans-serif;
   }
 
-  /* No single words left on a paragraph's last line */
-  p {
-    text-wrap: pretty;
+  /* No single words left on a paragraph's last line. Narrow columns come out ragged, so not on phones */
+  @media (min-width: 768px) {
+    p {
+      text-wrap: pretty;
+    }
   }
 
   /**

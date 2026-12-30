@@ -507,14 +507,14 @@ function FigmaCanvas() {
                 >{HERO_HEADLINE}</motion.h1>
 
                 <motion.p
-                  className="text-gray-600 max-w-md leading-relaxed"
+                  className="text-lg text-gray-600 max-w-md leading-relaxed"
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.5 }}
                 >{HERO_INTRO}</motion.p>
 
                 <motion.p
-                  className="text-sm font-medium text-gray-900 mt-3"
+                  className="text-base font-medium text-gray-900 mt-3"
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.55 }}
@@ -799,7 +799,7 @@ function ProjectPage() {
 
   if (!project || !data) {
     return (
-      <div className="fixed inset-0 flex items-center justify-center bg-[#f5f5f5] text-gray-900 font-['Instrument_Sans','Public_Sans',sans-serif]">
+      <div className="fixed inset-0 flex items-center justify-center bg-[#f5f5f5] text-gray-900 font-['Archivo',sans-serif]">
         <div className="text-center">
           <p className="mb-4">Project not found.</p>
           <button onClick={() => navigate('/')} className="underline text-blue-600 font-semibold">Go Home</button>
