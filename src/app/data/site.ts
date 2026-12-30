@@ -126,7 +126,7 @@ export interface SiteLeadership {
   format: string;
   source: string;
   /** The topic drawing beside it. Talks use a photo instead. */
-  drawing?: 'design-systems' | 'data' | 'fintech' | 'career' | 'case-study';
+  drawing?: 'design-systems' | 'data' | 'fintech' | 'career' | 'case-study' | 'teaching' | 'community';
   description: string;
   iframeUrl: string;
   keywords?: string[];
@@ -192,7 +192,7 @@ export const LEADERSHIP: SiteLeadership[] = [
     group: 'teaching',
     format: 'Course',
     source: 'CVSpan',
-    drawing: 'career',
+    drawing: 'teaching',
     description: 'A hands-on curriculum I designed and taught, covering UX research, interaction design, systems thinking, and cross-platform development, for the next generation of African designers.',
     iframeUrl: 'https://learn.cvspan.com/',
     keywords: ['teaching', 'mentoring', 'course', 'education', 'curriculum'],
@@ -205,7 +205,7 @@ export const LEADERSHIP: SiteLeadership[] = [
     group: 'teaching',
     format: 'Competition',
     source: 'CVSpan',
-    drawing: 'case-study',
+    drawing: 'community',
     description: 'Organised and led collaborative design sprints, building real teamwork and momentum inside a growing community of designers and developers.',
     iframeUrl: 'https://community.cvspan.com/designjam-2025/',
     keywords: ['community', 'competition', 'design sprint', 'hackathon', 'organising'],

@@ -6,6 +6,8 @@ import data from '../../assets/drawings/data.svg';
 import fintech from '../../assets/drawings/fintech.svg';
 import career from '../../assets/drawings/career.svg';
 import caseStudy from '../../assets/drawings/case-study.svg';
+import teaching from '../../assets/drawings/teaching.svg';
+import community from '../../assets/drawings/community.svg';
 
 /** One small drawing per topic, so articles on the same topic share one. */
 const DRAWINGS: Record<NonNullable<SiteLeadership['drawing']>, string> = {
@@ -14,6 +16,8 @@ const DRAWINGS: Record<NonNullable<SiteLeadership['drawing']>, string> = {
   fintech,
   career,
   'case-study': caseStudy,
+  teaching,
+  community,
 };
 
 const SYNE = { fontFamily: 'Syne, sans-serif' };
