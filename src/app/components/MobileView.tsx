@@ -12,7 +12,7 @@ import { AboutContent, RESUME_URL } from './AboutContent';
 import { AchievementBadges } from './AchievementBadges';
 import { useAssistantPanel, useJumpHandler } from '../assistant/AssistantContext';
 import { findAnchor, highlight, prefersReducedMotion } from '../search/highlight';
-import { CONTACT, CONTACT_INTRO, HERO_HEADLINE, HERO_INTRO, HERO_TAGLINE } from '../data/site';
+import { CONTACT, CONTACT_INTRO, HERO_HEADLINE, HERO_INTRO, HERO_TAGLINE, type SiteLeadership } from '../data/site';
 
 interface Project {
   id: string;
@@ -25,7 +25,7 @@ interface Project {
 
 interface MobileViewProps {
   projects: Project[];
-  leadership: Project[];
+  leadership: SiteLeadership[];
 }
 
 function scrollTo(id: string) {
@@ -221,13 +221,7 @@ export function MobileView({ projects, leadership }: MobileViewProps) {
           >
             Talks and writing
           </h2>
-          <LeadershipGrid
-            leaders={leadership}
-            onLeadershipClick={(leadershipId) => {
-              const leader = leadership.find((l) => l.id === leadershipId);
-              if (leader) window.open(leader.iframeUrl, '_blank');
-            }}
-          />
+          <LeadershipGrid leaders={leadership} />
           <div className="mt-10 pt-10 border-t border-gray-200" data-search-id="leadership/recognition">
             <h3 className="text-xs font-bold text-gray-600 uppercase tracking-widest mb-4">Recognition</h3>
             <AchievementBadges />

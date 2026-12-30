@@ -117,7 +117,16 @@ export const HIDDEN_PROJECTS = ['project10'];
 export interface SiteLeadership {
   id: string;
   searchId: string;
+  /** The full title, used by search and the menus. */
   title: string;
+  /** The shorter title on the card, where format and source sit above it. */
+  cardTitle: string;
+  /** Which card it sits in. List the newest first. */
+  group: 'talk' | 'writing' | 'teaching';
+  format: string;
+  source: string;
+  /** The topic drawing beside it. Talks use a photo instead. */
+  drawing?: 'design-systems' | 'data' | 'fintech' | 'career' | 'case-study';
   description: string;
   iframeUrl: string;
   keywords?: string[];
@@ -128,6 +137,10 @@ export const LEADERSHIP: SiteLeadership[] = [
     id: 'leader1',
     searchId: 'leadership/talk-ai-design-systems',
     title: 'Talk: AI for Accessible Design Systems with Variables',
+    cardTitle: 'AI for accessible design systems with variables',
+    group: 'talk',
+    format: 'Talk',
+    source: 'UX Scotland',
     description: 'A UX Scotland talk on how I used AI and Figma variables to build design systems that are accessible by default, not by a later audit.',
     iframeUrl: 'https://uxscotland.net/programme/leveraging-ai-accessible-design-systems-variables',
     keywords: ['UX Scotland', 'conference', 'speaking', 'talk', 'figma variables', 'accessibility', 'AI'],
@@ -136,6 +149,11 @@ export const LEADERSHIP: SiteLeadership[] = [
     id: 'leader2',
     searchId: 'leadership/zeroheight-article',
     title: 'Article: AI & Variables, Accessible Design Systems at Scale (Zeroheight)',
+    cardTitle: 'AI and variables: accessible design systems at scale',
+    group: 'writing',
+    format: 'Article',
+    source: 'Zeroheight',
+    drawing: 'design-systems',
     description: 'Published on Zeroheight: how AI and variables together got us to an accessible, scalable design system faster than doing it by hand.',
     iframeUrl: 'https://zeroheight.com/blog/ai-and-variables-building-more-accessible-design-systems-faster/',
     keywords: ['writing', 'blog', 'article', 'design tokens', 'accessibility', 'AI'],
@@ -144,6 +162,11 @@ export const LEADERSHIP: SiteLeadership[] = [
     id: 'leader3',
     searchId: 'leadership/ag-grid-article',
     title: 'Article: Mastering AG-Grid, Efficient Data Tables at Scale (Woodmac)',
+    cardTitle: 'Mastering AG-Grid: efficient data tables at scale',
+    group: 'writing',
+    format: 'Article',
+    source: 'Woodmac on Medium',
+    drawing: 'data',
     description: "Published on Medium for Woodmac's design practice: what it actually takes to design a data table that stays usable at enterprise scale.",
     iframeUrl: 'https://medium.com/woodmac/mastering-ag-grid-designing-efficient-and-user-centered-data-tables-8fa35580f4f7',
     keywords: ['writing', 'medium', 'Wood Mackenzie', 'enterprise', 'data tables', 'AG Grid'],
@@ -152,6 +175,11 @@ export const LEADERSHIP: SiteLeadership[] = [
     id: 'leader6',
     searchId: 'leadership/qore-design-thinking',
     title: 'Article: Design Thinking in Fintech, Crafting User-Centric Experiences (Qore)',
+    cardTitle: 'Design thinking in fintech: user-centric experiences',
+    group: 'writing',
+    format: 'Article',
+    source: 'Qore blog',
+    drawing: 'fintech',
     description: 'Published on the Qore blog: how systems-level design thinking turned traditional banking processes into digital experiences people actually trust.',
     iframeUrl: 'https://qore.inc/design-thinking-in-crafting-user-centric-experiences/',
     keywords: ['writing', 'article', 'fintech', 'design thinking', 'banking'],
@@ -160,6 +188,11 @@ export const LEADERSHIP: SiteLeadership[] = [
     id: 'leader4',
     searchId: 'leadership/cvspan-course',
     title: 'CVSpan Product Design Learning Course',
+    cardTitle: 'Product design learning course',
+    group: 'teaching',
+    format: 'Course',
+    source: 'CVSpan',
+    drawing: 'career',
     description: 'A hands-on curriculum I designed and taught, covering UX research, interaction design, systems thinking, and cross-platform development, for the next generation of African designers.',
     iframeUrl: 'https://learn.cvspan.com/',
     keywords: ['teaching', 'mentoring', 'course', 'education', 'curriculum'],
@@ -168,6 +201,11 @@ export const LEADERSHIP: SiteLeadership[] = [
     id: 'leader5',
     searchId: 'leadership/cvspan-design-jam',
     title: 'CVSpan Design Jam Competition',
+    cardTitle: 'Design Jam',
+    group: 'teaching',
+    format: 'Competition',
+    source: 'CVSpan',
+    drawing: 'case-study',
     description: 'Organised and led collaborative design sprints, building real teamwork and momentum inside a growing community of designers and developers.',
     iframeUrl: 'https://community.cvspan.com/designjam-2025/',
     keywords: ['community', 'competition', 'design sprint', 'hackathon', 'organising'],

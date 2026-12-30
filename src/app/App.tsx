@@ -5,7 +5,7 @@ import { CASE_STUDIES } from './data/caseStudies';
 import {
   PROJECTS as SITE_PROJECTS,
   HIDDEN_PROJECTS,
-  LEADERSHIP as SITE_LEADERSHIP,
+  LEADERSHIP,
   HERO_TAGLINE,
   HERO_HEADLINE,
   HERO_INTRO,
@@ -45,12 +45,6 @@ import projectImg7 from '../assets/case-studies/project6/bespoka-cover.mp4';
 import projectImg7Webm from '../assets/case-studies/project6/bespoka-cover.webm';
 
 // Leadership images
-import leadershipImg1 from 'figma:asset/c155cac86dd8ff90a2a85cab8016320721e754d1.png';
-import leadershipImg2 from 'figma:asset/6c98f53f14f7bc06842b81eed62509f82d3eb07f.png';
-import leadershipImg3 from 'figma:asset/ee3c15704633974bba90f26e3e6336a63e8d0d1e.png';
-import leadershipImg4 from 'figma:asset/e1e3356660b323b0ab3e389e8d0faa92aa74992b.png';
-import leadershipImg5 from 'figma:asset/30b8b64f96a5c24586ebb4bfd106e35cb3241c25.png';
-import leadershipImg6 from 'figma:asset/b1106f77731fd77fc20c20de852879d67213bf40.png';
 
 // Stickers
 import starSticker from '../assets/stickers/star.png';
@@ -81,16 +75,6 @@ const PROJECT_MEDIA: Record<string, { imageSrc: string; imageWebm?: string }> = 
 const PROJECTS_BASE = SITE_PROJECTS.map((p) => ({ ...p, ...PROJECT_MEDIA[p.id] }));
 // Case studies hidden until they're finished (HIDDEN_PROJECTS in data/site.ts)
 const PROJECTS = PROJECTS_BASE.filter((p) => !HIDDEN_PROJECTS.includes(p.id)).map((p) => ({ ...p, isProtected: !!(CASE_STUDIES as any)[p.id]?.passwordHash }));
-
-const LEADERSHIP_IMAGES: Record<string, string> = {
-  leader1: leadershipImg1,
-  leader2: leadershipImg2,
-  leader3: leadershipImg3,
-  leader4: leadershipImg4,
-  leader5: leadershipImg5,
-  leader6: leadershipImg6,
-};
-const LEADERSHIP = SITE_LEADERSHIP.map((l) => ({ ...l, imageSrc: LEADERSHIP_IMAGES[l.id] }));
 
 // The search card is only downloaded the first time someone opens it.
 const SearchPanel = lazy(() => import('./assistant/SearchPanel'));
@@ -614,13 +598,7 @@ function FigmaCanvas() {
           >
             <div ref={leadershipContentRef} className="w-full p-12">
               <h2 className="text-3xl font-bold text-gray-900 mb-8" style={{ fontFamily: 'Syne, sans-serif' }}>Talks and writing</h2>
-              <LeadershipGrid
-                leaders={LEADERSHIP}
-                onLeadershipClick={(leadershipId) => {
-                  const leader = LEADERSHIP.find(l => l.id === leadershipId);
-                  if (leader) window.open(leader.iframeUrl, '_blank');
-                }}
-              />
+              <LeadershipGrid leaders={LEADERSHIP} />
               <div className="mt-12 pt-12 border-t border-gray-200" data-search-id="leadership/recognition">
                 <h3 className="text-xs font-bold text-gray-600 uppercase tracking-widest mb-4">Recognition</h3>
                 <AchievementBadges />
