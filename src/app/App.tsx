@@ -41,7 +41,8 @@ import projectImg9Webm from '../assets/case-studies/project9/platform-hero.webm'
 import projectImg10 from '../assets/case-studies/project10/strata-hero.png';
 import projectImg8 from '../assets/case-studies/project8/lens-hero.mp4';
 import projectImg8Webm from '../assets/case-studies/project8/lens-hero.webm';
-import projectImg7 from '../assets/case-studies/project6/bespoka-landing.png';
+import projectImg7 from '../assets/case-studies/project6/bespoka-cover.mp4';
+import projectImg7Webm from '../assets/case-studies/project6/bespoka-cover.webm';
 
 // Leadership images
 import leadershipImg1 from 'figma:asset/c155cac86dd8ff90a2a85cab8016320721e754d1.png';
@@ -77,7 +78,7 @@ const PROJECT_MEDIA: Record<string, { imageSrc: string; imageWebm?: string }> = 
   project3: { imageSrc: projectImg3 },
   project4: { imageSrc: projectImg4 },
   project5: { imageSrc: projectImg5 },
-  project7: { imageSrc: projectImg7 },
+  project7: { imageSrc: projectImg7, imageWebm: projectImg7Webm },
   project6: { imageSrc: projectImg6 },
 };
 const PROJECTS_BASE = SITE_PROJECTS.map((p) => ({ ...p, ...PROJECT_MEDIA[p.id] }));

@@ -94,9 +94,9 @@ export const PROJECTS: SiteProject[] = [
     id: 'project7',
     slug: 'Bespoka',
     searchKey: 'bespoka',
-    title: 'Bespoka: Building an Operating System for an Industry Nobody Digitised',
-    description: 'A marketplace and full operating system for bespoke tailors, designed and built solo end to end, from client booking to order tracking to split-deposit invoicing.',
-    tag: 'Marketplace',
+    title: 'Bespoka: Designing Backwards for a Trade That Runs on WhatsApp',
+    description: 'Leading product and design for made-to-order fashion software, and what real tailors and 12,500 people in public body data changed about it.',
+    tag: 'Fashion SaaS',
     iframeUrl: '',
   },
   {

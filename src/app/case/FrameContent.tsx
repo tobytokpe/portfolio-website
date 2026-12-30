@@ -95,6 +95,7 @@ export function Media({ item, name, onShape, onZoom }: { item: CaseItem; name: s
       </div>
     );
   }
+  if (item.type === 'video' && item.controls && item.loop) return <div className="cf-media cf-demo"><AutoplayVideo src={item.src} webm={item.webm} label={item.alt} controls /></div>;
   if (item.type === 'video' && item.controls) return <div className="cf-media cf-film"><video src={item.src} controls playsInline preload="metadata" aria-label={item.alt} /></div>;
   if (item.type === 'video') return <div className={`cf-media ${item.fullWidth ? '' : 'cf-handset'}`}><AutoplayVideo src={item.src} webm={item.webm} label={item.alt} /></div>;
   return <CaseGraphic item={item} />;
@@ -146,14 +147,24 @@ export function FrameContent({ frame, view, onZoom }: { frame: CaseFrame; view: 
             ))}
           </dl>
         </div>
-        <Hero data={data} onZoom={onZoom} />
+        {data.tags ? (
+          <div className="cf-tagged">
+            <Hero data={data} onZoom={onZoom} />
+            <dl>
+              {Object.entries<string[]>(data.tags).map(([label, tags]) => (
+                <div key={label}><dt>{label}</dt>{tags.map((t) => <dd key={t} className="cg-tag">{t}</dd>)}</div>
+              ))}
+            </dl>
+          </div>
+        ) : <Hero data={data} onZoom={onZoom} />}
       </div>
     );
   }
 
   if (frame.kind === 'summary') {
     // The numbers sit in the last section, so repeat them here for people who won't get that far.
-    const stats = view.frames.map((f) => f.media).filter((m) => m?.graphic === 'stats').pop();
+    // Not when they're in the first section, straight after this frame.
+    const stats = view.frames.filter((f) => f.media?.graphic === 'stats' && f.chapter > 2).pop()?.media;
     return (
       <div className="cf-body" data-layout="stack">
         <div className="cf-pair">
@@ -192,12 +203,16 @@ export function FrameContent({ frame, view, onZoom }: { frame: CaseFrame; view: 
     );
   }
 
-  const { title, before, media, after } = frame;
+  const { title, media, after } = frame;
   // Without a section title, the first paragraph's own label becomes the heading.
-  const lead = !title && before[0]?.type === 'paragraph' ? splitLabel(before[0].text ?? '').label : undefined;
+  const lead = !title && frame.before[0]?.type === 'paragraph' ? splitLabel(frame.before[0].text ?? '').label : undefined;
   const heading = title ?? lead;
-  const words = [...before, ...after];
-  const layout = !media ? 'text' : media.type === 'graphic' || (shape === 'wide' && words.length > 0) ? 'stack' : heading || words.length ? 'side' : 'media';
+  const words = [...frame.before, ...after];
+  const layout = !media ? 'text' : media.type === 'graphic' || (media.type === 'video' && media.loop) || (shape === 'wide' && words.length > 0) ? 'stack' : heading || words.length ? 'side' : 'media';
+  // A subheading that introduces the graphic below it sits right above it, not in a column of its own.
+  const last = frame.before[frame.before.length - 1];
+  const intro = layout === 'stack' && last?.type === 'subheading' ? last : undefined;
+  const before = intro ? frame.before.slice(0, -1) : frame.before;
   const text = (items: CaseItem[]) => grouped(items).map((group, i) => {
     const parts = group.map((item, k) => <Text key={k} item={item} bareLabel={!!lead && item === before[0]} />);
     return parts.length > 1 ? <div key={i}>{parts}</div> : <Fragment key={i}>{parts}</Fragment>;
@@ -210,10 +225,11 @@ export function FrameContent({ frame, view, onZoom }: { frame: CaseFrame; view: 
         <div className="cf-text">
           {heading && <h2>{heading}</h2>}
           {before.length > 0 && <div className="cf-copy" data-count={grouped(before).length}>{text(before)}</div>}
+          {intro && <Text item={intro} />}
           {!wide && text(after)}
         </div>
       )}
-      {media?.screens && !onZoom ? <Screens screens={media.screens} /> : media && <Media item={media} name={frame.name} onShape={setShape} onZoom={onZoom} />}
+      {media?.type === 'image' && media.screens && !onZoom ? <Screens screens={media.screens} /> : media && <Media item={media} name={frame.name} onShape={setShape} onZoom={onZoom} />}
       {wide && after.length > 0 && <div className="cf-copy" data-count={grouped(after).length}>{text(after)}</div>}
     </div>
   );

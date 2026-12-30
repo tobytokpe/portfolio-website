@@ -53,6 +53,7 @@
 .cc-slot .cf.search-hit { border-radius: 36px; }
 .cf.search-hit-fade { outline-color: transparent; }
 
+.cf-demo video { border: 1px solid var(--line); border-radius: 16px; }
 /* Infographics */
 .cg { container-type: inline-size; min-width: 0; }
 .cg-grid { display: grid; gap: .8em; }
@@ -84,7 +85,64 @@
 .cg-branch { display: grid; gap: .8em; }
 .cg-branch ul { display: grid; gap: .5em; }
 .cg-question { border: 2px solid var(--ink); }
+.cf-tagged { display: grid; gap: 1.1em; min-width: 0; }
+.cf-tagged dl { display: grid; gap: .6em; }
+.cf-tagged dl > div { display: flex; flex-wrap: wrap; align-items: center; gap: .4em; }
+.cf-tagged dt { width: 7.2em; font-size: .85em; color: var(--body); }
+
+/* Bespoka: what we saw, what it told us, what changed */
+.cg small { font-size: .85em; color: var(--body); }
+.cg .cg-on small { color: var(--ink); }
+.cf .cg-source { margin-bottom: .8em; }
+.cg-evidence ol { display: grid; gap: .8em; }
+.cf .cg-evidence .cg-card p { color: var(--ink); }
+.cf .cg-evidence li:first-child p { font-size: 1.1em; font-weight: 600; line-height: 1.4; }
+.cg-card[data-open] { background: #fff; border: 2px dashed #99a1af; }
+.cg-evidence > img { width: 11em; margin: .8em auto 0; border: 1px solid var(--line); border-radius: 1.3em; }
+.cg-screens { display: flex; gap: 1em; }
+.cg-screens li { flex: 1 1 0; min-width: 0; }
+.cg-screens img { width: 100%; border: 1px solid var(--line); border-radius: 1.2em; margin-bottom: .6em; }
+.cf .cg-screens h3 { font-size: .95em; }
+.cf .cg-screens p { font-size: .85em; line-height: 1.45; }
+.cg-waists { display: grid; gap: 1.5em; align-items: center; }
+.cg-waists svg { width: 100%; max-width: 17em; margin: 0 auto; font-family: Poppins, sans-serif; }
+.cg-waists ul { display: grid; gap: .9em; margin: 1.2em 0 .9em; }
+.cg-waists li { display: grid; grid-template-columns: 1fr auto; gap: .3em 1em; }
+.cg-waists i { grid-column: 1 / -1; position: relative; height: .8em; border-radius: 4px; background: #f3f4f6; }
+.cg-waists i b { display: block; height: 100%; border-radius: 4px; background: #99a1af; }
+.cg-waists [data-strong] i b { background: var(--deep); }
+.cg-waists i::after { content: ""; position: absolute; inset: -.25em auto -.25em 20%; border-left: 2px dashed var(--ink); }
+.cf .cg-bar-key { font-size: .85em; }
+.cg-bar-key::before { content: ""; display: inline-block; height: 1.1em; margin-right: .6em; vertical-align: middle; border-left: 2px dashed var(--ink); }
+.cg-points { display: grid; gap: .5em; padding-left: 1.1em; list-style: disc; font-size: .95em; line-height: 1.5; color: var(--body); }
+.cg-on .cg-points { color: var(--ink); }
+.cg-on .cg-step { background: #fff; }
+
+/* Bespoka's own design system, in its own colours and type */
+.bs { color: #131c44; }
+.bs .cg-card { background: #fff; }
+.bs ul { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: .7em; margin-top: .3em; font-size: .85em; line-height: 1.35; }
+.bs small { font-size: .8em; }
+.bs-swatches small { display: block; font-size: .92em; }
+.bs-swatches i { display: block; height: 2.6em; margin-bottom: .3em; border: 1px solid rgba(0, 0, 0, .06); border-radius: .6em; }
+.bs-heading { font: 700 1.9em/1.2 BespokaSora, sans-serif; letter-spacing: -.02em; }
+.bs-body { margin-top: .5em; font: 400 1.1em/1.4 BespokaFigtree, sans-serif; }
+.bs-row { display: flex; flex-wrap: wrap; gap: .5em; margin-top: .5em; font-family: BespokaFigtree, sans-serif; }
+.bs-status { padding: .15em .8em; border: 1px solid; border-radius: 99px; font-size: .78em; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; }
+.bs-button { padding: .5em 1.1em; border: 1px solid transparent; border-radius: .8em; font-size: .85em; font-weight: 700; text-align: center; }
+.bs-states { font-family: BespokaFigtree, sans-serif; }
+.bs-states li > div { height: 5em; margin-bottom: .3em; padding: .7em; display: flex; flex-direction: column; justify-content: center; gap: .4em; border: 1px solid var(--line); border-radius: .8em; text-align: center; }
+.bs-states i { display: block; height: .45em; border-radius: 9px; }
+.bs-states .bs-button { padding: .4em; }
+.bs-modes img { width: 100%; border: 1px solid var(--line); border-radius: 14px; }
+
 @container (min-width: 700px) {
+  .cg-evidence ol { grid-template-columns: repeat(3, 1fr); }
+  .cg-evidence[data-picture] { display: grid; grid-template-columns: 1fr auto; column-gap: 2em; align-items: center; }
+  .cg-evidence[data-picture] > .cg-source { grid-column: 1; }
+  .cg-evidence[data-picture] ol { grid-template-columns: 1fr; align-self: start; }
+  .cg-evidence[data-picture] > img { grid-area: 1 / 2 / 3 / 3; margin: 0; }
+  .cg-waists { grid-template-columns: 1fr 1.6fr; }
   .cg-grid[data-cols="2"] { grid-template-columns: repeat(2, 1fr); }
   .cg-grid[data-cols="3"] { grid-template-columns: repeat(3, 1fr); }
   .cg-grid[data-cols="4"] { grid-template-columns: repeat(4, 1fr); }
@@ -141,6 +199,11 @@
 .cc-slot [data-layout="media"] .cf-scroll { width: 1000px; margin: 0 auto; }
 .cc-slot .cf-film { height: auto; }
 .cc-slot [data-layout="media"] .cf-film { width: 1100px; margin: 0 auto; }
+.cc-slot .cf-media.cf-demo, .cc-slot [data-layout="stack"] > .cf-demo { height: 540px; }
+.cc-slot .cf-media.cf-demo > video { width: auto; height: 100%; margin: 0 auto; }
+.cc-slot .cf-tagged .cf-media { height: auto; }
+.cc-slot .cf-body:has(> [data-graphic="bespoka-system"]:only-child) { font-size: 21px; }
+.cc-slot .bs .bs-states { grid-template-columns: repeat(5, 1fr); }
 .cc-slot .cf-zoom { cursor: zoom-in; background: none; border: 0; }
 
 .cc-slot [data-layout="end"] { display: grid; grid-template-columns: 1.7fr 1fr; }
@@ -214,6 +277,12 @@
 .cp-card .cg-flow .cg-card { display: grid; grid-template-columns: 2.4em 1fr; column-gap: 12px; }
 .cp-card .cg-flow .cg-step { grid-row: span 2; margin: 0; }
 .cp-card .cg-flow p { grid-column: 2; }
+.cp-card [data-graphic="screens"] { margin-inline: 0; }
+.cp-card .cg-screens { padding: 0 20px 8px; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 20px; overscroll-behavior-x: contain; }
+.cp-card .cg-screens li { flex: 0 0 64%; max-width: 260px; scroll-snap-align: start; }
+.cp-card [data-graphic="screens"] .cg-caption { margin-inline: 20px; }
+.cp-card .cf-tagged dt { width: 100%; }
+.cp-card .bs ul { grid-template-columns: 1fr 1fr; }
 .cp-card .cf-next :is(img, video) { height: 190px; }
 .cp-card .cf-prev { flex-direction: row; align-items: center; }
 .cp-card .cf-prev :is(img, video) { width: 104px; height: 104px; flex: none; }

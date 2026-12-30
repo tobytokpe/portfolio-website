@@ -21,12 +21,21 @@ import img_project8_principles from '../../assets/case-studies/project8/lens-ai-
 import img_project8_overview from '../../assets/case-studies/project8/lens-ai-overview.png';
 import img_project8_search from '../../assets/case-studies/project8/lens-unified-search.png';
 import img_project8_platform from '../../assets/case-studies/project8/lens-platform.png';
-import project6_hero from '../../assets/case-studies/project6/bespoka-landing.png';
-import img_project6_marketplace from '../../assets/case-studies/project6/bespoka-marketplace-home.webp';
-import img_project6_signup from '../../assets/case-studies/project6/bespoka-signup-selection.webp';
-import img_project6_dashboard from '../../assets/case-studies/project6/bespoka-tailor-dashboard.webp';
-import img_project6_features from '../../assets/case-studies/project6/bespoka-features.png';
-import img_project6_pricing from '../../assets/case-studies/project6/bespoka-pricing.png';
+import project6_cover from '../../assets/case-studies/project6/bespoka-cover.mp4';
+import project6_cover_webm from '../../assets/case-studies/project6/bespoka-cover.webm';
+import project6_prototype from '../../assets/case-studies/project6/bespoka-prototype.mp4';
+import project6_prototype_webm from '../../assets/case-studies/project6/bespoka-prototype.webm';
+import img_project6_board from '../../assets/case-studies/project6/bespoka-garment-board.webp';
+import img_project6_add_client from '../../assets/case-studies/project6/bespoka-add-client.webp';
+import img_project6_scan1 from '../../assets/case-studies/project6/bespoka-scan-1-start.webp';
+import img_project6_scan2 from '../../assets/case-studies/project6/bespoka-scan-2-sizes.webp';
+import img_project6_scan3 from '../../assets/case-studies/project6/bespoka-scan-3-front.webp';
+import img_project6_scan4 from '../../assets/case-studies/project6/bespoka-scan-4-side.webp';
+import img_project6_scan5 from '../../assets/case-studies/project6/bespoka-scan-5-measuring.webp';
+import img_project6_scan6 from '../../assets/case-studies/project6/bespoka-scan-6-check.webp';
+import img_project6_order_flow from '../../assets/case-studies/project6/bespoka-order-flow.webp';
+import img_project6_cutting_guide from '../../assets/case-studies/project6/bespoka-cutting-guide.webp';
+import img_project6_assistant from '../../assets/case-studies/project6/bespoka-assistant.webp';
 import project5_hero from '../../assets/case-studies/project5/cewers-hero.png';
 import img_project5_30 from '../../assets/case-studies/project5/cewers-hero.png';
 import img_project5_roles from '../../assets/case-studies/project5/cewers-roles.png';
@@ -1363,47 +1372,43 @@ export const CASE_STUDIES: Record<string, any> = {
   },
   "project7": {
     "id": "project7",
-    "title": "Bespoka: Building an Operating System for an Industry Nobody Digitised",
-    "metadata": {
-      "Client": "Personal / Founder Project",
-      "Role": "Founder, Product Designer & Builder",
-      "Project Type": "Web & Mobile, Full-Stack",
-      "Timeline": "Ongoing"
+    "title": "Bespoka: Designing Backwards for a Trade That Runs on WhatsApp",
+    "tags": {
+      "Industry": [
+        "Fashion",
+        "Made-to-order clothing",
+        "Retail",
+        "Small business"
+      ],
+      "Product type": [
+        "B2B SaaS",
+        "Two-sided marketplace",
+        "Web and mobile app",
+        "AI and computer vision",
+        "Design system"
+      ]
     },
-    "problem": "Bespoke tailors run real, sophisticated businesses, measurements, staged production, deposits, repeat clients, entirely on WhatsApp, memory, and paper. There's no software built around how a tailor actually works, and no way for a buyer to trust a tailor with their money and their measurements up front.",
-    "solution": "I designed and built Bespoka end to end, product, interface, and the underlying backend, a two-sided platform: a public marketplace where buyers discover and book verified tailors, and a full operating system for the tailor's side of the business, from a measurement vault to a 6-stage order tracker to split-deposit invoicing.",
-    "heroImage": project6_hero,
+    "metadata": {
+      "Role": "Founder & Principal Product Designer",
+      "Scope": "Product direction, research, design system, web, mobile and AI features",
+      "Platforms": "Web is live. iPhone and Android apps are built, not yet in the stores",
+      "Timeline": "March 2026 to now, before public launch"
+    },
+    "problem": "People who make clothes to order run complicated businesses from WhatsApp, notebooks, Excel and memory. Most software asks them to work like an office first.",
+    "solution": "One place to take an order from the first measurement to the final payment, plus a marketplace where buyers can find someone to make their clothes. The decisions that mattered most came from watching where real people got stuck, and from testing my own assumptions before a tailor paid for them.",
+    "heroImage": project6_cover,
+    "heroWebm": project6_cover_webm,
+    "heroWide": true,
     "sections": [
       {
-        "id": "bespoka/no-software-category",
-        "short": "The gap",
-        "title": "Designing for a Trade With No Software Category",
+        "id": "bespoka/at-a-glance",
+        "short": "The short version",
+        "title": "The Short Version",
         "type": "section",
         "items": [
           {
             "type": "paragraph",
-            "text": "**The gap**: Every fintech I'd worked on before this had a category to sit inside, banking, wealth management, payments infrastructure. Tailoring didn't. Master tailors run genuinely complex operations, cutting schedules, fitting appointments, fabric costs, staggered deposits, and almost none of it lives anywhere but a notebook or a WhatsApp thread."
-          },
-          {
-            "type": "paragraph",
-            "text": "**Why that's a design problem, not just a market gap**: When there's no existing software category to reference, there's no established interaction pattern to borrow either. I couldn't design \"a CRM for tailors\" by looking at how CRMs work, because a tailor's real unit of work isn't a contact record, it's a garment moving through physical stages that a spreadsheet has no language for."
-          },
-          {
-            "type": "image",
-            "src": img_project6_marketplace,
-            "alt": "Bespoka marketplace home showing recommended tailors, new-to-Bespoka listings, and trending studios"
-          }
-        ]
-      },
-      {
-        "id": "bespoka/two-sided-problem",
-        "short": "Two sides, one product",
-        "title": "The Two-Sided Problem: Trust on One Side, Depth on the Other",
-        "type": "section",
-        "items": [
-          {
-            "type": "paragraph",
-            "text": "**Two very different jobs under one roof**: A buyer needs to trust a stranger with their body measurements and a deposit before they've seen a single stitch. A tailor needs a tool sophisticated enough to actually replace the notebook, not a simplified toy version of their real workflow. Building both into one coherent product meant neither side could compromise the other."
+            "text": "I set the direction, led the research, designed the product and built a lot of it, with my friend Charles Eshimokhai on the engineering foundations. These are the four calls I'd want to be judged on."
           },
           {
             "type": "graphic",
@@ -1411,107 +1416,554 @@ export const CASE_STUDIES: Record<string, any> = {
             "columns": 2,
             "items": [
               {
-                "title": "Buyer: needs trust",
-                "text": "Hand a stranger your measurements and a deposit before seeing a stitch.",
-                "tag": "Side 1",
+                "title": "The garment moves, not the order",
+                "text": "One order can hold a gown at fitting and two dresses still being cut.",
+                "tag": "Model",
+                "tone": "new"
+              },
+              {
+                "title": "Phone first, email optional",
+                "text": "A tailor couldn’t add a single client. The fix was in the code the same day.",
+                "tag": "Research",
+                "tone": "accent"
+              },
+              {
+                "title": "Test the scan before trusting it",
+                "text": "Public body data showed the waist was a definition problem, not a model problem.",
+                "tag": "Evidence",
+                "tone": "decide"
+              },
+              {
+                "title": "Remove the cleverest feature",
+                "text": "A wrong sewing pattern ruins expensive fabric. I replaced it with something humbler.",
+                "tag": "Judgement",
+                "tone": "adapt"
+              }
+            ]
+          },
+          {
+            "type": "graphic",
+            "graphic": "stats",
+            "items": [
+              {
+                "value": "7,600+",
+                "label": "client records brought in from one fashion house’s spreadsheet"
+              },
+              {
+                "value": "12,500+",
+                "label": "people in the public body data I tested against"
+              },
+              {
+                "value": "3,093 → 0",
+                "label": "hardcoded colours outside the design folder"
+              },
+              {
+                "value": "25",
+                "label": "cutting guides, 10 of them drawn from scratch"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bespoka/my-own-orders",
+        "short": "How it started",
+        "title": "It Started With My Own Orders",
+        "type": "section",
+        "items": [
+          {
+            "type": "paragraph",
+            "text": "I used to run a side fashion business in Nigeria while working a day job. My designs went to tailors over WhatsApp. Orders, measurements and payments lived in chats, notebooks and my head."
+          },
+          {
+            "type": "paragraph",
+            "text": "The part that hurt most was money. Fabric, transport and tailor costs weren't written down, so I never knew my profit. I couldn't tell you what a single order had actually earned."
+          },
+          {
+            "type": "paragraph",
+            "text": "So when Charles and I decided to learn to build with AI properly, that was the problem we picked. But my own frustration is one person's evidence. Before we built anything, a business analyst took the idea to real customers, and it confirmed the problem."
+          }
+        ]
+      },
+      {
+        "id": "bespoka/order-pipeline",
+        "short": "What tailors manage",
+        "title": "Working Out What a Tailor Is Really Managing",
+        "type": "section",
+        "items": [
+          {
+            "type": "paragraph",
+            "text": "It would have been easy to build a CRM for tailors. Clients, notes, invoices. The catch? A tailor's day isn't organised around contacts. It's organised around garments, and each one is at a different point between sketch and delivery."
+          },
+          {
+            "type": "graphic",
+            "graphic": "cards",
+            "columns": 2,
+            "items": [
+              {
+                "title": "What's due, who's working on it, and who still owes money?",
+                "tag": "The tailor asks",
                 "tone": "neutral"
               },
               {
-                "title": "Tailor: needs depth",
-                "text": "A tool real enough to replace the notebook, not a toy version.",
-                "tag": "Side 2",
+                "title": "I've paid a deposit. What's happening, without me having to ask?",
+                "tag": "The buyer asks",
                 "tone": "neutral"
               }
             ]
           },
           {
             "type": "paragraph",
-            "text": "**One design system, two audiences**: I built a single navy-and-white, border-led design system, shared design tokens synced by hand between the web and mobile codebases, so the marketplace felt calm and trustworthy for a first-time buyer while the same visual language held up under the density of a real business dashboard: revenue, active orders, staff permissions, invoices."
+            "text": "That gave me three rules to hold every feature against:"
+          },
+          {
+            "type": "graphic",
+            "graphic": "cards",
+            "columns": 3,
+            "items": [
+              {
+                "title": "Keep the work together",
+                "text": "Client, measurements, garment, stage and payment all belong to the same order.",
+                "tone": "neutral"
+              },
+              {
+                "title": "Answer before it's asked",
+                "text": "When a stage changes, the client can see it on a private tracking link.",
+                "tone": "neutral"
+              },
+              {
+                "title": "Fit around WhatsApp",
+                "text": "The clients are already there, and one app wasn’t going to move them.",
+                "tone": "neutral"
+              }
+            ]
           },
           {
             "type": "image",
-            "src": img_project6_signup,
-            "alt": "Bespoka account creation screen letting a new user choose between signing up as a buyer or as a business"
+            "src": img_project6_order_flow,
+            "alt": "Six Bespoka phone screens following one example order: send the price, get the deposit, get their measurements, make it, keep them updated, collect the balance"
           }
         ]
       },
       {
-        "id": "bespoka/order-pipeline",
-        "short": "The order tracker",
-        "title": "The Order Pipeline as the Spine of the Product",
+        "id": "bespoka/designing-backwards",
+        "short": "Designing backwards",
+        "title": "Designing Backwards",
         "type": "section",
         "items": [
           {
             "type": "paragraph",
-            "text": "**Turning \"trust me\" into \"watch it happen\"**: The single feature I'd point to as the core of the product is the 6-stage order tracker, cutting, first fitting, sewing, quality check, and delivery. Every garment moves through it, and every stage change fires an automatic update to the client by SMS or email."
+            "text": "Normally I'd draw the product, test the drawing, then hand it to engineers. This time the order flipped. The first version came out of Lovable in March 2026, and Charles put a real backend under it eight days later. From there, the working product was the prototype. I never opened Figma."
           },
           {
             "type": "graphic",
             "graphic": "flow",
             "steps": [
               {
-                "title": "Cutting"
+                "title": "Note",
+                "text": "The problem, in plain words.",
+                "tone": "neutral"
               },
               {
-                "title": "First fitting"
+                "title": "Spec",
+                "text": "What should happen, and what we won’t build.",
+                "tone": "neutral"
               },
               {
-                "title": "Sewing"
+                "title": "Plan",
+                "text": "The change across web, mobile and backend.",
+                "tone": "neutral"
               },
               {
-                "title": "Quality check"
+                "title": "Build",
+                "text": "With an AI agent.",
+                "tone": "neutral"
               },
               {
-                "title": "Delivery"
+                "title": "Use",
+                "text": "On a real screen. Fix what the tests couldn’t see.",
+                "tone": "neutral"
               }
-            ],
-            "caption": "Every stage change sends the client an automatic SMS or email update."
+            ]
           },
           {
             "type": "paragraph",
-            "text": "**Why a tracker, not a status field**: A dropdown that says \"in progress\" tells a client nothing. A tracker that says \"fabric cut, fitting scheduled for Thursday\" replaces the anxious WhatsApp check-in that every tailor I spoke to described as their biggest daily interruption. It's the same instinct behind CEWERS's field alerts or Hydra's billing view: don't make someone ask a question the system already knows the answer to."
-          },
-          {
-            "type": "paragraph",
-            "text": "**Money follows the same logic**: Invoicing supports split deposits (a percentage upfront, the balance on completion) with itemised fabric, labour, and service charges, and payment links sent straight to WhatsApp, SMS, or email, because that's where tailors' clients already are, not where I'd prefer them to be."
-          },
-          {
-            "type": "image",
-            "src": img_project6_features,
-            "alt": "Bespoka feature set covering saved client measurements, the 6-stage order tracker, invoicing, staff roles, and revenue tracking"
+            "text": "I treated the agents like very fast junior teammates. They could build a screen in the time it took me to describe it properly. They could also leave you with two navies one digit apart, and not mention it. So my job moved: less drawing, more deciding what was worth building and what counted as good."
           }
         ]
       },
       {
-        "id": "bespoka/building-solo",
-        "short": "Building it solo",
-        "title": "Building It Solo, End to End",
+        "id": "bespoka/design-system",
+        "short": "The design system",
+        "title": "The Design System Came Last",
         "type": "section",
         "items": [
           {
             "type": "paragraph",
-            "text": "**The actual craft story here**: Bespoka is the first project where I've owned the whole stack myself, product decisions, interface design, and the Node/Express/Prisma backend underneath it. That's a different discipline from designing screens for someone else's engineering team to build. Every trade-off I'd normally negotiate with an engineer, I had to make and live with directly."
+            "text": "By September the interface had **3,093 hardcoded colour values across 110 files**. There was even a second set of guidelines in the project, written for a different product."
           },
           {
             "type": "paragraph",
-            "text": "**Where that discipline shows up**: subscription tiers (Free, Growth, Fashion House) are enforced server-side, not just hidden in the UI, and every tier-gated feature has to agree on both layers before I consider it done. A five-state rule runs across the whole interface, populated, empty, loading, error, and disabled, so nothing ships half-finished just because the happy path looks good in a demo."
+            "text": "So I did it backwards again. I measured what the product was actually using, kept what worked, and wrote it down as rules the agents couldn't ignore. A colour outside the token file gets rejected. If web, mobile and email drift apart, a test fails."
           },
           {
             "type": "graphic",
-            "graphic": "chips",
-            "title": "Five states on every screen",
-            "chips": [
-              "Populated",
-              "Empty",
-              "Loading",
-              "Error",
-              "Disabled"
-            ]
+            "graphic": "bespoka-system",
+            "part": "rules",
+            "ownFrame": true
+          },
+          {
+            "type": "graphic",
+            "graphic": "bespoka-system",
+            "part": "modes"
+          },
+          {
+            "type": "paragraph",
+            "text": "The 3,093 went to zero outside the design folder. It's like labelling the kitchen after you've cooked in it for six months: you finally know which drawers you use."
+          }
+        ]
+      },
+      {
+        "id": "bespoka/garment-moves",
+        "short": "The garment moves",
+        "title": "Decision 1: The Garment Moves, Not the Order",
+        "type": "section",
+        "items": [
+          {
+            "type": "paragraph",
+            "text": "We started with one order, one stage, and a board you could drag cards across. It looked right, and it was wrong twice."
+          },
+          {
+            "type": "graphic",
+            "graphic": "evidence",
+            "source": "Reviewing our own board",
+            "context": "How real orders are made up",
+            "saw": "A bride’s gown can be at fitting while the bridesmaids’ dresses are still being cut",
+            "told": "“Stage” belongs to the garment. The order is only the deal with the client",
+            "changed": "Each garment has its own stage, measurements, due date and person responsible"
+          },
+          {
+            "type": "graphic",
+            "graphic": "evidence",
+            "source": "Reviewing our own board",
+            "context": "What the drag was hiding",
+            "saw": "Dragging a card changed the stage without taking fabric out of stock",
+            "told": "A smooth interaction was quietly making the records wrong",
+            "changed": "I removed the board. It came back almost three weeks later, built on garments"
           },
           {
             "type": "image",
-            "src": img_project6_dashboard,
-            "alt": "Bespoka tailor dashboard showing active workroom orders, revenue, upcoming timeline, and weekly capacity"
+            "src": img_project6_board,
+            "alt": "Bespoka orders board with sample data. One order’s gown and two bridesmaid dresses appear as separate garment cards, each with its own stage and due date"
+          },
+          {
+            "type": "paragraph",
+            "text": "The client still sees one order. Its stage follows the garment that's furthest behind, so nobody is told an order is nearly ready when one dress hasn't been cut."
+          }
+        ]
+      },
+      {
+        "id": "bespoka/phone-first",
+        "short": "Phone first",
+        "title": "Decision 2: Phone First, Email Optional",
+        "type": "section",
+        "items": [
+          {
+            "type": "paragraph",
+            "text": "In November we sat with a solo tailor and asked her to do real tasks. Most of her customers are friends and family in Nigeria, and she runs everything on WhatsApp. **She couldn't add a single client.**"
+          },
+          {
+            "type": "graphic",
+            "graphic": "evidence",
+            "source": "Solo tailor",
+            "context": "Live session, 14 November 2026",
+            "saw": "She couldn’t save a client without an email address",
+            "told": "She never asks for one. The form worked exactly as we’d built it, and still failed her",
+            "changed": "Phone comes first and email is optional, on web, mobile and import. Built the same day",
+            "image": img_project6_add_client,
+            "alt": "Bespoka’s Add New Client form on a phone. Name and phone are required, and email is marked optional"
+          },
+          {
+            "type": "paragraph",
+            "text": "Four days later a fashion house proved it at a different scale."
+          },
+          {
+            "type": "graphic",
+            "graphic": "evidence",
+            "source": "Fashion house",
+            "context": "Client import, 18 November 2026",
+            "saw": "7,600+ client records in a spreadsheet. No emails at all, and a phone number on only about four in ten",
+            "told": "Missing details are normal here. Our import had been filling the gaps with placeholders",
+            "changed": "If it’s missing, it stays blank. Never invent a contact"
+          },
+          {
+            "type": "graphic",
+            "graphic": "evidence",
+            "source": "Fashion house",
+            "context": "The same import, the same evening",
+            "saw": "The Clients page stalled once their records were in",
+            "told": "A page that works for a small studio falls over at this size",
+            "changed": "The list loads as you scroll, and picking a client in an order is now a search"
+          },
+          {
+            "type": "paragraph",
+            "text": "Her session changed more than one form:"
+          },
+          {
+            "type": "graphic",
+            "graphic": "compare",
+            "left": "What got in her way",
+            "right": "What we changed",
+            "rows": [
+              [
+                "Didn't understand the pricing section",
+                "Plain choices, including “from” and “from X to Y”"
+              ],
+              [
+                "Couldn't find “shoulder to chest line”",
+                "Search by the words tailors use, or add your own"
+              ],
+              [
+                "Chasing friends and family for money was her biggest pain",
+                "A “Money owed” view, WhatsApp reminders and an automatic schedule"
+              ]
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "The words mattered more than I expected. Our form said Thigh, Outseam and Upper arm, while many tailors say Lap, Trouser length and Round sleeve. Their words were in the system, but only as hidden search terms. Now both names show."
+          }
+        ]
+      },
+      {
+        "id": "bespoka/scan",
+        "short": "The body scan",
+        "title": "Decision 3: A Scan You’re Allowed to Doubt",
+        "type": "section",
+        "items": [
+          {
+            "type": "paragraph",
+            "text": "I wanted to know if phone photos and a person's height could replace a tape measure. The tailor we watched use it asked us to stop."
+          },
+          {
+            "type": "graphic",
+            "graphic": "evidence",
+            "source": "Solo tailor",
+            "context": "Live session, 14 November 2026",
+            "saw": "She asked to end the task. The scan was too slow, and gave her no way out",
+            "told": "A clever feature had put itself between her and the job",
+            "changed": "Measuring by hand is the main button, and it’s on every setup step. The scanner now warms up before she needs it"
+          },
+          {
+            "type": "paragraph",
+            "text": "This is the flow today. It says what's wrong with a photo while you can still fix it, and it says when it isn't sure."
+          },
+          {
+            "type": "graphic",
+            "graphic": "screens",
+            "label": "Six screens of the Bespoka body scan",
+            "screens": [
+              {
+                "src": img_project6_scan1,
+                "alt": "Scan start screen: Measure in a minute, with Measure by hand beside Start",
+                "title": "A way out from the start",
+                "text": "“Measure by hand” sits next to Start."
+              },
+              {
+                "src": img_project6_scan2,
+                "alt": "Height and usual UK sizes",
+                "title": "Only what the scan needs",
+                "text": "Height sets the scale. Usual UK sizes keep the photos honest."
+              },
+              {
+                "src": img_project6_scan3,
+                "alt": "Front photo with a green pose guide and the message Good, hold still",
+                "title": "It says when you’re ready",
+                "text": "The guide turns green when the pose is right."
+              },
+              {
+                "src": img_project6_scan4,
+                "alt": "Side photo with the message Turn to stand side-on to the camera",
+                "title": "It says what to fix",
+                "text": "One instruction at a time, before the photo is taken."
+              },
+              {
+                "src": img_project6_scan5,
+                "alt": "Progress screen: Measuring, with a body outline",
+                "title": "It shows it’s working",
+                "text": "Progress, where there used to be a spinner."
+              },
+              {
+                "src": img_project6_scan6,
+                "alt": "Results: seven measurements, with the waist marked less certain",
+                "title": "It admits doubt",
+                "text": "“Less certain” sits on the number to check, and nothing saves until a person agrees."
+              }
+            ],
+            "caption": "Shown with a mannequin and example results. Photos are deleted as soon as they’ve been measured."
+          }
+        ]
+      },
+      {
+        "id": "bespoka/three-waists",
+        "short": "Testing the scan",
+        "title": "Testing the Scan Before Trusting It",
+        "type": "section",
+        "items": [
+          {
+            "type": "paragraph",
+            "text": "Before we built it, I set the bar: a typical miss under one inch, and nine in ten within two inches. Then the first live scans came in. In three scans, a tape corrected two of the waists, by **3.6 and 3.9 inches**. One was too small and the other too big."
+          },
+          {
+            "type": "paragraph",
+            "text": "I assumed the model was wrong. Then I read my own product. Three waists, all written by me:"
+          },
+          {
+            "type": "graphic",
+            "graphic": "cards",
+            "columns": 3,
+            "items": [
+              {
+                "title": "The crease when you bend, then elastic wherever it’s comfortable",
+                "tag": "The app said",
+                "tone": "neutral"
+              },
+              {
+                "title": "The narrowest point inside a fixed band of height",
+                "tag": "The scan looked for",
+                "tone": "neutral"
+              },
+              {
+                "title": "The narrowest part of the torso",
+                "tag": "My test notes said",
+                "tone": "neutral"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "Three live scans can't tell you which problem you have. I needed thousands of bodies, and I didn't have thousands of customers. So I went looking for body measurements already published online, and gave each set one question to answer."
+          },
+          {
+            "type": "graphic",
+            "graphic": "body-test",
+            "part": "datasets"
+          },
+          {
+            "type": "graphic",
+            "graphic": "body-test",
+            "part": "waists"
+          },
+          {
+            "type": "graphic",
+            "graphic": "body-test",
+            "part": "verdict"
+          },
+          {
+            "type": "paragraph",
+            "text": "The tempting move was to shift our waist down to match the dataset. The numbers would have looked much better overnight. I didn't, because it would have matched a dataset and not a tailor."
+          },
+          {
+            "type": "subheading",
+            "text": "What happened next, with real people"
+          },
+          {
+            "type": "graphic",
+            "graphic": "flow",
+            "steps": [
+              {
+                "title": "First 3 scans",
+                "text": "Two waists wrong by 3.6 and 3.9 inches.",
+                "tone": "neutral"
+              },
+              {
+                "title": "One waist agreed",
+                "text": "The next three waists were out by 1.6, 1.9 and 8.3 inches. Better, and still not good enough.",
+                "tone": "neutral"
+              },
+              {
+                "title": "Usual sizes added",
+                "text": "The latest two scans needed no correction from the tape.",
+                "tone": "neutral"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "That's encouraging, but two people isn't proof. So a person confirms every measurement, results are rounded so they don't look more exact than they are, and the tape still has the last word."
+          }
+        ]
+      },
+      {
+        "id": "bespoka/cutting-guide",
+        "short": "The cutting guide",
+        "title": "Decision 4: I Removed the Cleverest Feature",
+        "type": "section",
+        "items": [
+          {
+            "type": "paragraph",
+            "text": "Bespoka used to calculate a sewing pattern for each client. On paper it was the smartest thing in the product. Then I checked it properly: jackets had no collar, tops had no bust shaping, and seams didn't line up."
+          },
+          {
+            "type": "paragraph",
+            "text": "A wrong pattern isn't a visual bug. Somebody cuts expensive fabric with it."
+          },
+          {
+            "type": "paragraph",
+            "text": "I replaced it with something humbler: a one-page **cutting guide**, with a standard drawing of each piece and the client's numbers beside the lines they belong to. It says “Guide only, not to scale” because it's for people who already know how to cut."
+          },
+          {
+            "type": "image",
+            "src": img_project6_cutting_guide,
+            "alt": "Bespoka cutting guide for a fitted gown, with the bodice, sleeve and skirt pieces labelled with an example client's measurements"
+          },
+          {
+            "type": "paragraph",
+            "text": "There are 25 guides. Fifteen use shapes from an open pattern library. The other ten, including agbada, senator and iro, we drew ourselves, because I couldn't find a published draft for them. Those carry the line “Not yet checked by a tailor” until one has."
+          }
+        ]
+      },
+      {
+        "id": "bespoka/making-it-honest",
+        "short": "Making it honest",
+        "title": "Making It Honest",
+        "type": "section",
+        "items": [
+          {
+            "type": "paragraph",
+            "text": "By December the public site had picked up claims we couldn't prove: verified badges, guarantees, made-up reviews and numbers. Placeholder content has a way of becoming the truth if nobody goes back for it."
+          },
+          {
+            "type": "paragraph",
+            "text": "I took them out. No reviews until there are real ones, and no badge without a check behind it. The AI assistant follows the same thinking. Charles built its engine so that it can prepare a change, but a person has to approve it before anything is saved."
+          },
+          {
+            "type": "image",
+            "src": img_project6_assistant,
+            "alt": "Bespoka's AI assistant preparing an invoice and a deposit from one message, with the line: Nothing is saved until you approve it"
+          }
+        ]
+      },
+      {
+        "id": "bespoka/real-businesses",
+        "short": "Working offline",
+        "title": "The Question I Can’t Answer Yet",
+        "type": "section",
+        "items": [
+          {
+            "type": "graphic",
+            "graphic": "evidence",
+            "source": "Tailor at a large fashion brand",
+            "context": "Product walkthrough",
+            "saw": "He looked at every feature and asked one thing: can it work offline?",
+            "told": "His rival to us is Excel, and Excel doesn’t need a signal when a customer is standing in front of him",
+            "changed": "Nothing yet. I’d rather leave this open than pretend a feature list answers it",
+            "open": true,
+            "changedLabel": "What changed"
+          },
+          {
+            "type": "paragraph",
+            "text": "Moving records in is the easy half. The harder half is being quicker than Excel on the day a customer walks in."
           }
         ]
       },
@@ -1523,45 +1975,56 @@ export const CASE_STUDIES: Record<string, any> = {
         "items": [
           {
             "type": "paragraph",
-            "text": "**Honest about the stage**: Bespoka is pre-launch. There's no traction number to put here yet, and I'd rather say that plainly than dress up a seeded demo as proof. What exists instead is a complete, working product: marketplace, booking, measurements, order pipeline, invoicing, staff management, and a super-admin layer behind it, built by one person."
+            "text": "Here's one order, on both screens. The tuxedo is blocked because it needs measurements. The phone takes them, the web picks them up, and the client sees the garment move to sewing."
+          },
+          {
+            "type": "video",
+            "src": project6_prototype,
+            "webm": project6_prototype_webm,
+            "fullWidth": true,
+            "controls": true,
+            "loop": true,
+            "alt": "Bespoka on web and phone, following one sample order from missing measurements, through a body scan and a cutting guide, to the client’s tracking page"
           },
           {
             "type": "paragraph",
-            "text": "**Pricing built for how the industry actually grows**: Free for a solo tailor with up to 5 clients, ₦5,000/month once a workshop needs unlimited clients and a small team, ₦15,000/month for a multi-tailor fashion house with staff permissions and marketing tools. The tiers map to how a workshop actually scales, not to arbitrary feature buckets."
-          },
-          {
-            "type": "graphic",
-            "graphic": "cards",
-            "columns": 3,
-            "items": [
-              {
-                "title": "Free",
-                "text": "Solo tailor, up to 5 clients.",
-                "tag": "Free",
-                "tone": "neutral"
-              },
-              {
-                "title": "Growth",
-                "text": "Unlimited clients and a small team.",
-                "tag": "₦5,000/mo",
-                "tone": "accent"
-              },
-              {
-                "title": "Fashion House",
-                "text": "Multi-tailor house with staff permissions and marketing tools.",
-                "tag": "₦15,000/mo",
-                "tone": "new"
-              }
-            ]
-          },
-          {
-            "type": "image",
-            "src": img_project6_pricing,
-            "alt": "Bespoka pricing page comparing Free, Growth, and Fashion House plans against a full feature matrix"
+            "text": "Bespoka is live on the web with a small group of early users. The phone apps are built but not in the stores, and we haven't launched publicly."
           },
           {
             "type": "paragraph",
-            "text": "**What's next**: getting it in front of real tailors and buyers, and finding out which of these decisions survive contact with people who aren't me."
+            "text": "What it doesn't have yet is proof: tailors running their everyday orders and payments through it. I wrote a launch plan in December and it talked me out of launching. A big launch spends your one moment on a product that hasn't proved itself yet."
+          },
+          {
+            "type": "paragraph",
+            "text": "So the next target is small: **five London tailors running real orders, and three recording payments, by 31 March 2027.** We'll set them up in person, and new features wait unless one of those tailors is blocked."
+          }
+        ]
+      },
+      {
+        "id": "bespoka/do-differently",
+        "short": "What I'd do differently",
+        "title": "What I'd Do Differently",
+        "type": "section",
+        "items": [
+          {
+            "type": "paragraph",
+            "text": "**Watch one real tailor in week two, not month eight.** One session found a blocker that months of building hadn't."
+          },
+          {
+            "type": "paragraph",
+            "text": "**Start with one job.** Marketplace, body scan, campaigns, inventory. Each made sense alone. Together they delayed the only question that matters: will a tailor run tomorrow's order in it?"
+          },
+          {
+            "type": "paragraph",
+            "text": "**Write the rules before the hundredth screen.** Finding the system in the code worked, but 3,093 colours is an expensive way to learn it."
+          },
+          {
+            "type": "paragraph",
+            "text": "**Keep the designer in the loop where it counts.** AI made building faster. It didn't notice that a jacket had no collar, or that a tailor doesn't ask for emails. Somebody still has to look."
+          },
+          {
+            "type": "paragraph",
+            "text": "My competition was never another app. It's a notebook, a spreadsheet and a WhatsApp thread, and they work without a signal. Beating them isn't about having more features; it's about being easier on a busy day."
           }
         ]
       }

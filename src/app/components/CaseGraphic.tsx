@@ -1,3 +1,5 @@
+import { BespokaSystemGraphic, BodyTestGraphic, EvidenceGraphic, ScreensGraphic } from './BespokaGraphics';
+
 // Infographics for case studies, so key ideas scan without reading paragraphs. Sizes are in em, so they follow the
 // frame they sit in (case.css): larger on the canvas, smaller on phones.
 
@@ -106,6 +108,18 @@ function Body({ item }: { item: any }) {
         </div>
       );
 
+    case 'evidence':
+      return <EvidenceGraphic item={item} />;
+
+    case 'screens':
+      return <ScreensGraphic item={item} />;
+
+    case 'body-test':
+      return <BodyTestGraphic part={item.part} />;
+
+    case 'bespoka-system':
+      return <BespokaSystemGraphic part={item.part} />;
+
     default:
       return null;
   }
@@ -113,7 +127,7 @@ function Body({ item }: { item: any }) {
 
 export function CaseGraphic({ item }: { item: any }) {
   return (
-    <div className="cg">
+    <div className="cg" data-graphic={item.graphic}>
       <Body item={item} />
       {item.caption && <p className="cg-caption">{item.caption}</p>}
     </div>

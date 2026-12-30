@@ -87,8 +87,9 @@ export function packItems(items: CaseItem[]): Chunk[] {
       continue;
     }
     // The text closest to the picture goes beside it; anything that doesn't fit gets its own frame first.
+    // `ownFrame` is for graphics that fill a frame by themselves.
     let from = run.length;
-    while (from > 0 && total(run.slice(from - 1)) <= WITH_MEDIA) from--;
+    while (!item.ownFrame && from > 0 && total(run.slice(from - 1)) <= WITH_MEDIA) from--;
     chunks.push(...packText(run.slice(0, from)), { before: run.slice(from), media: item, after: [] });
     run = [];
   }
@@ -96,7 +97,7 @@ export function packItems(items: CaseItem[]): Chunk[] {
 
   return chunks.reduce<Chunk[]>((out, chunk) => {
     const prev = out[out.length - 1];
-    const fits = prev && !chunk.media && total(chunk.before) < SPARSE && total([...prev.before, ...prev.after, ...chunk.before]) <= WITH_MEDIA;
+    const fits = prev && !prev.media?.ownFrame && !chunk.media && total(chunk.before) < SPARSE && total([...prev.before, ...prev.after, ...chunk.before]) <= WITH_MEDIA;
     if (fits) prev.after.push(...chunk.before);
     else out.push(chunk);
     return out;

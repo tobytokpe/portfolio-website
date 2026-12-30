@@ -6,11 +6,13 @@ interface AutoplayVideoProps {
   webm?: string;
   className?: string;
   label?: string;
+  /** Always show play controls. */
+  controls?: boolean;
 }
 
 // Muted looping video that plays only while it's on screen. Sets `muted` on the element itself (React only sets the
 // property, which Safari's autoplay check can miss). People who prefer less motion get controls instead.
-export function AutoplayVideo({ src, webm, className, label }: AutoplayVideoProps) {
+export function AutoplayVideo({ src, webm, className, label, controls }: AutoplayVideoProps) {
   const ref = useRef<HTMLVideoElement>(null);
   const still = prefersReducedMotion();
 
@@ -38,7 +40,7 @@ export function AutoplayVideo({ src, webm, className, label }: AutoplayVideoProp
   }, [src, webm, still]);
 
   return (
-    <video ref={ref} loop muted playsInline controls={still} preload="metadata" aria-label={label} className={className}>
+    <video ref={ref} loop muted playsInline controls={still || controls} preload="metadata" aria-label={label} className={className}>
       {webm && <source src={webm} type="video/webm" />}
       <source src={src} type="video/mp4" />
     </video>
