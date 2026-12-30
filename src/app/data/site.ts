@@ -178,7 +178,6 @@ export const HERO_TAGLINE = 'Tobi Olowu · Product Design Lead, London';
 export const HERO_HEADLINE = 'I make complicated things usable.';
 export const HERO_INTRO =
   'Core banking for 500+ microfinance banks, onboarding that people actually finish, and now AI and analytics tools at Wood Mackenzie.';
-export const HERO_FOCUS = 'Fintech, AI, energy and finance';
 
 export const ABOUT_BIO =
   "A decade into product design, the thread running through my work isn't one industry or one kind of interface. It's a habit of taking something genuinely complicated and making it usable without flattening the complexity that actually matters.";

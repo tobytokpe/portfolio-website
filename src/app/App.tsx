@@ -9,7 +9,6 @@ import {
   HERO_TAGLINE,
   HERO_HEADLINE,
   HERO_INTRO,
-  HERO_FOCUS,
   CONTACT,
   CONTACT_INTRO,
 } from './data/site';
@@ -100,9 +99,9 @@ const SearchPanel = lazy(() => import('./assistant/SearchPanel'));
 
 const FRAMES: Record<FrameId, { x: number; y: number; width: number; height: number }> = {
   hero: { x: 50, y: 200, width: 800, height: 420 },
-  leadership: { x: 950, y: 200, width: 800, height: 1600 }, // shown as "Talks and writing"; the id stays so old links work
+  about: { x: 950, y: 200, width: 800, height: 900 },
   work: { x: 1850, y: 200, width: 800, height: 1600 },
-  about: { x: 2750, y: 200, width: 800, height: 900 },
+  leadership: { x: 2750, y: 200, width: 800, height: 1600 }, // shown as "Talks and writing"; the id stays so old links work
   contact: { x: 3650, y: 200, width: 800, height: 560 },
 };
 const FRAME_IDS = Object.keys(FRAMES) as FrameId[];
@@ -415,9 +414,9 @@ function FigmaCanvas() {
 
   const sections = [
     { id: 'hero', name: 'Hero' },
-    { id: 'leadership', name: 'Talks and writing' },
-    { id: 'work', name: 'Work' },
     { id: 'about', name: 'About' },
+    { id: 'work', name: 'Work' },
+    { id: 'leadership', name: 'Talks and writing' },
     { id: 'contact', name: 'Contact' },
   ];
 
@@ -451,15 +450,17 @@ function FigmaCanvas() {
         ref={canvasRef}
         className="fixed inset-0 overflow-hidden bg-transparent"
         onMouseDown={handleMouseDown}
+        // A changed #address makes the browser scroll this box on top of our own pan, landing a section too far.
+        onScroll={(e) => { if (e.target === e.currentTarget) e.currentTarget.scrollTo(0, 0); }}
         style={{ cursor: isDragging ? 'grabbing' : 'grab' }}
       >
         <InteractiveGridBackground
           transform={transform}
           cards={[
             { x: 50, y: 200, width: 800, height: 420 },
-            { x: 950, y: 200, width: 800, height: 1600 },
+            { x: 950, y: 200, width: 800, height: 900 },
             { x: 1850, y: 200, width: 800, height: 1600 },
-            { x: 2750, y: 200, width: 800, height: 900 },
+            { x: 2750, y: 200, width: 800, height: 1600 },
             { x: 3650, y: 200, width: 800, height: 560 },
           ]}
         />
@@ -507,18 +508,11 @@ function FigmaCanvas() {
                 >{HERO_HEADLINE}</motion.h1>
 
                 <motion.p
-                  className="text-lg text-gray-600 max-w-md leading-relaxed"
+                  className="text-gray-600 max-w-md leading-relaxed"
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.5 }}
                 >{HERO_INTRO}</motion.p>
-
-                <motion.p
-                  className="text-base font-medium text-gray-900 mt-3"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.55 }}
-                >{HERO_FOCUS}</motion.p>
 
                 <motion.div
                   className="flex items-center gap-3 mt-5"
@@ -573,28 +567,18 @@ function FigmaCanvas() {
             </div>
           </Frame>
 
-          {/* Talks and writing Frame */}
+          {/* About Frame */}
           <Frame
-            id="leadership"
-            title="Talks and writing"
+            id="about"
+            title="About"
             x={950}
             y={200}
             width={800}
-            height={leadershipFrameHeight}
+            height={aboutFrameHeight}
           >
-            <div ref={leadershipContentRef} className="w-full p-12">
-              <h2 className="text-3xl font-bold text-gray-900 mb-8" style={{ fontFamily: 'Syne, sans-serif' }}>Talks and writing</h2>
-              <LeadershipGrid
-                leaders={LEADERSHIP}
-                onLeadershipClick={(leadershipId) => {
-                  const leader = LEADERSHIP.find(l => l.id === leadershipId);
-                  if (leader) window.open(leader.iframeUrl, '_blank');
-                }}
-              />
-              <div className="mt-12 pt-12 border-t border-gray-200" data-search-id="leadership/recognition">
-                <h3 className="text-xs font-bold text-gray-600 uppercase tracking-widest mb-4">Recognition</h3>
-                <AchievementBadges />
-              </div>
+            <div ref={aboutContentRef} className="w-full p-12">
+              <h2 className="text-3xl font-bold text-gray-900 mb-6" style={{ fontFamily: 'Syne, sans-serif' }}>About Me</h2>
+              <AboutContent />
             </div>
           </Frame>
 
@@ -625,18 +609,28 @@ function FigmaCanvas() {
             </div>
           </Frame>
 
-          {/* About Frame */}
+          {/* Talks and writing Frame */}
           <Frame
-            id="about"
-            title="About"
+            id="leadership"
+            title="Talks and writing"
             x={2750}
             y={200}
             width={800}
-            height={aboutFrameHeight}
+            height={leadershipFrameHeight}
           >
-            <div ref={aboutContentRef} className="w-full p-12">
-              <h2 className="text-3xl font-bold text-gray-900 mb-6" style={{ fontFamily: 'Syne, sans-serif' }}>About Me</h2>
-              <AboutContent />
+            <div ref={leadershipContentRef} className="w-full p-12">
+              <h2 className="text-3xl font-bold text-gray-900 mb-8" style={{ fontFamily: 'Syne, sans-serif' }}>Talks and writing</h2>
+              <LeadershipGrid
+                leaders={LEADERSHIP}
+                onLeadershipClick={(leadershipId) => {
+                  const leader = LEADERSHIP.find(l => l.id === leadershipId);
+                  if (leader) window.open(leader.iframeUrl, '_blank');
+                }}
+              />
+              <div className="mt-12 pt-12 border-t border-gray-200" data-search-id="leadership/recognition">
+                <h3 className="text-xs font-bold text-gray-600 uppercase tracking-widest mb-4">Recognition</h3>
+                <AchievementBadges />
+              </div>
             </div>
           </Frame>
 

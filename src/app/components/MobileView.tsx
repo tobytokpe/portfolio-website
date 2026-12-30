@@ -12,7 +12,7 @@ import { AboutContent, RESUME_URL } from './AboutContent';
 import { AchievementBadges } from './AchievementBadges';
 import { useAssistantPanel, useJumpHandler } from '../assistant/AssistantContext';
 import { findAnchor, highlight, prefersReducedMotion } from '../search/highlight';
-import { CONTACT, CONTACT_INTRO, HERO_FOCUS, HERO_HEADLINE, HERO_INTRO, HERO_TAGLINE } from '../data/site';
+import { CONTACT, CONTACT_INTRO, HERO_HEADLINE, HERO_INTRO, HERO_TAGLINE } from '../data/site';
 
 interface Project {
   id: string;
@@ -172,7 +172,6 @@ export function MobileView({ projects, leadership, heroImage }: MobileViewProps)
               <p className="text-gray-600 text-base leading-relaxed">
                 {HERO_INTRO}
               </p>
-              <p className="text-sm font-medium text-gray-900 mt-3">{HERO_FOCUS}</p>
             </div>
             <div className="flex items-center gap-3">
               <button
@@ -193,25 +192,15 @@ export function MobileView({ projects, leadership, heroImage }: MobileViewProps)
           </div>
         </SectionCard>
 
-        {/* Talks and writing */}
-        <SectionCard id="leadership">
+        {/* About */}
+        <SectionCard id="about">
           <h2
-            className="text-3xl font-bold text-gray-900 mb-8"
+            className="text-3xl font-bold text-gray-900 mb-6"
             style={{ fontFamily: 'Syne, sans-serif' }}
           >
-            Talks and writing
+            About Me
           </h2>
-          <LeadershipGrid
-            leaders={leadership}
-            onLeadershipClick={(leadershipId) => {
-              const leader = leadership.find((l) => l.id === leadershipId);
-              if (leader) window.open(leader.iframeUrl, '_blank');
-            }}
-          />
-          <div className="mt-10 pt-10 border-t border-gray-200" data-search-id="leadership/recognition">
-            <h3 className="text-xs font-bold text-gray-600 uppercase tracking-widest mb-4">Recognition</h3>
-            <AchievementBadges />
-          </div>
+          <AboutContent />
         </SectionCard>
 
         {/* Selected Work */}
@@ -237,15 +226,25 @@ export function MobileView({ projects, leadership, heroImage }: MobileViewProps)
           />
         </SectionCard>
 
-        {/* About */}
-        <SectionCard id="about">
+        {/* Talks and writing */}
+        <SectionCard id="leadership">
           <h2
-            className="text-3xl font-bold text-gray-900 mb-6"
+            className="text-3xl font-bold text-gray-900 mb-8"
             style={{ fontFamily: 'Syne, sans-serif' }}
           >
-            About Me
+            Talks and writing
           </h2>
-          <AboutContent />
+          <LeadershipGrid
+            leaders={leadership}
+            onLeadershipClick={(leadershipId) => {
+              const leader = leadership.find((l) => l.id === leadershipId);
+              if (leader) window.open(leader.iframeUrl, '_blank');
+            }}
+          />
+          <div className="mt-10 pt-10 border-t border-gray-200" data-search-id="leadership/recognition">
+            <h3 className="text-xs font-bold text-gray-600 uppercase tracking-widest mb-4">Recognition</h3>
+            <AchievementBadges />
+          </div>
         </SectionCard>
 
         {/* Contact */}
