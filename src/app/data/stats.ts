@@ -7,7 +7,7 @@ export interface Stat {
 }
 
 export const STATS: Stat[] = [
-  { id: 'banks', value: '500+', label: 'banks on one platform', category: 'Scale', slug: 'Qore' },
+  { id: 'banks', value: '300+', label: 'banks on one platform', category: 'Scale', slug: 'Qore' },
   { id: 'launch', value: '4 mo → 1 day', label: "to launch a bank's app", category: 'Speed', slug: 'Qore' },
   { id: 'investnow', value: '11th → 3rd', label: 'in its market, in three months', category: 'Growth' },
   { id: 'dropoff', value: '48% → 14%', label: 'onboarding drop-off', category: 'Conversion', slug: 'Moore' },

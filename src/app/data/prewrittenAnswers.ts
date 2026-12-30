@@ -11,14 +11,14 @@ export const PREWRITTEN_ANSWERS: PrewrittenAnswer[] = [
     id: 'pa/who',
     questions: ['who is tobi', 'who are you', 'about tobi', 'introduce yourself', 'tell me about tobi olowu', 'who is this'],
     answer:
-      'Tobi Olowu is a Product Design Lead in London with about a decade in product design. He makes complicated things usable: core banking for 500+ microfinance banks, a crisis alert system for the UN, and now AI and analytics tools at Wood Mackenzie, where he leads platform and AI design.',
+      'Tobi Olowu is a Product Design Lead in London with about a decade in product design. He makes complicated things usable: core banking for 300+ microfinance banks, a crisis alert system for the UN, and now AI and analytics tools at Wood Mackenzie, where he leads platform and AI design.',
     links: ['about/intro', 'about/bio', 'cv/summary'],
   },
   {
     id: 'pa/fintech',
     questions: ['fintech work', 'banking projects', 'fintech experience', 'has he worked in fintech', 'finance projects', 'banking experience'],
     answer:
-      'A lot of his work is financial products: Qore, a no-code platform that launches branded banking apps for 500+ microfinance banks; Hydra, an API gateway dashboard that has processed ₦60M+; Moore, a banking app that cut onboarding drop-off from 48% to 14%; and MAMVest, an SEC-approved wealth platform investing in under four minutes.',
+      'A lot of his work is financial products: Qore, a no-code platform that launches branded banking apps for 300+ microfinance banks; Hydra, an API gateway dashboard that has processed ₦60M+; Moore, a banking app that cut onboarding drop-off from 48% to 14%; and MAMVest, an SEC-approved wealth platform investing in under four minutes.',
     links: ['qore/overview', 'hydra/overview', 'moore/overview'],
   },
   {
@@ -113,7 +113,7 @@ export const PREWRITTEN_ANSWERS: PrewrittenAnswer[] = [
     id: 'pa/qore',
     questions: ['what is qore', 'qore', 'qore project', 'white label banking', 'white-label platform'],
     answer:
-      'Qore lets African microfinance banks launch a branded banking app without months of code. He led design of a no-code setup wizard inside a locked-down token system, plus a 2-minute customer onboarding. Launch time went from 4 months to one day, onboarding failure from 45% to under 8%, across 500+ banks.',
+      'Qore lets African microfinance banks launch a branded banking app without months of code. He led design of a no-code setup wizard inside a locked-down token system, plus a 2-minute customer onboarding. Launch time went from 4 months to one day, onboarding failure from 45% to under 8%, across 300+ banks.',
     links: ['qore/overview', 'qore/management-layer', 'qore/results'],
   },
   {
@@ -161,7 +161,7 @@ export const PREWRITTEN_ANSWERS: PrewrittenAnswer[] = [
     id: 'pa/impact',
     questions: ['biggest impact', 'results', 'metrics', 'achievements', 'outcomes', 'business impact'],
     answer:
-      'Highlights: 500+ banks on Qore, with launch time cut from 4 months to one day. Moore\'s drop-off from 48% to 14% and 8,000+ organic downloads. UNDP report time from 95 seconds to 4. Hydra\'s ₦60M+ processed. And InvestNow from 11th to 3rd in its market in three months.',
+      'Highlights: 300+ banks on Qore, with launch time cut from 4 months to one day. Moore\'s drop-off from 48% to 14% and 8,000+ organic downloads. UNDP report time from 95 seconds to 4. Hydra\'s ₦60M+ processed. And InvestNow from 11th to 3rd in its market in three months.',
     links: ['about/impact', 'qore/results', 'moore/results'],
   },
   {

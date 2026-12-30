@@ -45,7 +45,7 @@ export const CV_ROLES: CvRole[] = [
     points: [
       'Directed an in-house design team while seconded to major client engagements, including Qore Technologies, Moore Finance, Mango Asset Management and Korrency, setting design vision and standards and leading strategy and execution across web, mobile and platform experiences.',
       "Led design and brand strategy end-to-end for three fintech products: a next-generation banking app, admin platform and website for Moore Finance; a mobile app, admin dashboard and website for Mango Asset Management's digital wealth platform; and the mobile app and website for Korrency's currency exchange platform.",
-      'Directed design across core banking, API aggregation and lending automation work, including a core banking SaaS product scaled to 500+ microfinance banks across Africa, and an API management platform with 15% higher developer adoption.',
+      'Directed design across core banking, API aggregation and lending automation work, including a core banking SaaS product scaled to 300+ microfinance banks across Africa, and an API management platform with 15% higher developer adoption.',
       'Streamlined a lending automation system covering origination, approval, disbursement and repayment, reducing processing times by 40%.',
       'Built scalable design systems for CVSpan and client platforms, cutting delivery time by up to 50% and improving consistency.',
       'Trained 10+ designers in UX, product design and product management, and introduced Scrum to streamline collaboration with developers.',
