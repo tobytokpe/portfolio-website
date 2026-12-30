@@ -36,7 +36,7 @@ const PROJECT_KEYWORDS: Record<string, string[]> = {
   mamvest: ['wealth management', 'investment', 'mutual funds', 'SEC', 'Mango Asset Management', 'service blueprint'],
   moore: ['onboarding', 'payments', 'startup', 'founding designer', 'seed round', 'mobile banking'],
   undp: ['United Nations', 'CEWERS', 'humanitarian', 'crisis', 'early warning', 'Nigeria', 'voice', 'panic button'],
-  bespoka: ['tailors', 'fashion', 'marketplace', 'founder', 'side project', 'built solo', 'invoicing', 'orders'],
+  bespoka: ['tailors', 'fashion', 'marketplace', 'founder', 'side project', 'designing backwards', 'built with AI', 'invoicing', 'orders', 'body scan', 'computer vision', 'user research', 'principal product designer', 'B2B SaaS', 'retail'],
   'signature-bank': ['website', 'tier 1 bank', 'Nigeria'],
 };
 
@@ -48,7 +48,7 @@ function graphicText(node: unknown): string[] {
   if (Array.isArray(node)) return node.flatMap(graphicText);
   if (node && typeof node === 'object') {
     return Object.entries(node as Record<string, unknown>)
-      .filter(([k]) => !['type', 'graphic', 'src', 'id', 'icon', 'tone', 'variant', 'url'].includes(k))
+      .filter(([k]) => !['type', 'graphic', 'src', 'id', 'icon', 'tone', 'variant', 'url', 'image', 'alt', 'open'].includes(k))
       .flatMap(([, v]) => graphicText(v));
   }
   return [];
@@ -122,7 +122,7 @@ export function buildDocs(src: DocSources): SearchDoc[] {
       title: cs.title,
       parent: p.tag,
       text: plain([p.description, meta, cs.problem && `${cs.problemLabel ?? 'The challenge'}: ${cs.problem}`, cs.solution && `The solution: ${cs.solution}`].filter(Boolean).join(' ')),
-      keywords: [...keywords, ...Object.values(cs.metadata ?? {}).map(String)],
+      keywords: [...keywords, ...Object.values(cs.metadata ?? {}).map(String), ...Object.values(cs.tags ?? {}).flat().map(String)],
       target: { type: 'case-study', slug: p.slug },
     });
     for (const section of cs.sections ?? []) {

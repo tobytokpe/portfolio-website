@@ -92,8 +92,8 @@ export const PREWRITTEN_ANSWERS: PrewrittenAnswer[] = [
     id: 'pa/bespoka',
     questions: ['bespoka', 'what is bespoka', 'tailor app', 'side project', 'founder project'],
     answer:
-      'Bespoka is his own product: a marketplace and operating system for bespoke tailors, designed and built solo, including the Node backend. Buyers book verified tailors; tailors run orders through a 6-stage tracker that updates clients automatically, with split-deposit invoicing. It\'s pre-launch.',
-    links: ['bespoka/overview', 'bespoka/order-pipeline', 'bespoka/building-solo'],
+      'Bespoka is his own product: software that helps people who make clothes to order run a job from first measurement to final payment, plus a marketplace for buyers. He led product and design and built it with Charles Eshimokhai and AI coding tools. It\'s live on the web with early users, before a public launch.',
+    links: ['bespoka/overview', 'bespoka/order-pipeline', 'bespoka/designing-backwards'],
   },
   {
     id: 'pa/undp',
@@ -196,8 +196,8 @@ export const PREWRITTEN_ANSWERS: PrewrittenAnswer[] = [
     id: 'pa/engineering',
     questions: ['working with engineers', 'developer handoff', 'design to code', 'handoff', 'can he code'],
     answer:
-      'He works close to code: Figma Variables exported through Style Dictionary (Qore, MAMVest), a token library that halved Moore\'s handoff time, and Zeplin with Tailwind tokens on UNDP. He built Bespoka himself, backend included, and prototypes with agentic coding tools at Wood Mackenzie.',
-    links: ['qore/token-blueprint', 'bespoka/building-solo', 'moore/results'],
+      'He works close to code: Figma Variables exported through Style Dictionary (Qore, MAMVest), a token library that halved Moore\'s handoff time, and Zeplin with Tailwind tokens on UNDP. He co-built Bespoka across web, mobile and backend, and prototypes with agentic coding tools at Wood Mackenzie.',
+    links: ['qore/token-blueprint', 'bespoka/designing-backwards', 'moore/results'],
   },
   {
     id: 'pa/mobile',
@@ -242,7 +242,7 @@ export const PREWRITTEN_ANSWERS: PrewrittenAnswer[] = [
     id: 'pa/startups',
     questions: ['startup experience', 'founding designer', 'early stage', 'zero to one'],
     answer:
-      'He was founding designer at Moore, setting the experience and visual direction and helping it close a seed round. Bespoka is his own zero-to-one product, designed and built end to end.',
+      'He was founding designer at Moore, setting the experience and visual direction and helping it close a seed round. Bespoka is his own zero-to-one product, which he founded, designed and co-built.',
     links: ['moore/overview', 'bespoka/overview', 'moore/results'],
   },
 ];

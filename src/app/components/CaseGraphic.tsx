@@ -1,4 +1,5 @@
 import { ArrowRight, ArrowDown } from 'lucide-react';
+import { BespokaSystemGraphic, BodyTestGraphic, EvidenceGraphic, ScreensGraphic } from './BespokaGraphics';
 
 // Lightweight infographics for case studies, so key ideas scan without reading paragraphs.
 
@@ -163,6 +164,18 @@ export function CaseGraphic({ item }: { item: any }) {
           <Caption text={item.caption} />
         </Box>
       );
+
+    case 'evidence':
+      return <EvidenceGraphic item={item} />;
+
+    case 'screens':
+      return <ScreensGraphic item={item} />;
+
+    case 'body-test':
+      return <BodyTestGraphic />;
+
+    case 'bespoka-system':
+      return <BespokaSystemGraphic />;
 
     default:
       return null;
