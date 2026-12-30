@@ -58,8 +58,8 @@ export const PROJECTS: SiteProject[] = [
     id: 'project2',
     slug: 'Qore',
     searchKey: 'qore',
-    title: 'Qore: 500 Banks, One Day Each',
-    description: 'A no-code setup wizard that lets African microfinance banks configure and launch a fully branded banking app, cutting deployment from months to a single day across 500+ institutions.',
+    title: 'Qore: 300 Banks, One Day Each',
+    description: 'A no-code setup wizard that lets African microfinance banks configure and launch a fully branded banking app, cutting deployment from months to a single day across 300+ institutions.',
     tag: 'Banking',
     iframeUrl: 'https://oolowu.com/select-projects/qore-cc/',
   },
@@ -177,7 +177,7 @@ export const LEADERSHIP: SiteLeadership[] = [
 export const HERO_TAGLINE = 'Tobi Olowu · Product Design Lead, London';
 export const HERO_HEADLINE = 'I make complicated things usable.';
 export const HERO_INTRO =
-  'Core banking for 500+ microfinance banks, onboarding that people actually finish, and now AI and analytics tools at Wood Mackenzie.';
+  'Core banking for 300+ microfinance banks, onboarding that people actually finish, and now AI and analytics tools at Wood Mackenzie.';
 
 export const ABOUT_BIO =
   "A decade into product design, the thread running through my work isn't one industry or one kind of interface. It's a habit of taking something genuinely complicated and making it usable without flattening the complexity that actually matters.";
