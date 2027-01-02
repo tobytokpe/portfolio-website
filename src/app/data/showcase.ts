@@ -653,6 +653,61 @@ export const SHOWCASE: ShowcaseProject[] = [
     keywords: ['brand', 'branding', 'logo', 'identity', 'brand guidelines', 'illustration', 'fintech'],
   },
   {
+    id: 'brand-terraops',
+    slug: 'terraops-brand',
+    searchKey: 'terraops-brand',
+    skill: 'brand',
+    client: 'terraops',
+    clientName: 'TerraOps',
+    title: 'TerraOps: protection, without the aggression',
+    description: 'The identity for an executive movement and protocol service in Nigeria.',
+    sector: 'Executive protection',
+    role: 'Brand design',
+    brief: 'TerraOps looks after executives, diplomats and expats on the move. Its clients value discretion, so the brand had to feel serious without looking like a security firm.',
+    idea: 'A shield made of pillars. It reads as protection and as an institution, with a T for Terra across the top.',
+    delivered: ['Logo and symbol', 'Colour and type', 'Pattern and icon set', 'Photography and tone of voice', 'Stationery and uniform mockups'],
+    result: 'A complete brand guide, from the symbol to the lapel pin.',
+    cover: img('terraops-brand-cover'),
+    images: [
+      {
+        src: img('terraops-brand-4'),
+        alt: 'A black and gold TerraOps envelope on a desk',
+        short: 'Stationery',
+        title: 'Quiet until you look closely',
+        text: ['A black envelope, a gold flap and the symbol as a faint pattern. It feels expensive without raising its voice. This is a mockup.'],
+      },
+      {
+        src: img('terraops-brand-1'),
+        alt: 'The cover of the TerraOps brand guidelines',
+        short: 'The guide',
+        title: 'The symbol as a texture',
+        text: ['The guide’s cover sets the tone: near black, plenty of space, and the symbol repeated until it becomes a pattern.'],
+      },
+      {
+        src: img('terraops-brand-2'),
+        alt: 'The TerraOps symbol on four backgrounds',
+        short: 'The symbol',
+        title: 'A shield made of pillars',
+        text: ['**Protection**: The outline is a shield.', '**Institution**: Inside it stand five pillars, with a bar across the top that turns the whole thing into a T.'],
+      },
+      {
+        src: img('terraops-brand-3'),
+        alt: 'The TerraOps colour palette',
+        short: 'Colour',
+        title: 'Mostly black, a little gold',
+        text: ['Black, white and cream do most of the work. Gold is kept for emphasis, so it still means something when it appears.'],
+      },
+      {
+        src: img('terraops-brand-5'),
+        alt: 'A TerraOps lapel pin on a suit and an embroidered polo shirt',
+        short: 'Worn by the team',
+        title: 'Small enough to be discreet',
+        text: ['A lapel pin for a suit and an embroidered mark for a polo shirt. People who need to know will recognise it, and nobody else has to. These are mockups.'],
+      },
+    ],
+    keywords: ['brand', 'branding', 'logo', 'identity', 'brand guidelines', 'security', 'luxury'],
+  },
+  {
     id: 'brand-bespoka',
     slug: 'bespoka-brand',
     searchKey: 'bespoka-brand',
@@ -766,6 +821,6 @@ export const PRODUCT_CLIENT: Record<string, string> = {
 
 /** The order clients appear in under "All work", so the first screen mixes products, websites and brands. */
 export const CLIENT_ORDER = [
-  'lens', 'moore', 'korrency', 'qore', 'bespoka', 'lens-platform', 'signature-bank',
+  'lens', 'moore', 'korrency', 'qore', 'terraops', 'bespoka', 'lens-platform', 'signature-bank',
   'hydra', 'little-nemo', 'mamvest', 'mango', 'undp', 'cvspan', 'bspdx', 'strata',
 ];

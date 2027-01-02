@@ -161,6 +161,7 @@ describe('live search', () => {
     expect(top('moore')).toMatch(/^moore\//);
     expect(top('moore website')).toBe('moore-website/overview');
     expect(top('korrency brand')).toBe('korrency-brand/overview');
+    expect(top('terraops')).toBe('terraops-brand/overview');
     expect(findPrewritten('website design')?.id).toBe('pa/websites');
     expect(findPrewritten('branding')?.id).toBe('pa/brands');
   });
