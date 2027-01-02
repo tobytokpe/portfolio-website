@@ -207,6 +207,7 @@ export function CaseCanvas(props: CaseViewProps) {
   }
 
   const frame = frames[active];
+  const last = active === frames.length - 1;
   const progress = `${active + 1} of ${frames.length}`;
 
   return (
@@ -255,7 +256,14 @@ export function CaseCanvas(props: CaseViewProps) {
           </button>
           <button type="button" aria-label="Previous frame" disabled={active === 0} onClick={() => go(active - 1)}><ArrowLeft size={18} aria-hidden="true" /></button>
           <span className="cc-count">{progress}</span>
-          <button type="button" className="cc-next" aria-label="Next frame" disabled={active === frames.length - 1} onClick={() => go(active + 1)}><ArrowRight size={18} aria-hidden="true" /></button>
+          {/* Past the last frame, the arrow carries on to the next case study. */}
+          <button
+            type="button"
+            className="cc-next"
+            aria-label={last ? `Next case study: ${props.next.title}` : 'Next frame'}
+            data-tip={last ? 'Next case study' : undefined}
+            onClick={() => (last ? props.onOpen(props.next.slug) : go(active + 1))}
+          ><ArrowRight size={18} aria-hidden="true" /></button>
         </>,
         props.controls,
       )}
