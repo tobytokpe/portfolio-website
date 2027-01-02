@@ -7,7 +7,7 @@ import { AboutIcon, ContactIcon, HomeIcon, LeadershipIcon, WorkIcon } from './Na
 const ITEMS = [
   { id: 'hero', label: 'Home', detail: 'Back to the top', Icon: HomeIcon },
   { id: 'about', label: 'About', detail: 'Background, results and experience', Icon: AboutIcon },
-  { id: 'work', label: 'Work', detail: 'Case studies', Icon: WorkIcon },
+  { id: 'work', label: 'Work', detail: 'Products, websites and brands', Icon: WorkIcon },
   { id: 'leadership', label: 'Talks and writing', detail: 'Talks, articles and teaching', Icon: LeadershipIcon },
   { id: 'contact', label: 'Contact', detail: 'Email, LinkedIn and CV', Icon: ContactIcon },
 ];

@@ -157,6 +157,14 @@ describe('live search', () => {
     expect(top('linkedin')).toBe('contact/linkedin');
     expect(top('panic button')).toBe('undp/panic-button');
   });
+  it('tells a client\'s case study, website and brand apart', () => {
+    expect(top('moore')).toMatch(/^moore\//);
+    expect(top('moore website')).toBe('moore-website/overview');
+    expect(top('korrency brand')).toBe('korrency-brand/overview');
+    expect(top('terraops')).toBe('terraops-brand/overview');
+    expect(findPrewritten('website design')?.id).toBe('pa/websites');
+    expect(findPrewritten('branding')?.id).toBe('pa/brands');
+  });
   it('handles typos and partial words', () => {
     expect(top('mamvst')).toMatch(/^mamvest\//);
     expect(search('onboard').some((r) => r.id === 'moore/onboarding')).toBe(true);

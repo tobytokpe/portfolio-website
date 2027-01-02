@@ -27,7 +27,9 @@ interface CaseStudyProps {
   next: CaseProject;
   canvas: boolean;
   onHome: () => void;
+  homeLabel?: string;
   onOpen: (slug: string) => void;
+  controls?: HTMLElement | null;
 }
 
 export function CaseStudy({ canvas, ...props }: CaseStudyProps) {

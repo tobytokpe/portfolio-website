@@ -1,6 +1,6 @@
-import { useState, useRef, useCallback, useEffect, lazy, Suspense } from 'react';
+import { useState, useRef, useCallback, useEffect, lazy, Suspense, useMemo } from 'react';
 import { motion } from 'motion/react';
-import { Routes, Route, useNavigate, useParams, useLocation } from 'react-router';
+import { Routes, Route, Navigate, useNavigate, useParams, useLocation } from 'react-router';
 import { CASE_STUDIES } from './data/caseStudies';
 import {
   PROJECTS as SITE_PROJECTS,
@@ -18,7 +18,12 @@ import type { FrameId } from './search/types';
 import { Navigation } from './components/Navigation';
 import { MiniMap } from './components/MiniMap';
 import { Frame } from './components/Frame';
-import { ProjectGrid } from './components/ProjectGrid';
+import { WorkArea } from './components/WorkArea';
+import { SkillButtons } from './components/SkillButtons';
+import { showcaseCase } from './data/showcaseCase';
+import { SHOWCASE, WORK_VIEWS, viewByPath, viewBySkill, type WorkView } from './data/showcase';
+import { workCards } from './data/workCards';
+import { usePageMeta } from './usePageMeta';
 import { LeadershipGrid } from './components/LeadershipGrid';
 import { ImageWithFallback } from './components/figma/ImageWithFallback';
 import { MobileView } from './components/MobileView';
@@ -35,7 +40,6 @@ import projectImg2 from 'figma:asset/23219589c1a205fe377485579956acafd1b4f098.pn
 import projectImg3 from '../assets/case-studies/project3/mamvest-hero-alt.png';
 import projectImg4 from 'figma:asset/7c865e05aec58c76ad849b692223a5fffeb0112c.png';
 import projectImg5 from 'figma:asset/a398778366b9324607d700ade24de8649ef3b369.png';
-import projectImg6 from 'figma:asset/3a62c1028d5d7219af66d2a4a1509be1fea7b2a7.png';
 import projectImg9 from '../assets/case-studies/project9/platform-hero.mp4';
 import projectImg9Webm from '../assets/case-studies/project9/platform-hero.webm';
 import projectImg10 from '../assets/case-studies/project10/strata-hero.png';
@@ -70,7 +74,6 @@ const PROJECT_MEDIA: Record<string, { imageSrc: string; imageWebm?: string }> = 
   project4: { imageSrc: projectImg4 },
   project5: { imageSrc: projectImg5 },
   project7: { imageSrc: projectImg7, imageWebm: projectImg7Webm },
-  project6: { imageSrc: projectImg6 },
 };
 const PROJECTS_BASE = SITE_PROJECTS.map((p) => ({ ...p, ...PROJECT_MEDIA[p.id] }));
 // Case studies hidden until they're finished (HIDDEN_PROJECTS in data/site.ts)
@@ -88,6 +91,8 @@ const FRAMES: Record<FrameId, { x: number; y: number; width: number; height: num
 };
 const FRAME_IDS = Object.keys(FRAMES) as FrameId[];
 const NAV_SCALE = 1.56;
+/** Space above the Work frame, in screen pixels. */
+const WORK_TOP = 24;
 /** Room kept under the hero for the floating nav bar, in screen pixels. */
 const NAV_CLEARANCE = 100;
 
@@ -97,6 +102,13 @@ function getHeroTransform(area = { centerX: window.innerWidth / 2, width: window
   const space = window.innerHeight - NAV_CLEARANCE;
   const scale = Math.max(MIN_ZOOM, Math.min(NAV_SCALE, space / height, (area.width - 48) / width));
   return { x: area.centerX - (x + width / 2) * scale, y: space / 2 - (y + height / 2) * scale, scale };
+}
+
+/** The Work frame, lined up to the top of the window. */
+function getWorkTransform() {
+  const { x, y, width } = FRAMES.work;
+  const scale = Math.min(NAV_SCALE, (window.innerWidth - 48) / width);
+  return { x: window.innerWidth / 2 - (x + width / 2) * scale, y: WORK_TOP - y * scale, scale };
 }
 
 /** "#about/experience" -> frame "about", anchor "about/experience". Anchors always start with their frame. */
@@ -117,7 +129,7 @@ function visibleArea(): { centerX: number; width: number } {
 
 const WORK_FRAME_MIN_HEIGHT = 1600;
 
-function FigmaCanvas() {
+function FigmaCanvas({ view }: { view?: WorkView }) {
   const canvasRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
@@ -161,7 +173,7 @@ function FigmaCanvas() {
   const [emailCopied, setEmailCopied] = useState(false);
   const [hoveredCopyButton, setHoveredCopyButton] = useState(false);
   
-  const [transform, setTransform] = useState(() => getHeroTransform());
+  const [transform, setTransform] = useState(() => (view ? getWorkTransform() : getHeroTransform()));
   
   const [isDragging, setIsDragging] = useState(false);
   const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
@@ -354,8 +366,10 @@ function FigmaCanvas() {
       return;
     }
 
-    if (id === 'about' || id === 'work' || id === 'leadership') {
-      // For the about, work and leadership sections, align to top instead of centering
+    if (id === 'work') {
+      setTransform(animate ? { x, y: WORK_TOP - frame.y * scale, scale } : getWorkTransform());
+    } else if (id === 'about' || id === 'leadership') {
+      // For the about and leadership sections, align to top instead of centering
       const topPadding = 100; // pixels from top of viewport
       setTransform({ x, y: topPadding - frame.y * scale, scale });
     } else {
@@ -365,15 +379,31 @@ function FigmaCanvas() {
     }
   }, [glide]);
 
-  // Handle hash changes on mount or location update: "#about" pans to a frame, "#about/experience" to a block in it.
+  // The address decides what's showing: "/websites" opens that view of the Work frame, "#about" pans to a frame,
+  // "#about/experience" to a block in it, and "/" is the hero. Following a link to the current address pans again.
+  const firstLocation = useRef(true);
   useEffect(() => {
+    const first = firstLocation.current;
+    firstLocation.current = false;
     const parsed = parseCanvasHash(location.hash);
-    if (!parsed) return;
-    const timer = setTimeout(() => {
-      handleNavigate(parsed.frame, parsed.anchor, Boolean(parsed.anchor));
-    }, 100);
-    return () => clearTimeout(timer);
-  }, [location.hash, handleNavigate]);
+    if (parsed) {
+      const timer = setTimeout(() => {
+        handleNavigate(parsed.frame, parsed.anchor, Boolean(parsed.anchor));
+      }, 100);
+      return () => clearTimeout(timer);
+    }
+    if (first) return;
+    setVelocity({ x: 0, y: 0 });
+    glide();
+    setTransform(view ? getWorkTransform() : getHeroTransform());
+  }, [location.key, location.hash, view, handleNavigate, glide]);
+
+  // The menu: Work has its own address, and leaving a Work view clears it.
+  const openSection = useCallback((id: string) => {
+    if (id === 'work') navigate('/work');
+    else if (view) navigate(id === 'hero' ? '/' : `/#${id}`);
+    else handleNavigate(id);
+  }, [navigate, view, handleNavigate]);
 
   // Search jumps to canvas frames pan here instead of reloading the route.
   useJumpHandler((target) => {
@@ -406,21 +436,15 @@ function FigmaCanvas() {
     <>
       <Navigation
         sections={sections}
-        onNavigate={handleNavigate}
+        onNavigate={openSection}
         onZoomToFit={handleZoomToFit}
         onReset={handleReset}
         currentZoom={transform.scale}
         projects={PROJECTS.map((p) => ({ id: p.id, title: p.title, slug: p.slug }))}
         leadership={LEADERSHIP.map((l) => ({ id: l.id, title: l.title }))}
         onProjectOpen={(id) => {
-          if (id === 'project6') {
-            window.open('https://www.signaturebankng.com/', '_blank');
-          } else {
-            const project = PROJECTS.find((p) => p.id === id);
-            if (project) {
-              navigate(`/works/${project.slug}`);
-            }
-          }
+          const project = PROJECTS.find((p) => p.id === id);
+          if (project) navigate(`/works/${project.slug}`);
         }}
         onLeadershipOpen={(id) => {
           const leader = LEADERSHIP.find(l => l.id === id);
@@ -482,7 +506,7 @@ function FigmaCanvas() {
                 >{HERO_TAGLINE}</motion.p>
 
                 <motion.h1
-                  className="font-bold text-gray-900 mb-4 text-[42px] leading-[1.05] tracking-tight"
+                  className="font-bold text-gray-900 mb-4 text-[40px] leading-[1.05] -mr-8 tracking-tight"
                   style={{ fontFamily: 'Syne, sans-serif' }}
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -497,26 +521,12 @@ function FigmaCanvas() {
                 >{HERO_INTRO}</motion.p>
 
                 <motion.div
-                  className="flex items-center gap-3 mt-5"
+                  className="mt-5"
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.6 }}
                 >
-                  <button
-                    type="button"
-                    onClick={() => handleNavigate('work')}
-                    className="px-5 py-2.5 border border-gray-900 bg-gray-900 text-white rounded-lg hover:bg-gray-800 transition-colors text-sm font-medium cursor-pointer"
-                  >
-                    View work
-                  </button>
-                  <a
-                    href={RESUME_URL}
-                    download
-                    className="inline-flex items-center gap-2 px-5 py-2.5 border border-gray-900 text-gray-900 rounded-lg hover:bg-gray-900 hover:text-white transition-colors text-sm font-medium"
-                  >
-                    <Download size={16} />
-                    Download CV
-                  </a>
+                  <SkillButtons />
                 </motion.div>
               </div>
 
@@ -570,20 +580,7 @@ function FigmaCanvas() {
             height={workFrameHeight}
           >
             <div ref={workContentRef} className="w-full p-12">
-              <h2 className="text-3xl font-bold text-gray-900 mb-8" style={{ fontFamily: 'Syne, sans-serif' }}>Selected Work</h2>
-              <ProjectGrid
-                projects={PROJECTS}
-                onProjectClick={(projectId) => {
-                  if (projectId === 'project6') {
-                    window.open('https://www.signaturebankng.com/', '_blank');
-                  } else {
-                    const project = PROJECTS.find((p) => p.id === projectId);
-                    if (project) {
-                      navigate(`/works/${project.slug}`);
-                    }
-                  }
-                }}
-              />
+              <WorkArea view={view ?? 'all'} products={PROJECTS} />
             </div>
           </Frame>
 
@@ -726,15 +723,13 @@ function ProjectPage() {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
   const canvas = useCaseCanvas();
+  const [controls, setControls] = useState<HTMLElement | null>(null);
 
+  const showcase = SHOWCASE.find((p) => p.slug === slug);
   const project = PROJECTS.find((p) => p.slug === slug);
   const data = project ? CASE_STUDIES[project.id] : null;
-
-  useEffect(() => {
-    if (project?.id === 'project6') {
-      window.location.replace(project.iframeUrl);
-    }
-  }, [project]);
+  const showcaseData = useMemo(() => showcase && showcaseCase(showcase, workCards('all', PROJECTS).find((c) => c.labels.some((l) => l.slug === showcase.slug))?.labels), [showcase]);
+  usePageMeta(showcase && `${showcase.title} — Tobi Olowu`, showcase?.description);
 
   useEffect(() => {
     if (data) {
@@ -763,6 +758,30 @@ function ProjectPage() {
     };
   }, [data]);
 
+  // Websites and brands open in the same case study view as the products, and lead on to their own kind.
+  if (showcase && showcaseData) {
+    const view = viewBySkill(showcase.skill);
+    const pages = SHOWCASE.filter((p) => p.skill === showcase.skill).map((p) => ({ slug: p.slug, title: p.title, description: p.description, imageSrc: p.cover }));
+    const at = pages.findIndex((p) => p.slug === slug);
+    return (
+      <>
+        <CaseStudy
+          key={slug}
+          project={pages[at]}
+          data={showcaseData}
+          prev={pages[(at - 1 + pages.length) % pages.length]}
+          next={pages[(at + 1) % pages.length]}
+          canvas={canvas}
+          controls={controls}
+          onHome={() => navigate(view.path)}
+          homeLabel={view.label.toLowerCase()}
+          onOpen={(to) => navigate(`/works/${to}`)}
+        />
+        {canvas && <ProjectNavigation controlsRef={setControls} />}
+      </>
+    );
+  }
+
   if (!project || !data) {
     return (
       <div className="fixed inset-0 flex items-center justify-center bg-[#f5f5f5] text-gray-900 font-['Sora','Public_Sans',sans-serif]">
@@ -774,7 +793,7 @@ function ProjectPage() {
     );
   }
 
-  const pages = PROJECTS.filter((p) => p.id !== 'project6');
+  const pages = PROJECTS;
   const at = pages.findIndex((p) => p.id === project.id);
   const beside = (step: number) => pages[(at + step + pages.length) % pages.length];
 
@@ -787,43 +806,45 @@ function ProjectPage() {
         prev={beside(-1)}
         next={beside(1)}
         canvas={canvas}
+        controls={controls}
         onHome={() => navigate('/')}
         onOpen={(to) => navigate(`/works/${to}`)}
       />
 
       {/* Phones get the case study's own bar instead, so there's only ever one. */}
-      {canvas && <Navigation
-        sections={[
-          { id: 'hero', name: 'Hero' },
-          { id: 'about', name: 'About' },
-          { id: 'work', name: 'Work' },
-          { id: 'leadership', name: 'Talks and writing' },
-          { id: 'contact', name: 'Contact' },
-        ]}
-        onNavigate={(sectionId) => {
-          navigate(`/#${sectionId}`);
-        }}
-        onZoomToFit={() => {}}
-        onReset={() => {}}
-        currentZoom={1}
-        projects={PROJECTS.map((p) => ({ id: p.id, title: p.title, slug: p.slug }))}
-        leadership={LEADERSHIP.map((l) => ({ id: l.id, title: l.title }))}
-        onProjectOpen={(projId) => {
-          if (projId === 'project6') {
-            window.open('https://www.signaturebankng.com/', '_blank');
-          } else {
-            const project = PROJECTS.find((p) => p.id === projId);
-            if (project) {
-              navigate(`/works/${project.slug}`);
-            }
-          }
-        }}
-        onLeadershipOpen={(leadId) => {
-          const leader = LEADERSHIP.find(l => l.id === leadId);
-          if (leader) window.open(leader.iframeUrl, '_blank');
-        }}
-      />}
+      {canvas && <ProjectNavigation controlsRef={setControls} />}
     </>
+  );
+}
+
+/** The main menu on a project page: every item leaves for the homepage or another project. */
+function ProjectNavigation({ controlsRef }: { controlsRef: (el: HTMLElement | null) => void }) {
+  const navigate = useNavigate();
+  return (
+    <Navigation
+      controlsRef={controlsRef}
+      sections={[
+        { id: 'hero', name: 'Hero' },
+        { id: 'about', name: 'About' },
+        { id: 'work', name: 'Work' },
+        { id: 'leadership', name: 'Talks and writing' },
+        { id: 'contact', name: 'Contact' },
+      ]}
+      onNavigate={(id) => navigate(id === 'work' ? '/work' : id === 'hero' ? '/' : `/#${id}`)}
+      onZoomToFit={() => {}}
+      onReset={() => {}}
+      currentZoom={1}
+      projects={PROJECTS.map((p) => ({ id: p.id, title: p.title, slug: p.slug }))}
+      leadership={LEADERSHIP.map((l) => ({ id: l.id, title: l.title }))}
+      onProjectOpen={(id) => {
+        const project = PROJECTS.find((p) => p.id === id);
+        if (project) navigate(`/works/${project.slug}`);
+      }}
+      onLeadershipOpen={(id) => {
+        const leader = LEADERSHIP.find((l) => l.id === id);
+        if (leader) window.open(leader.iframeUrl, '_blank');
+      }}
+    />
   );
 }
 
@@ -846,17 +867,20 @@ function useIsMobile() {
 
 function Home() {
   const isMobile = useIsMobile();
+  const view = viewByPath(useLocation().pathname);
+  usePageMeta(view?.pageTitle, view && `${view.headline} ${view.line}`);
 
   if (isMobile) {
     return (
       <MobileView
+        view={view?.id}
         projects={PROJECTS}
         leadership={LEADERSHIP}
       />
     );
   }
 
-  return <FigmaCanvas />;
+  return <FigmaCanvas view={view?.id} />;
 }
 
 /** Mounted only while open, so a closed card never downloads anything. */
@@ -873,7 +897,12 @@ export default function App() {
   return (
     <AssistantProvider>
       <Routes>
-        <Route path="/" element={<Home />} />
+        {/* One element for the homepage and its Work views, so moving between them pans instead of reloading. */}
+        <Route element={<Home />}>
+          <Route path="/" element={null} />
+          {WORK_VIEWS.map((v) => <Route key={v.id} path={v.path} element={null} />)}
+        </Route>
+        <Route path="*" element={<Navigate to="/" replace />} />
         <Route path="/works/:slug" element={<ProjectPage />} />
       </Routes>
       <SearchCard />

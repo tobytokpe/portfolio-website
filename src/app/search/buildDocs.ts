@@ -1,6 +1,8 @@
 import type { SearchDoc } from './types.js';
 import { MAX_DOC_WORDS } from './indexConfig.js';
 import type { SiteLeadership, SiteProject } from '../data/site.js';
+import type { ShowcaseProject } from '../data/showcase.js';
+import { showcaseCase } from '../data/showcaseCase.js';
 import type { CvRole } from '../data/cv.js';
 
 export interface DocSources {
@@ -8,6 +10,8 @@ export interface DocSources {
   projects: SiteProject[];
   /** Hidden case studies are never indexed. */
   hiddenProjects: string[];
+  /** Website and brand projects. */
+  showcase: ShowcaseProject[];
   leadership: SiteLeadership[];
   hero: { tagline: string; headline: string; intro: string };
   about: { bio: string; quote: string };
@@ -37,7 +41,6 @@ const PROJECT_KEYWORDS: Record<string, string[]> = {
   moore: ['onboarding', 'payments', 'startup', 'founding designer', 'seed round', 'mobile banking'],
   undp: ['United Nations', 'CEWERS', 'humanitarian', 'crisis', 'early warning', 'Nigeria', 'voice', 'panic button'],
   bespoka: ['tailors', 'fashion', 'marketplace', 'founder', 'side project', 'designing backwards', 'built with AI', 'invoicing', 'orders', 'body scan', 'computer vision', 'user research', 'principal product designer', 'B2B SaaS', 'retail'],
-  'signature-bank': ['website', 'tier 1 bank', 'Nigeria'],
 };
 
 export const plain = (text: string) => text.replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
@@ -135,6 +138,29 @@ export function buildDocs(src: DocSources): SearchDoc[] {
         parent: short,
         text: text || section.title,
         keywords,
+        target: { type: 'case-study', slug: p.slug, anchor: section.id },
+      });
+    }
+  }
+
+  for (const p of src.showcase) {
+    push({
+      id: `${p.searchKey}/overview`,
+      kind: 'case-study',
+      title: p.title,
+      parent: p.skill === 'website' ? 'Website' : 'Brand',
+      text: plain([p.description, `Role: ${p.role}.`, p.brief, p.idea, `Delivered: ${p.delivered.join(', ')}.`, p.result].join(' ')),
+      keywords: [p.sector, ...p.keywords],
+      target: { type: 'case-study', slug: p.slug },
+    });
+    for (const section of showcaseCase(p).sections) {
+      push({
+        id: section.id,
+        kind: 'section',
+        title: section.title,
+        parent: `${p.clientName} ${p.skill}`,
+        text: plain(section.items.map(itemText).filter(Boolean).join(' ')),
+        keywords: [],
         target: { type: 'case-study', slug: p.slug, anchor: section.id },
       });
     }

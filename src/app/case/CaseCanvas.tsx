@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { ArrowLeft, ArrowRight, LayoutGrid } from 'lucide-react';
 import { useJumpHandler } from '../assistant/AssistantContext';
 import { InteractiveGridBackground } from '../components/ui/InteractiveGridBackground';
@@ -11,7 +12,7 @@ import { FrameContent, type CaseViewProps } from './FrameContent';
 const WIDTH = 1360;
 const HEIGHT = 720;
 const GAP = 220;
-/** Screen space kept clear above the frame (for its name) and below it (for the controls and the site's nav). */
+/** Screen space kept clear above the frame (for its name) and below it (for the dock). */
 const TOP = 52;
 const BOTTOM = 112;
 
@@ -131,7 +132,7 @@ export function CaseCanvas(props: CaseViewProps) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || typing(e.target)) return;
-      const inStage = e.target === document.body || stageRef.current?.contains(e.target as Node);
+      const inStage = e.target === document.body || !!(e.target as HTMLElement).closest?.('.cc-stage, .cc-bar');
       // The chapter list handles its own keys, Escape included.
       if (!inStage || inDialog(e.target)) return;
       const onControl = (e.target as HTMLElement).closest?.('a, button, video, [role="region"]');
@@ -243,21 +244,21 @@ export function CaseCanvas(props: CaseViewProps) {
         ))}
       </main>
 
-      <div data-app-nav className="cc-controls">
-        <div className="cc-bar">
+      {/* The controls live at the end of the site's dock, so there's one bar. */}
+      {props.controls && createPortal(
+        <>
           <ChapterButton title={props.data.title} chapters={chapters} current={frame.chapter} onPick={(c) => go(chapters[c].frame)}>
             {frame.name}
           </ChapterButton>
-        </div>
-        <div className="cc-bar">
-          <button type="button" aria-pressed={overview} onClick={() => { setZoomed(null); setOverview(!overview); }}>
-            <LayoutGrid size={18} aria-hidden="true" /><span className="cc-wide">{overview ? 'Zoom in' : 'See all'}</span>
+          <button type="button" aria-label="See all frames" data-tip={overview ? 'Zoom in' : 'See all'} aria-pressed={overview} onClick={() => { setZoomed(null); setOverview(!overview); }}>
+            <LayoutGrid size={18} aria-hidden="true" />
           </button>
           <button type="button" aria-label="Previous frame" disabled={active === 0} onClick={() => go(active - 1)}><ArrowLeft size={18} aria-hidden="true" /></button>
           <span className="cc-count">{progress}</span>
           <button type="button" className="cc-next" aria-label="Next frame" disabled={active === frames.length - 1} onClick={() => go(active + 1)}><ArrowRight size={18} aria-hidden="true" /></button>
-        </div>
-      </div>
+        </>,
+        props.controls,
+      )}
       <p className="sr-only" aria-live="polite">{overview ? 'Showing all frames' : `${frame.name}, ${progress}`}</p>
     </div>
   );

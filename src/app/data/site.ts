@@ -99,16 +99,6 @@ export const PROJECTS: SiteProject[] = [
     tag: 'Fashion SaaS',
     iframeUrl: '',
   },
-  {
-    id: 'project6',
-    slug: 'Signature-Bank',
-    searchKey: 'signature-bank',
-    title: 'Signature Bank',
-    description: 'A public website for a tier 1 bank, built to make digital banking feel straightforward for customers across Nigeria.',
-    tag: 'Banking',
-    iframeUrl: 'https://www.signaturebankng.com/',
-    external: true,
-  },
 ];
 
 /** Case studies hidden until they're finished: not on the site, and never in search. */
@@ -215,7 +205,7 @@ export const LEADERSHIP: SiteLeadership[] = [
 export const HERO_TAGLINE = 'Tobi Olowu · Product Design Lead, London';
 export const HERO_HEADLINE = 'I make complicated things usable.';
 export const HERO_INTRO =
-  'Core banking for 300+ microfinance banks, onboarding that people actually finish, and now AI and analytics tools at Wood Mackenzie.';
+  'I design the products people use, and the websites and brands around them.';
 
 export const ABOUT_BIO =
   "A decade into product design, the thread running through my work isn't one industry or one kind of interface. It's a habit of taking something genuinely complicated and making it usable without flattening the complexity that actually matters.";

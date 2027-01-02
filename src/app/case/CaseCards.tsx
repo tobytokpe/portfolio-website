@@ -98,7 +98,7 @@ export function CaseCards(props: CaseViewProps) {
         ))}
       </main>
       <nav aria-label="Case study" data-app-nav className="cp-dock">
-        <button type="button" onClick={onHome} aria-label="Back to home"><ArrowLeft size={20} aria-hidden="true" /></button>
+        <button type="button" onClick={onHome} aria-label={`Back to ${props.homeLabel ?? 'home'}`}><ArrowLeft size={20} aria-hidden="true" /></button>
         <ChapterButton title={props.data.title} chapters={chapters} current={chapter} onPick={(c) => scrollTo(chapters[c].frame)}>
           {chapter + 1} of {chapters.length}: {chapters[chapter].name}
         </ChapterButton>

@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 import { Mail, Linkedin, Check, Copy, Download } from 'lucide-react';
 import { HeroCharacter } from './HeroCharacter';
 import { Navigation } from './Navigation';
-import { ProjectGrid } from './ProjectGrid';
+import { WorkArea } from './WorkArea';
+import { SkillButtons } from './SkillButtons';
 import { LeadershipGrid } from './LeadershipGrid';
 import starSticker from '../../assets/stickers/star.png';
 import plus1Sticker from '../../assets/stickers/plus1.png';
@@ -12,10 +13,12 @@ import { AboutContent, RESUME_URL } from './AboutContent';
 import { AchievementBadges } from './AchievementBadges';
 import { useAssistantPanel, useJumpHandler } from '../assistant/AssistantContext';
 import { findAnchor, highlight, prefersReducedMotion } from '../search/highlight';
+import type { WorkView } from '../data/showcase';
 import { CONTACT, CONTACT_INTRO, HERO_HEADLINE, HERO_INTRO, HERO_TAGLINE, type SiteLeadership } from '../data/site';
 
 interface Project {
   id: string;
+  slug: string;
   title: string;
   description: string;
   tag?: string;
@@ -24,6 +27,8 @@ interface Project {
 }
 
 interface MobileViewProps {
+  /** Set on /work, /products, /websites and /brands: the page then opens on that work, without the intro. */
+  view?: WorkView;
   projects: Project[];
   leadership: SiteLeadership[];
 }
@@ -46,8 +51,9 @@ function SectionCard({ id, children }: { id: string; children: React.ReactNode }
   );
 }
 
-export function MobileView({ projects, leadership }: MobileViewProps) {
+export function MobileView({ view, projects, leadership }: MobileViewProps) {
   const navigate = useNavigate();
+  const location = useLocation();
   const [emailCopied, setEmailCopied] = useState(false);
   const { setOpen } = useAssistantPanel();
 
@@ -67,7 +73,7 @@ export function MobileView({ projects, leadership }: MobileViewProps) {
 
   // Links like /#about/experience open on the right section here too.
   useEffect(() => {
-    const raw = decodeURIComponent(window.location.hash.replace(/^#/, ''));
+    const raw = decodeURIComponent(location.hash.replace(/^#/, ''));
     if (!raw) return;
     const t = window.setTimeout(() => {
       const el = findAnchor(raw);
@@ -77,7 +83,12 @@ export function MobileView({ projects, leadership }: MobileViewProps) {
       } else scrollTo(raw.split('/')[0]);
     }, 150);
     return () => window.clearTimeout(t);
-  }, []);
+  }, [location.hash, location.key]);
+
+  // Each Work view is its own page here, so it starts at the top.
+  useEffect(() => {
+    if (view) window.scrollTo(0, 0);
+  }, [view, location.key]);
 
   function handleCopyEmail() {
     const textarea = document.createElement('textarea');
@@ -93,6 +104,12 @@ export function MobileView({ projects, leadership }: MobileViewProps) {
     document.body.removeChild(textarea);
   }
 
+  const work = (
+    <SectionCard id="work">
+      <WorkArea view={view ?? 'all'} products={projects} />
+    </SectionCard>
+  );
+
   return (
     <div className="min-h-screen bg-[#f5f5f5]" style={{
       backgroundImage: 'radial-gradient(circle, #d0d0d0 1px, transparent 1px)',
@@ -103,7 +120,10 @@ export function MobileView({ projects, leadership }: MobileViewProps) {
       <Navigation
         sections={[]}
         onNavigate={(id) => {
-          scrollTo(id);
+          if (view && id === 'hero') {
+            navigate('/');
+            window.scrollTo(0, 0);
+          } else scrollTo(id);
         }}
         onZoomToFit={() => {}}
         onReset={() => {}}
@@ -111,14 +131,8 @@ export function MobileView({ projects, leadership }: MobileViewProps) {
         projects={projects.map((p) => ({ id: p.id, title: p.title, slug: p.slug }))}
         leadership={leadership.map((l) => ({ id: l.id, title: l.title }))}
         onProjectOpen={(id) => {
-          if (id === 'project6') {
-            window.open('https://www.signaturebankng.com/', '_blank');
-          } else {
-            const proj = projects.find((p) => p.id === id);
-            if (proj) {
-              navigate(`/works/${proj.slug}`);
-            }
-          }
+          const proj = projects.find((p) => p.id === id);
+          if (proj) navigate(`/works/${proj.slug}`);
         }}
         onLeadershipOpen={(id) => {
           const leader = leadership.find((l) => l.id === id);
@@ -128,7 +142,7 @@ export function MobileView({ projects, leadership }: MobileViewProps) {
 
       {/* Offset for bottom nav */}
       <div className="pb-28">
-        <SectionCard id="hero">
+        {view ? work : <SectionCard id="hero">
           <div className="flex flex-col items-center justify-between gap-3">
             <div className="relative w-[170px] h-[165px] flex-shrink-0">
               <div className="w-full h-full overflow-hidden">
@@ -160,24 +174,9 @@ export function MobileView({ projects, leadership }: MobileViewProps) {
                 {HERO_INTRO}
               </p>
             </div>
-            <div className="flex items-center gap-3">
-              <button
-                onClick={() => scrollTo('contact')}
-                className="px-6 py-3 bg-gray-900 text-white text-sm rounded-lg font-medium hover:bg-gray-800 transition-colors cursor-pointer"
-              >
-                Get in touch
-              </button>
-              <a
-                href={RESUME_URL}
-                download
-                className="inline-flex items-center gap-2 px-5 py-3 border border-gray-900 text-gray-900 rounded-lg hover:bg-gray-900 hover:text-white transition-colors text-sm font-medium"
-              >
-                <Download size={16} />
-                CV
-              </a>
-            </div>
+            <SkillButtons className="mt-2" />
           </div>
-        </SectionCard>
+        </SectionCard>}
 
         {/* About */}
         <SectionCard id="about">
@@ -190,28 +189,7 @@ export function MobileView({ projects, leadership }: MobileViewProps) {
           <AboutContent />
         </SectionCard>
 
-        {/* Selected Work */}
-        <SectionCard id="work">
-          <h2
-            className="text-3xl font-bold text-gray-900 mb-8"
-            style={{ fontFamily: 'Syne, sans-serif' }}
-          >
-            Selected Work
-          </h2>
-          <ProjectGrid
-            projects={projects}
-            onProjectClick={(projectId) => {
-              if (projectId === 'project6') {
-                window.open('https://www.signaturebankng.com/', '_blank');
-              } else {
-                const proj = projects.find((p) => p.id === projectId);
-                if (proj) {
-                  navigate(`/works/${proj.slug}`);
-                }
-              }
-            }}
-          />
-        </SectionCard>
+        {!view && work}
 
         {/* Talks and writing */}
         <SectionCard id="leadership">

@@ -15,6 +15,8 @@ export const SEARCH_OPTIONS: SearchOptions = {
   prefix: (term: string) => term.length >= 3,
   fuzzy: (term: string) => (term.length >= 5 ? 0.2 : false),
   combineWith: 'OR',
+  // A client's name alone ("qore") finds the full case study first; "qore website" still finds the website.
+  boostDocument: (id: string) => (/-(website|brand)\//.test(id) ? 0.6 : 1),
 };
 
 /** Long sections are split so each search hit (and each chunk sent to Gemini) stays focused. */

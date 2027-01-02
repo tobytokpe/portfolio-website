@@ -1,77 +1,64 @@
+import { Link } from 'react-router';
 import { AutoplayVideo } from './AutoplayVideo';
-interface ProjectCardProps {
-  title: string;
-  description: string;
-  imageSrc?: string;
-  imageWebm?: string;
-  isProtected?: boolean;
-  onClick: () => void;
-}
+import { SKILL_LABEL } from '../data/showcase';
+import type { WorkCard } from '../data/workCards';
 
-function ProjectCard({ title, description, imageSrc, imageWebm, isProtected, onClick }: ProjectCardProps) {
+const LABEL = 'inline-flex items-center h-6 px-2 rounded-md bg-[#eaf5ff] text-[#024493] text-[11px] font-semibold';
+
+function ProjectCard({ card }: { card: WorkCard }) {
+  const { title, description, imageSrc, imageWebm, isProtected, labels, slug } = card;
+  const media = 'w-full h-full object-cover object-top';
   return (
-    <button
-      onClick={onClick}
-      className="group bg-white rounded-[16px] overflow-hidden shadow-sm hover:shadow-md transition-all duration-200 text-left flex flex-col h-full"
+    <article
+      className="group relative bg-white rounded-[16px] overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-200 flex flex-col h-full focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[#024493]"
     >
-      {/* Image placeholder */}
-      <div className="w-full h-[230px] bg-gray-100 relative overflow-hidden flex-shrink-0">
+      <div className="w-full bg-gray-100 relative overflow-hidden flex-shrink-0 aspect-[5/3]">
         {imageSrc?.endsWith('.mp4') ? (
           <AutoplayVideo src={imageSrc} webm={imageWebm} label={title} className="w-full h-full object-cover" />
         ) : imageSrc ? (
-          <img
-            src={imageSrc}
-            alt={title}
-            className="w-full h-full object-cover"
-          />
-        ) : (
-          <div className="w-full h-full flex items-center justify-center text-gray-400">
-            <span className="text-sm">Image Placeholder</span>
-          </div>
-        )}
+          <img src={imageSrc} alt="" loading="lazy" draggable={false} className={media} />
+        ) : null}
       </div>
 
-      {/* Content */}
-      <div className="p-6 space-y-2 flex-grow flex flex-col" {...(isProtected ? { 'data-nosnippet': '' } : {})}>
+      <div className="p-6 flex-grow flex flex-col gap-2" {...(isProtected ? { 'data-nosnippet': '' } : {})}>
+        {/* One label: plain text. Several: each opens that piece of work for the same client. */}
+        <ul className="flex flex-wrap gap-1.5 mb-1" aria-label="Type of work">
+          {labels.map((l) => (
+            <li key={l.skill}>
+              {labels.length > 1 ? (
+                <Link
+                  to={`/works/${l.slug}`}
+                  aria-label={`${SKILL_LABEL[l.skill]} work for ${title.split(':')[0]}`}
+                  className={`${LABEL} relative z-10 hover:bg-[#024493] hover:text-white transition-colors`}
+                >
+                  {SKILL_LABEL[l.skill]}
+                </Link>
+              ) : (
+                <span className={LABEL}>{SKILL_LABEL[l.skill]}</span>
+              )}
+            </li>
+          ))}
+        </ul>
         <h3
           className="text-[18px] font-bold text-gray-900 leading-tight group-hover:text-blue-600 transition-colors"
           style={{ fontFamily: 'Syne, sans-serif' }}
         >
-          {title}
+          {/* The link stretches over the whole card. */}
+          <Link to={`/works/${slug}`} draggable={false} className="outline-none after:absolute after:inset-0">
+            {title}
+          </Link>
         </h3>
-        <p className="text-gray-600 text-[14px] sm:text-[12px] leading-relaxed">
-          {description}
-        </p>
+        <p className="text-gray-600 text-[14px] sm:text-[12px] leading-relaxed">{description}</p>
       </div>
-    </button>
+    </article>
   );
 }
 
-interface ProjectGridProps {
-  projects: Array<{
-    id: string;
-    title: string;
-    description: string;
-    imageSrc?: string;
-    imageWebm?: string;
-    isProtected?: boolean;
-  }>;
-  onProjectClick: (projectId: string) => void;
-}
-
-export function ProjectGrid({ projects, onProjectClick }: ProjectGridProps) {
+export function ProjectGrid({ cards }: { cards: WorkCard[] }) {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-      {projects.map((project) => (
-        <ProjectCard
-          key={project.id}
-          title={project.title}
-          description={project.description}
-          imageSrc={project.imageSrc}
-          imageWebm={project.imageWebm}
-          isProtected={project.isProtected}
-          onClick={() => onProjectClick(project.id)}
-        />
+      {cards.map((card) => (
+        <ProjectCard key={card.id} card={card} />
       ))}
     </div>
   );

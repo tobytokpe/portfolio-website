@@ -22,6 +22,8 @@ interface NavigationProps {
   leadership: NavItem[];
   onProjectOpen: (id: string) => void;
   onLeadershipOpen: (id: string) => void;
+  /** Case studies put their chapter controls at the end of the dock: this receives the place to draw them. */
+  controlsRef?: (el: HTMLElement | null) => void;
 }
 
 const ICON_BUTTONS = [
@@ -57,6 +59,7 @@ function NavDock({
   leadership,
   onProjectOpen,
   onLeadershipOpen,
+  controlsRef,
 }: NavigationProps) {
   const [hoveredIcon, setHoveredIcon] = useState<string | null>(null);
   const [openPopup, setOpenPopup] = useState<'work' | 'leadership' | null>(null);
@@ -113,7 +116,7 @@ function NavDock({
                 src={imgProfile}
               />
             </div>
-            <div className="hidden sm:flex bg-white items-center justify-center pl-[6px] pr-[8px] py-[3px] rounded-[8px] shrink-0 border border-gray-200">
+            <div className={`${controlsRef ? 'hidden' : 'hidden sm:flex'} bg-white items-center justify-center pl-[6px] pr-[8px] py-[3px] rounded-[8px] shrink-0 border border-gray-200`}>
               <div className="flex gap-[4px] items-center">
                 <svg width="8" height="8" viewBox="0 0 8 8" fill="none">
                   <circle cx="3" cy="3" r="3" fill="#12B76A" />
@@ -179,6 +182,8 @@ function NavDock({
 
           {/* Search: the Bespoka assistant orb, no label */}
           <AskAiButton />
+
+          {controlsRef && <div ref={controlsRef} className="cc-bar" role="group" aria-label="Case study" />}
         </div>
       </div>
     </motion.div>

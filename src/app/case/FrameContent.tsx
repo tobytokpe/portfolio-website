@@ -1,5 +1,6 @@
-import { Fragment, useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { Fragment, useState, type SyntheticEvent } from 'react';
+import { Link } from 'react-router';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { AutoplayVideo } from '../components/AutoplayVideo';
 import { CaseGraphic } from '../components/CaseGraphic';
 import { UnlockForm } from '../components/PasswordGate';
@@ -22,7 +23,11 @@ export interface CaseViewProps {
   next: CaseProject;
   onUnlock: (password: string) => Promise<boolean>;
   onHome: () => void;
+  /** Where onHome goes, for the phone bar's back button. */
+  homeLabel?: string;
   onOpen: (slug: string) => void;
+  /** Desktop: the place in the site's dock where the chapter controls go. */
+  controls?: HTMLElement | null;
 }
 
 const bold = (text: string) => text.split('**').map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : <Fragment key={i}>{part}</Fragment>));
@@ -30,11 +35,19 @@ const bold = (text: string) => text.split('**').map((part, i) => (i % 2 ? <stron
 function Text({ item, bareLabel }: { item: CaseItem; bareLabel?: boolean }) {
   if (item.type === 'subheading') return <h3>{item.text}</h3>;
   if (item.type === 'graphic') return <CaseGraphic item={item} />;
+  if (item.type === 'cta' && item.url.startsWith('/')) {
+    return (
+      <Link className="cf-cta" to={item.url}>
+        <span>{item.text}</span>
+        <strong>{item.label} <ArrowRight size="1.1em" aria-hidden="true" /></strong>
+      </Link>
+    );
+  }
   if (item.type === 'cta') {
     return (
       <a className="cf-cta" href={item.url} target="_blank" rel="noopener noreferrer">
         <span>{item.text}</span>
-        <strong>View presentation <ArrowUpRight size="1.1em" aria-hidden="true" /></strong>
+        <strong>{item.label ?? 'View presentation'} <ArrowUpRight size="1.1em" aria-hidden="true" /></strong>
       </a>
     );
   }
@@ -47,6 +60,15 @@ function Text({ item, bareLabel }: { item: CaseItem; bareLabel?: boolean }) {
   );
 }
 
+/** Tells case.css the shape of a picture or recording, so its outline and shadow hug it and not the empty space around it. */
+const setRatio = (el: HTMLElement, width: number, height: number) => {
+  if (width && height) el.style.setProperty('--ratio', String(width / height));
+};
+const filmRatio = (e: SyntheticEvent<HTMLElement>) => {
+  const v = e.target as HTMLVideoElement;
+  setRatio(v, v.videoWidth, v.videoHeight);
+};
+
 type Shape = 'wide' | 'normal' | 'tall';
 const shapeOf = (ratio: number): Shape => (ratio >= 1.85 ? 'wide' : ratio < 0.6 ? 'tall' : 'normal');
 
@@ -58,8 +80,10 @@ export function Media({ item, name, onShape, onZoom }: { item: CaseItem; name: s
       <img
         src={item.src}
         alt={alt}
+        data-inset={item.inset || undefined}
         draggable={false}
         onLoad={(e) => {
+          setRatio(e.currentTarget, e.currentTarget.naturalWidth, e.currentTarget.naturalHeight);
           const s = shapeOf(e.currentTarget.naturalWidth / e.currentTarget.naturalHeight);
           setShape(s);
           onShape(s);
@@ -95,9 +119,9 @@ export function Media({ item, name, onShape, onZoom }: { item: CaseItem; name: s
       </div>
     );
   }
-  if (item.type === 'video' && item.controls && item.loop) return <div className="cf-media cf-demo"><AutoplayVideo src={item.src} webm={item.webm} label={item.alt} controls /></div>;
+  if (item.type === 'video' && item.controls && item.loop) return <div className="cf-media cf-demo" onLoadedMetadataCapture={filmRatio}><AutoplayVideo src={item.src} webm={item.webm} label={item.alt} controls /></div>;
   if (item.type === 'video' && item.controls) return <div className="cf-media cf-film"><video src={item.src} controls playsInline preload="metadata" aria-label={item.alt} /></div>;
-  if (item.type === 'video') return <div className={`cf-media ${item.fullWidth ? '' : 'cf-handset'}`}><AutoplayVideo src={item.src} webm={item.webm} label={item.alt} /></div>;
+  if (item.type === 'video') return <div className={`cf-media ${item.fullWidth ? '' : 'cf-handset'}`} onLoadedMetadataCapture={filmRatio}><AutoplayVideo src={item.src} webm={item.webm} label={item.alt} /></div>;
   return <CaseGraphic item={item} />;
 }
 
@@ -169,7 +193,7 @@ export function FrameContent({ frame, view, onZoom }: { frame: CaseFrame; view: 
       <div className="cf-body" data-layout="stack">
         <div className="cf-pair">
           {data.problem && <div className="cg-card"><h2>{data.problemLabel || 'The challenge'}</h2><p>{data.problem}</p></div>}
-          {data.solution && <div className="cg-card cg-on"><h2>The solution</h2><p>{data.solution}</p></div>}
+          {data.solution && <div className="cg-card cg-on"><h2>{data.solutionLabel || 'The solution'}</h2><p>{data.solution}</p></div>}
         </div>
         {stats && <CaseGraphic item={stats} />}
       </div>

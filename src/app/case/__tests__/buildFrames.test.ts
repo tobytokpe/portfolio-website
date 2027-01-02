@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { CASE_STUDIES } from '../../data/caseStudies';
+import { SHOWCASE } from '../../data/showcase';
+import { showcaseCase } from '../../data/showcaseCase';
 import { buildTour, frameAt, packItems, splitLabel } from '../buildFrames';
 
-const open = Object.values(CASE_STUDIES as Record<string, any>).filter((c) => !c.passwordHash);
+const open = [...Object.values(CASE_STUDIES as Record<string, any>).filter((c) => !c.passwordHash), ...SHOWCASE.map((p) => showcaseCase(p))];
 
 describe('case study frames', () => {
   it.each(open.map((c) => [c.title, c]))('keeps every item of %s, once and in order', (_title, study) => {

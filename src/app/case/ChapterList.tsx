@@ -14,7 +14,11 @@ export function ChapterButton({ title, chapters, current, onPick, children }: Ch
   const dialog = useRef<HTMLDialogElement>(null);
   return (
     <>
-      <button type="button" className="ch-open" aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>
+      <button type="button" className="ch-open" aria-haspopup="dialog" onClick={(e) => {
+        // On the canvas the list opens above its button, wherever the dock has put it.
+        dialog.current?.style.setProperty('--at', `${e.currentTarget.getBoundingClientRect().left}px`);
+        dialog.current?.showModal();
+      }}>
         <span>{children}</span>
         <ChevronUp size={16} aria-hidden="true" />
       </button>

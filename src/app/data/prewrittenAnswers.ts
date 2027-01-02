@@ -133,8 +133,22 @@ export const PREWRITTEN_ANSWERS: PrewrittenAnswer[] = [
   {
     id: 'pa/signature-bank',
     questions: ['signature bank', 'signature bank website', 'bank website'],
-    answer: 'Signature Bank is a public website for a tier 1 bank, built to make digital banking feel straightforward for customers across Nigeria. It opens on the live site.',
+    answer: 'Signature Bank is a public website he designed for a Nigerian bank, built to make digital banking feel straightforward. It leads with the app, then gives personal, private, business and institutional customers their own way in.',
     links: ['signature-bank/overview'],
+  },
+  {
+    id: 'pa/websites',
+    questions: ['websites', 'website design', 'web design', 'website projects', 'does he design websites', 'can he design a website'],
+    answer:
+      'Yes. He has designed websites for Qore, Moore, Korrency, Signature Bank, Mango Asset Management, Little Nemo Nursery and CVSpan, plus his own products Bespoka and BSPDX. They are all on the Websites page. Email him to talk about yours.',
+    links: ['qore-website/overview', 'korrency-website/overview', 'contact/email'],
+  },
+  {
+    id: 'pa/brands',
+    questions: ['brands', 'branding', 'brand design', 'brand identity', 'logo design', 'does he do branding', 'can he design a logo'],
+    answer:
+      'Yes. He has designed brand identities for Moore, Korrency, TerraOps and CVSpan, and for his own product, Bespoka. The work covers logos, colour, type, icons, patterns and full brand guides. They are all on the Brands page.',
+    links: ['moore-brand/overview', 'korrency-brand/overview', 'terraops-brand/overview'],
   },
   {
     id: 'pa/accessibility',

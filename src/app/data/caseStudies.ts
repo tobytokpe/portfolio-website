@@ -162,6 +162,7 @@ export const CASE_STUDIES: Record<string, any> = {
           {
             "type": "image",
             "src": img_project4_onboarding,
+            "inset": true,
             "alt": "Moore 5-step onboarding screens showing BVN/NIN verification, OTP, passcode and transaction PIN setup",
             "screens": [
               { "src": img_project4_signup1, "caption": "Email and phone" },
@@ -351,6 +352,7 @@ export const CASE_STUDIES: Record<string, any> = {
           {
             "type": "image",
             "src": img_project5_states,
+            "inset": true,
             "alt": "CEWERS onboarding layouts showcasing state-specific themes and photos"
           }
         ]
@@ -418,6 +420,7 @@ export const CASE_STUDIES: Record<string, any> = {
           {
             "type": "image",
             "src": img_project5_roles,
+            "inset": true,
             "alt": "cewers user roles: citizen, monitor, security, observer, admin"
           },
           {
@@ -439,6 +442,7 @@ export const CASE_STUDIES: Record<string, any> = {
           {
             "type": "image",
             "src": img_project5_flawed_first_try,
+            "inset": true,
             "alt": "Side-by-side layout evolution: discarded swipe design versus the final grid design"
           },
           {
@@ -476,6 +480,7 @@ export const CASE_STUDIES: Record<string, any> = {
           {
             "type": "image",
             "src": img_project5_voice_alert,
+            "inset": true,
             "alt": "Voice alert recording screen and interface details"
           },
           {
@@ -525,6 +530,7 @@ export const CASE_STUDIES: Record<string, any> = {
           {
             "type": "image",
             "src": img_project5_37,
+            "inset": true,
             "alt": "digital style guide asset specifications showing dynamic color variables and icons"
           },
           {
@@ -725,6 +731,7 @@ export const CASE_STUDIES: Record<string, any> = {
           {
             "type": "image",
             "src": img_project1_dashboards,
+            "inset": true,
             "alt": "Hydra analytics dashboard pivot showing line graphs and transaction filters"
           },
           {
@@ -754,6 +761,7 @@ export const CASE_STUDIES: Record<string, any> = {
           {
             "type": "image",
             "src": img_project1_10,
+            "inset": true,
             "alt": "high-fidelity dashboard showing the business keys workspace with the live code panel open on the right"
           },
           {
@@ -1035,6 +1043,7 @@ export const CASE_STUDIES: Record<string, any> = {
           {
             "type": "image",
             "src": img_project2_20,
+            "inset": true,
             "alt": "Comprehensive view of the high-fidelity interactive prototype canvas displaying dozens of screens and state variations"
           },
         ]

@@ -1,5 +1,7 @@
 import { useEffect, useRef } from 'react';
-import { useLocation, useParams } from 'react-router';
+import { Link, useLocation, useParams } from 'react-router';
+import { WORK_VIEWS } from '../data/showcase';
+import { SkillIcon } from './SkillIcons';
 import { WorkIcon, LeadershipIcon } from './NavIcons';
 
 interface PopupItem {
@@ -34,8 +36,8 @@ const LeadershipLinksIcon = ({ size = 24 }: { size?: number }) => (
 
 const SECTION_META = {
   work: {
-    header: 'Selected Work',
-    allLabel: 'All recent showcase work',
+    header: 'Work',
+    allLabel: 'All work',
   },
   leadership: {
     header: 'Talks and writing',
@@ -70,7 +72,7 @@ export function NavPopup({ type, items, onNavigateToSection, onItemClick, onClos
   return (
     <div
       ref={popupRef}
-      className="absolute bottom-[calc(100%+16px)] left-0 right-0 bg-white rounded-[12px] shadow-[0px_20px_24px_-4px_rgba(16,24,40,0.08),0px_8px_8px_-4px_rgba(16,24,40,0.03)] overflow-hidden z-50"
+      className="absolute bottom-[calc(100%+16px)] left-0 w-full max-w-[496px] bg-white rounded-[12px] shadow-[0px_20px_24px_-4px_rgba(16,24,40,0.08),0px_8px_8px_-4px_rgba(16,24,40,0.03)] overflow-hidden z-50"
     >
       {/* Section header */}
       <div className="px-[18px] pt-[16px] pb-[4px]">
@@ -81,7 +83,7 @@ export function NavPopup({ type, items, onNavigateToSection, onItemClick, onClos
 
       {/* "All" first item */}
       <a
-        href={`/#${type}`}
+        href={type === 'work' ? '/work' : `/#${type}`}
         onClick={(e) => {
           if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
             e.preventDefault();
@@ -99,11 +101,24 @@ export function NavPopup({ type, items, onNavigateToSection, onItemClick, onClos
         </span>
       </a>
 
+      {type === 'work' && WORK_VIEWS.map((v) => v.skill && (
+        <Link
+          key={v.id}
+          to={v.path}
+          onClick={onClose}
+          className="w-full flex items-center gap-[8px] px-[18px] py-[8px] hover:bg-[#f9fafb] transition-colors text-left text-[#101828] text-[14px] leading-[20px]"
+        >
+          <SkillIcon skill={v.skill} size={18} />
+          {v.label}
+        </Link>
+      ))}
+
       {/* Divider */}
       <div className="mx-[18px] my-[4px] h-px bg-[#f2f4f7]" />
 
       {/* Individual items */}
       <div className="pb-[8px]">
+        {type === 'work' && <p className="px-[18px] pt-[4px] text-gray-600 text-[12px] leading-[20px] font-medium">Product case studies</p>}
         {(() => {
           const { slug: activeSlug } = useParams<{ slug: string }>();
           const location = useLocation();
@@ -113,15 +128,15 @@ export function NavPopup({ type, items, onNavigateToSection, onItemClick, onClos
             const isActive = type === 'work' && isProjectPage && activeSlug === item.slug;
             
             const href = type === 'work'
-              ? (item.id === 'project6' ? 'https://www.signaturebankng.com/' : `/works/${item.slug}`)
+              ? `/works/${item.slug}`
               : '#'; // Leadership handles external redirection or fits a hash
 
             return (
               <a
                 key={item.id}
                 href={href}
-                target={item.id === 'project6' || type === 'leadership' ? '_blank' : undefined}
-                rel={item.id === 'project6' || type === 'leadership' ? 'noopener noreferrer' : undefined}
+                target={type === 'leadership' ? '_blank' : undefined}
+                rel={type === 'leadership' ? 'noopener noreferrer' : undefined}
                 onClick={(e) => {
                   // Standard left click overrides to trigger case study modal/redirection, but lets right-click work natively
                   if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
