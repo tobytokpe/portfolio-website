@@ -147,8 +147,8 @@ export const PREWRITTEN_ANSWERS: PrewrittenAnswer[] = [
     id: 'pa/brands',
     questions: ['brands', 'branding', 'brand design', 'brand identity', 'logo design', 'does he do branding', 'can he design a logo'],
     answer:
-      'Yes. He has designed brand identities for Moore, Korrency, TerraOps and CVSpan, and for his own product, Bespoka. The work covers logos, colour, type, icons, patterns and full brand guides. They are all on the Brands page.',
-    links: ['moore-brand/overview', 'korrency-brand/overview', 'terraops-brand/overview'],
+      'Yes. He has designed brand identities for Moore, Korrency and CVSpan, and for his own product, Bespoka. The work covers logos, colour, type, icons, patterns and full brand guides. They are all on the Brands page.',
+    links: ['moore-brand/overview', 'korrency-brand/overview', 'cvspan-brand/overview'],
   },
   {
     id: 'pa/accessibility',
